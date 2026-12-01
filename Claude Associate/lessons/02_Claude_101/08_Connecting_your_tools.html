@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Connecting your tools</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>Connecting your tools</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383397">https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383397</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<style>
+.af-callout { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-figure { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.af-figure img { display: block; width: 100%; height: auto; }
+.af-figure-caption { font-size: 14px; line-height: 1.6; color: #73726C; }
+.af-figure-caption p { margin: 0; }
+.af-callout-title { font-weight: 600; margin: 0; }
+.af-callout-body p { margin: 6px 0 0; }
+.af-widget { border: 1px dashed rgba(20,20,19,0.25); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-widget-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin: 0 0 8px; }
+.af-widget p { margin: 0; }
+.af-qc { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-qc-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin-bottom: 8px; }
+.af-qc-q { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+.af-qc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-qc-opt { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #788C5D; background: #fff; color: #141413; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.af-qc-opt:hover { background: #F0EEE6; }
+.af-qc-opt.correct { background: #788C5D; color: #FAF9F5; border-color: #788C5D; }
+.af-qc-opt.incorrect { background: #fff; color: #9B3D2E; border-color: #9B3D2E; }
+.af-qc-fb { margin-top: 13px; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.af-qc-fb.ok { color: #3D4A33; }
+.af-qc-fb.no { color: #9B3D2E; }
+.af-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.af-tip-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #788C5D; padding-top: 3px; }
+.af-tip-body { flex: 1; min-width: 0; }
+.af-tip-body p { margin: 0; }
+.af-prompt { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; margin: 20px 0; overflow: hidden; }
+.af-prompt-body { padding: 16px 18px; font-size: 15px; line-height: 1.5; }
+.af-prompt-body p { margin: 0 0 8px; }
+.af-prompt-body p:last-child { margin: 0; }
+.af-prompt-foot { display: flex; justify-content: flex-end; border-top: 1px solid rgba(20,20,19,0.10); padding: 10px 18px; }
+.af-prompt-link { font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-prompt-link:hover { text-decoration: underline; }
+.af-prompt-list { list-style: none; margin: 20px 0; padding: 0; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; }
+.af-prompt-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(20,20,19,0.10); }
+.af-prompt-item:first-child { border-top: none; }
+.af-prompt-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; }
+.af-prompt-label { font-weight: 600; color: #141413; }
+.af-prompt-quote { font-style: italic; color: #57564F; }
+.af-prompt-note { display: block; color: #73726C; font-size: 13px; }
+.af-prompt-foot-sp { flex: 1; }
+.af-prompt-chips { display: inline-flex; gap: 6px; }
+.af-prompt-chip { display: inline-flex; align-items: center; border: 1px solid rgba(20,20,19,0.10); border-radius: 8px; background: #FAF9F5; padding: 3px 8px; font-size: 12px; color: #57564F; }
+.af-prompt-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.af-command { display: flex; overflow-x: auto; border-radius: 8px; background: #F0EEE6; padding: 8px 12px; margin: 16px 0; }
+.af-command code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #141413; white-space: pre; background: none; border: 0; padding: 0; }
+.af-downloads { margin: 24px 0; }
+.af-downloads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.af-download { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 0; }
+.af-download-title { margin: 0; font-weight: 600; color: #141413; }
+.af-download-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #57564F; }
+.af-download-link { align-self: flex-start; margin-top: 6px; font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-download-link:hover { text-decoration: underline; }
+.af-roadmap { background: #FAF9F5; border-radius: 12px; padding: 36px 32px 28px; margin: 24px 0; color: #141413; }
+.af-roadmap-title { font-family: Georgia, serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 28px; max-width: 8em; }
+.af-roadmap-steps { display: flex; align-items: flex-start; }
+.af-roadmap-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-roadmap-card { border-radius: 8px; padding: 14px 12px; min-height: 58px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.af-roadmap-card-title { font-family: Georgia, serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: #FAF9F5; }
+.af-roadmap-c1 { background: #6A9BCC; } .af-roadmap-c2 { background: #8FAFC4; } .af-roadmap-c3 { background: #9A9EB0; } .af-roadmap-c4 { background: #C4977A; } .af-roadmap-c5 { background: #D97757; }
+.af-roadmap-desc { display: block; font-size: 12px; line-height: 1.35; color: #73726C; padding: 0 2px; }
+.af-roadmap-arrow { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; padding-top: 20px; color: #7A7870; }
+@media (max-width: 720px) { .af-roadmap-steps { flex-direction: column; align-items: stretch; gap: 16px; } .af-roadmap-arrow { padding-top: 0; width: auto; } .af-roadmap-arrow svg { transform: rotate(90deg); } }
+.af-loop { border: 1px solid rgba(20,20,19,0.10); border-radius: 16px; background: #FAF9F5; padding: 20px; margin: 20px 0; }
+.af-loop-head { margin-bottom: 16px; }
+.af-loop-title { margin: 0 0 6px; font-family: Georgia, serif; font-weight: 600; font-size: 19px; }
+.af-loop-intro { margin: 0; font-size: 13px; color: #73726C; }
+.af-loop-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.af-loop-card { display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,19,0.08); padding: 12px; }
+.af-loop-card.emph { box-shadow: 0 0 0 1px rgba(20,20,19,0.12); }
+.af-loop-card-title { font-size: 14px; font-weight: 600; color: #141413; }
+.af-loop-card-desc { font-size: 13px; color: #73726C; }
+.af-loop-flow { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: stretch; }
+.af-loop-panel { display: flex; flex-direction: column; gap: 6px; border-radius: 10px; padding: 16px; }
+.af-loop-panel.act { background: #E5EDD9; }
+.af-loop-panel.judge { background: #DFE9F5; }
+.af-loop-panel-title { font-family: Georgia, serif; font-weight: 600; font-size: 14px; color: #141413; }
+.af-loop-panel-desc { font-size: 13px; color: #57564F; }
+.af-loop-hub { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-loop-edge { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #73726C; }
+.af-loop-hub-label { display: inline-flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 9999px; background: #fff; border: 1px solid rgba(20,20,19,0.10); font-family: Georgia, serif; font-size: 12px; font-weight: 600; text-align: center; color: #141413; }
+.af-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin: 20px 0; }
+.af-logo { height: 32px; width: auto; }
+@media (min-width: 520px) {
+  .af-loop-cards { grid-template-columns: 1fr 1fr; }
+  .af-loop-flow { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
+<style>
+.af-embed-frame { display: block; width: 100%; border: 0; margin: 20px 0; height: 480px !important; }
+</style>
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 16 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Explain what connectors are and why they matter for your work with Claude</li>
+<li>Navigate the connectors directory and set up your first connection</li>
+<li>Use connected tools effectively in your conversations with Claude</li>
+</ul>
+<h2 id="what-are-connectors">What are connectors?</h2>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><strong>Connectors transform Claude from an assistant into an informed collaborator</strong> by giving Claude access to the same tools, data, and context that you use every day. Instead of starting every conversation from scratch, Claude can work directly with your actual information.</li>
+<li><strong>Connectors allow Claude to read information and perform actions on your behalf.</strong> Depending on the connector and permissions you grant, Claude can search your files, retrieve documents, analyze data, create new content, update records, and execute tasks across your connected applicationsΓÇöall from within your conversation.</li>
+<li><strong>The Model Context Protocol (MCP) powers connectors.</strong> Think of MCP like USB-C for AIΓÇöa universal standard that allows Claude to connect to many different applications through a single, consistent interface. This open standard means developers can build connectors for any tool, and those connectors work seamlessly with Claude.</li>
+<li><strong>There are two types of connectors: web connectors and desktop extensions.</strong> Web connectors link Claude to cloud services like Google Drive, Notion, Slack, and Asana. Desktop extensions run locally on your computer through the Claude Desktop app, giving Claude access to local files and native applications.</li>
+</ul>
+<h2 id="finding-and-connecting-tools">Finding and connecting tools</h2>
+<p>Below is a request Claude can already handle ΓÇö everything it needs is in the words you typed. Nothing else is connected yet. <strong>Turn on a source and watch the request grow:</strong> each connection lets you ask for something that lives outside your message.</p>
+<a href="https://academy.claude.com/embed/courses/claude-101/ConnectorReachBuilder?lesson=connecting-your-tools&amp;props=%7B%22title%22%3A%22Connect%20a%20source%2C%20ask%20for%20more%20%E2%80%94%20interactive%20exercise%22%7D">Watch video online</a>
+<p>Anthropic maintains a directory of recommended connectors at claude.ai/directory. The directory is organized into two tabs:</p>
+<ul>
+<li><strong>Web:</strong> Cloud services and applications (Gmail, Notion, Slack, Asana, Linear, Stripe, and many more)</li>
+<li><strong>Desktop extensions:</strong> Local tools that run on your computer through the Claude Desktop app</li>
+</ul>
+<p>The directory lists connectors rather than individual applications, so one entry can cover several related tools. The Atlassian Rovo connector, for example, reaches both Jira and Confluence, so look for Atlassian rather than either app by name. If a tool you need doesn't have its own entry, you can add it as a custom connector instead.</p>
+<p>To browse available connectors, you can also click the <strong>+</strong> button in the lower left of the chat window, then select <strong>Connectors</strong>.</p>
+<h3 id="setting-up-a-web-connector">Setting up a web connector</h3>
+<p>Here's how to connect a cloud service:</p>
+<ol>
+<li><strong>Find the connector:</strong> Navigate to claude.ai/directory, or click <strong>+</strong> &gt; <strong>Connectors</strong> in any chat</li>
+<li><strong>Click Connect:</strong> Select the connector you want to add</li>
+<li><strong>Authenticate:</strong> You'll be redirected to the service's login page. Sign in with your existing credentials</li>
+<li><strong>Grant permissions:</strong> Review the specific permissions Claude is requesting, then authorize access</li>
+<li><strong>Test the connection:</strong> Return to Claude and try a simple request, like "Can you access my [tool name]?"</li>
+</ol>
+<p>Once connected, Claude can search, read, and in some cases take actions within that serviceΓÇödepending on the permissions you've granted.</p>
+<h3 id="desktop-extensions">Desktop extensions</h3>
+<p>Desktop extensions require the Claude Desktop app rather than the web interface. These extensions let Claude interact with local applications, your file system, and native features on macOS or Windows.</p>
+<p>Some desktop extensions include:</p>
+<ul>
+<li>Local file access for reading and organizing documents</li>
+<li>Browser control for automated web tasks</li>
+<li>Native application integration (like Figma for design work)</li>
+</ul>
+<p>To install a desktop extension:</p>
+<ol>
+<li>Download and install the <a href="https://claude.ai/download">Claude Desktop app</a></li>
+<li>Open the app and navigate to Settings &gt; Extensions</li>
+<li>Browse available extensions and click Install</li>
+<li>Follow any additional setup steps specific to that extension</li>
+</ol>
+<h2 id="using-connectors-in-your-work">Using connectors in your work</h2>
+<p>Once you've connected your tools, Claude considers them when responding to your requests. Here are some practical ways to use connected tools:</p>
+<p><strong>Project management (Asana, Linear, Jira)</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What are my highest priority tasks due this week?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20are%20my%20highest%20priority%20tasks%20due%20this%20week%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Create a new task for reviewing the Q4 budget proposalΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Create%20a%20new%20task%20for%20reviewing%20the%20Q4%20budget%20proposal" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Summarize the status of our product launch projectΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Summarize%20the%20status%20of%20our%20product%20launch%20project" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p><strong>Communication (Slack, Gmail)</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Find the email thread where we discussed the vendor contractΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Find%20the%20email%20thread%20where%20we%20discussed%20the%20vendor%20contract" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Draft a reply to the latest message in the #marketing channelΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Draft%20a%20reply%20to%20the%20latest%20message%20in%20the%20%23marketing%20channel" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What did the team decide about the timeline in yesterday's discussion?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20did%20the%20team%20decide%20about%20the%20timeline%20in%20yesterday's%20discussion%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p><strong>Documentation (Notion, Google Drive, Confluence)</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Search our documentation for our brand voice guidelinesΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Search%20our%20documentation%20for%20our%20brand%20voice%20guidelines" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Summarize the meeting notes from last week's product reviewΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Summarize%20the%20meeting%20notes%20from%20last%20week's%20product%20review" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What does our style guide say about using contractions?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20does%20our%20style%20guide%20say%20about%20using%20contractions%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p><strong>Business tools (Stripe, PayPal, HubSpot)</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Show me revenue trends for the past quarterΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Show%20me%20revenue%20trends%20for%20the%20past%20quarter" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What's the status of the Acme Corp opportunity?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What's%20the%20status%20of%20the%20Acme%20Corp%20opportunity%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£List recent transactions over $1,000ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=List%20recent%20transactions%20over%20%241%2C000" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<h2 id="security-and-permissions">Security and permissions</h2>
+<p>When you connect Claude to external services, you're granting it access to readΓÇöand sometimes modifyΓÇödata within those services. Here are some important considerations:</p>
+<ul>
+<li><strong>Scoped access:</strong> Permissions are specific to what the connector needs and you can toggle individual permissions on and off within each application's menu.</li>
+<li><strong>Claude sees what you see:</strong> Claude can only access data <em>you</em> have access to. Connecting your work email doesn't give Claude access to your CEO's inboxΓÇöonly your own.</li>
+<li><strong>Revocable at any time:</strong> You can disconnect a service through Claude's settings or through the third-party service's security settings. Just as with Skills, you can also find or build custom connectors. Exercise the same caution ΓÇö only install connectors from trusted sources.</li>
+</ul>
+<h2 id="lesson-reflection">Lesson reflection</h2>
+<p>Before moving on, consider:</p>
+<ul>
+<li>Which of your daily work tools would be most valuable to connect to Claude?</li>
+<li>What tasks currently require you to copy and paste information that connectors could handle automatically?</li>
+<li>Are there workflows where combining data from multiple connected sources would save you significant time?</li>
+</ul>
+<h2 id="whats-next">What's next</h2>
+<p>In the next lesson, you'll learn about Enterprise SearchΓÇöa specialized feature for Claude for Work users that connects Claude to your organization's knowledge sources with custom prompts optimized for your company's context.</p>
+<p>For more information on connectors and the Model Context Protocol, visit the <a href="https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp">Anthropic Help Center</a> or explore the connector directory at claude.ai/directory.</p>
+<script>(function(){var fs=document.querySelectorAll('iframe.af-embed-frame');addEventListener('message',function(e){var m=e.data;if(!m||m.type!=='academy:embed:size'||typeof m.height!=='number'||!isFinite(m.height))return;for(var i=0;i<fs.length;i++){var f=fs[i];if(f.contentWindow!==e.source)continue;var o;try{o=new URL(f.src).origin}catch(x){return}if(o!==e.origin)return;var h=Math.min(Math.max(Math.ceil(m.height),120),6000)+'px';if(f.style.height!==h)f.style.setProperty('height',h,'important');}});})();</script>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

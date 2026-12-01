@@ -1,0 +1,79 @@
+{
+  "screens": 12,
+  "source": "https://anthropic-partners.skilljar.com/content/wp/4hdejjwplbrm/uz22sflsgw8g/Associate_M2_vF2.html",
+  "interactive_module": "MODULE_OFFLINE.html",
+  "items": [
+    {
+      "index": 1,
+      "title": "Prompting & Task Execution",
+      "status": "saved",
+      "textLength": 2385
+    },
+    {
+      "index": 2,
+      "title": "Anatomy of an Effective Prompt",
+      "status": "saved",
+      "textLength": 2520
+    },
+    {
+      "index": 3,
+      "title": "A Worked Build",
+      "status": "saved",
+      "textLength": 1395
+    },
+    {
+      "index": 4,
+      "title": "Task Decomposition for Complex Requests",
+      "status": "saved",
+      "textLength": 1759
+    },
+    {
+      "index": 5,
+      "title": "Decompose a Parallel Case",
+      "status": "saved",
+      "textLength": 1243
+    },
+    {
+      "index": 6,
+      "title": "Iterating Prompts to Improve Output",
+      "status": "saved",
+      "textLength": 2626
+    },
+    {
+      "index": 7,
+      "title": "Adapting Strategy by Task Type",
+      "status": "saved",
+      "textLength": 3102
+    },
+    {
+      "index": 8,
+      "title": "Checkpoint: Diagnose the Prompts",
+      "status": "interactive",
+      "textLength": 910
+    },
+    {
+      "index": 9,
+      "title": "Exercise: Repair the Underperforming Prompt",
+      "status": "interactive",
+      "textLength": 2145
+    },
+    {
+      "index": 10,
+      "title": "Module 2 Quiz: Prompting Foundations",
+      "status": "interactive",
+      "textLength": 2172
+    },
+    {
+      "index": 11,
+      "title": "Key Takeaways",
+      "status": "saved",
+      "textLength": 1509
+    },
+    {
+      "index": 12,
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "status": "saved",
+      "textLength": 1722
+    }
+  ]
+}

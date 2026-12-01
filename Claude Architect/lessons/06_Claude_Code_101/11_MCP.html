@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>MCP</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469797">https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469797</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video">
+<p><p><a href="https://www.youtube-nocookie.com/embed/kkBFmwkDzdo">Online video: MCP</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="MCP">
+<p>Model Context Protocol (MCP) is an open standard that lets Claude Code
+connect to external tools and data sources. When you ask a question, Claude
+automatically understands when it should use those tools to better handle
+your query.</p>
+<p>A lot of your context lives outside your codebase — in databases, productivity apps, or public repositories. MCP bridges that gap.</p>
+<h2 id="what-can-you-do-with-it">What Can You Do With It?</h2>
+<p>First, it's important to understand the concept of "tools" in agentic AI. Tools give agents like Claude Code the ability to perform actions that help them complete tasks more effectively. This is different from typical AI, where you just get a text response back.</p>
+<p>For example, if your team uses Linear for project management, you can add a Linear MCP server to bring in the details of your specific issues. If you need up-to-date documentation for a dependency, a docs MCP server like Context7 can provide that to Claude Code.</p>
+<p><img alt="Claude Code querying a Linear MCP server to retrieve issue details for a ticket" loading="lazy" src="assets/9545fe7bf32af537692fdce0f7976beec41704e25cb7331717ba4e24a2f7cc3e.jpg"/></p>
+<p><img alt="Claude Code using the Context7 MCP server to look up the latest shadcn/ui documentation" loading="lazy" src="assets/512be14fb76997a5f69f3c1db90636b2e7a424390fb0e0e96685aecdb6aef0aa.jpg"/></p>
+<h2 id="adding-an-mcp-server">Adding an MCP Server</h2>
+<p>You can add MCP servers with the <code>claude mcp add</code> command. There are two main types:</p>
+<p><img alt="Running claude mcp add to add an HTTP Linear MCP server from the terminal" loading="lazy" src="assets/1ea8559fe4df7c8929b66903a721dfc8aa5bdcb3b7636be7106c20e03ed75e55.jpg"/></p>
+<ul>
+<li><strong>HTTP servers</strong> are for remote services. These are hosted by the service provider and connect over the network.</li>
+<li><strong>Stdio servers</strong> are for local processes that run on your machine.</li>
+</ul>
+<p><img alt="Running claude mcp add to add a local stdio MCP server with a Python script" loading="lazy" src="assets/87e84009c9b73b365b0bedcbd2cdaaf90f44bf1c674df0210105348f94f060d4.jpg"/></p>
+<p>You can manage your servers with <code>/mcp</code> inside a Claude Code session to see what's connected, check status, and disable servers you don't need.</p>
+<p><img alt="The /mcp command showing connected MCP servers and their status" loading="lazy" src="assets/0c88203902f435dce76711f898a32263be12d2877c2c1b466d5fe24d0cef7eea.jpg"/></p>
+<h2 id="scoping-servers">Scoping Servers</h2>
+<p>MCP servers can be scoped in three ways:</p>
+<ol>
+<li><strong>Local</strong> — only available in the current project, just for you.</li>
+<li><strong>User</strong> — available across all your projects.</li>
+<li><strong>Project</strong> — uses a <code>.mcp.json</code> file that you check into version control so anyone on the codebase gets the exact same servers automatically.</li>
+</ol>
+<h2 id="context-costs">Context Costs</h2>
+<p>MCP servers add their tool names and instructions to your context window, even when you're not actively using them. Each connected server takes some space, so run <code>/mcp</code> to see what's connected and disable anything you're not actively using.</p>
+<p><img alt="The /mcp server detail view with options to view tools, reconnect, or disable a server" loading="lazy" src="assets/0b59a0ace894a2644b4929dc381f30f8d10b6c06d491940c14c8945de692fd26.jpg"/></p>
+<p>If a tool has a CLI equivalent (like <code>gh</code> for GitHub or <code>aws</code> for AWS), the CLI is more context-efficient because it doesn't add a listing for each tool.</p>
+<p>You might also benefit from pairing an MCP server with a <strong>Skill</strong> that teaches Claude how to use the server's tools well. A Skill has a name and description loaded into context, and Claude only loads the full skill contents when it determines it needs to use it.</p>
+<p>Tool search is on by default, so Claude Code keeps the full definition of each MCP tool out of your context until Claude needs it.</p>
+<h2 id="recap">Recap</h2>
+<p>MCP connects Claude Code to your external tools and data sources. Add servers with <code>claude mcp add</code>. Scope them to your project with <code>.mcp.json</code> so your team gets them automatically. And keep an eye on context usage by disabling servers you're not actively using.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

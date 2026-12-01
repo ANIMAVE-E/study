@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP clients</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>MCP clients</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296690">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296690</a>. Videos and external links need internet access.</p>
+
+<p>The MCP client serves as the communication bridge between your server and MCP servers. It's your access point to all the tools that an MCP server provides, handling the message exchange and protocol details so your application doesn't have to.</p>
+<h2>Transport Agnostic Communication</h2>
+<p>One of MCP's key strengths is being transport agnostic - a fancy way of saying the client and server can communicate over different protocols depending on your setup.</p>
+<p><img src="assets/09_002_MCP_Clients_01_1749849223245.png"/></p>
+<p>The most common setup runs both the MCP client and server on the same machine, communicating through standard input/output. But you can also connect them over:</p>
+<ul>
+<li>HTTP</li>
+<li>WebSockets</li>
+<li>Various other network protocols</li>
+</ul>
+<p><img src="assets/09_002_MCP_Clients_03_1749849223875.png"/></p>
+<h2>MCP Message Types</h2>
+<p>Once connected, the client and server exchange specific message types defined in the MCP specification. The main ones you'll work with are:</p>
+<p><img src="assets/09_002_MCP_Clients_05_1749849224367.png"/></p>
+<p><strong>ListToolsRequest/ListToolsResult:</strong> The client asks the server "what tools do you provide?" and gets back a list of available tools.</p>
+<p><img src="assets/09_002_MCP_Clients_07_1749849224854.png"/></p>
+<p><strong>CallToolRequest/CallToolResult:</strong> The client asks the server to run a specific tool with given arguments, then receives the results.</p>
+<h2>How It All Works Together</h2>
+<p>Here's a complete example showing how a user query flows through the entire system - from your server, through the MCP client, to external services like GitHub, and back to Claude.</p>
+<p>Let's say a user asks "What repositories do I have?" Here's the step-by-step flow:</p>
+<ol>
+<li><strong>User Query:</strong> The user submits their question to your server</li>
+<li><strong>Tool Discovery:</strong> Your server needs to know what tools are available to send to Claude</li>
+<li><strong>List Tools Exchange:</strong> Your server asks the MCP client for available tools</li>
+<li><strong>MCP Communication:</strong> The MCP client sends a <code>ListToolsRequest</code> to the MCP server and receives a <code>ListToolsResult</code></li>
+<li><strong>Claude Request:</strong> Your server sends the user's query plus the available tools to Claude</li>
+<li><strong>Tool Use Decision:</strong> Claude decides it needs to call a tool to answer the question</li>
+<li><strong>Tool Execution Request:</strong> Your server asks the MCP client to run the tool Claude specified</li>
+<li><strong>External API Call:</strong> The MCP client sends a <code>CallToolRequest</code> to the MCP server, which makes the actual GitHub API call</li>
+<li><strong>Results Flow Back:</strong> GitHub responds with repository data, which flows back through the MCP server as a <code>CallToolResult</code></li>
+<li><strong>Tool Result to Claude:</strong> Your server sends the tool results back to Claude</li>
+<li><strong>Final Response:</strong> Claude formulates a final answer using the repository data</li>
+<li><strong>User Gets Answer:</strong> Your server delivers Claude's response back to the user</li>
+</ol>
+<p><img src="assets/09_002_MCP_Clients_19_1749849231568.png"/></p>
+<p>Yes, this flow involves many steps, but each component has a clear responsibility. The MCP client abstracts away the complexity of server communication, letting you focus on your application logic while still getting access to powerful external tools and data sources.</p>
+<p>Understanding this flow is crucial because you'll see all these pieces when building your own MCP clients and servers in the upcoming sections.</p>
+</body></html>

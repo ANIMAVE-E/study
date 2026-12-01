@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Creating with artifacts</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>Creating with artifacts</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383394">https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383394</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<style>
+.af-callout { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-figure { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.af-figure img { display: block; width: 100%; height: auto; }
+.af-figure-caption { font-size: 14px; line-height: 1.6; color: #73726C; }
+.af-figure-caption p { margin: 0; }
+.af-callout-title { font-weight: 600; margin: 0; }
+.af-callout-body p { margin: 6px 0 0; }
+.af-widget { border: 1px dashed rgba(20,20,19,0.25); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-widget-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin: 0 0 8px; }
+.af-widget p { margin: 0; }
+.af-qc { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-qc-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin-bottom: 8px; }
+.af-qc-q { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+.af-qc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-qc-opt { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #788C5D; background: #fff; color: #141413; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.af-qc-opt:hover { background: #F0EEE6; }
+.af-qc-opt.correct { background: #788C5D; color: #FAF9F5; border-color: #788C5D; }
+.af-qc-opt.incorrect { background: #fff; color: #9B3D2E; border-color: #9B3D2E; }
+.af-qc-fb { margin-top: 13px; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.af-qc-fb.ok { color: #3D4A33; }
+.af-qc-fb.no { color: #9B3D2E; }
+.af-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.af-tip-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #788C5D; padding-top: 3px; }
+.af-tip-body { flex: 1; min-width: 0; }
+.af-tip-body p { margin: 0; }
+.af-prompt { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; margin: 20px 0; overflow: hidden; }
+.af-prompt-body { padding: 16px 18px; font-size: 15px; line-height: 1.5; }
+.af-prompt-body p { margin: 0 0 8px; }
+.af-prompt-body p:last-child { margin: 0; }
+.af-prompt-foot { display: flex; justify-content: flex-end; border-top: 1px solid rgba(20,20,19,0.10); padding: 10px 18px; }
+.af-prompt-link { font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-prompt-link:hover { text-decoration: underline; }
+.af-prompt-list { list-style: none; margin: 20px 0; padding: 0; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; }
+.af-prompt-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(20,20,19,0.10); }
+.af-prompt-item:first-child { border-top: none; }
+.af-prompt-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; }
+.af-prompt-label { font-weight: 600; color: #141413; }
+.af-prompt-quote { font-style: italic; color: #57564F; }
+.af-prompt-note { display: block; color: #73726C; font-size: 13px; }
+.af-prompt-foot-sp { flex: 1; }
+.af-prompt-chips { display: inline-flex; gap: 6px; }
+.af-prompt-chip { display: inline-flex; align-items: center; border: 1px solid rgba(20,20,19,0.10); border-radius: 8px; background: #FAF9F5; padding: 3px 8px; font-size: 12px; color: #57564F; }
+.af-prompt-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.af-command { display: flex; overflow-x: auto; border-radius: 8px; background: #F0EEE6; padding: 8px 12px; margin: 16px 0; }
+.af-command code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #141413; white-space: pre; background: none; border: 0; padding: 0; }
+.af-downloads { margin: 24px 0; }
+.af-downloads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.af-download { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 0; }
+.af-download-title { margin: 0; font-weight: 600; color: #141413; }
+.af-download-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #57564F; }
+.af-download-link { align-self: flex-start; margin-top: 6px; font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-download-link:hover { text-decoration: underline; }
+.af-roadmap { background: #FAF9F5; border-radius: 12px; padding: 36px 32px 28px; margin: 24px 0; color: #141413; }
+.af-roadmap-title { font-family: Georgia, serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 28px; max-width: 8em; }
+.af-roadmap-steps { display: flex; align-items: flex-start; }
+.af-roadmap-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-roadmap-card { border-radius: 8px; padding: 14px 12px; min-height: 58px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.af-roadmap-card-title { font-family: Georgia, serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: #FAF9F5; }
+.af-roadmap-c1 { background: #6A9BCC; } .af-roadmap-c2 { background: #8FAFC4; } .af-roadmap-c3 { background: #9A9EB0; } .af-roadmap-c4 { background: #C4977A; } .af-roadmap-c5 { background: #D97757; }
+.af-roadmap-desc { display: block; font-size: 12px; line-height: 1.35; color: #73726C; padding: 0 2px; }
+.af-roadmap-arrow { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; padding-top: 20px; color: #7A7870; }
+@media (max-width: 720px) { .af-roadmap-steps { flex-direction: column; align-items: stretch; gap: 16px; } .af-roadmap-arrow { padding-top: 0; width: auto; } .af-roadmap-arrow svg { transform: rotate(90deg); } }
+.af-loop { border: 1px solid rgba(20,20,19,0.10); border-radius: 16px; background: #FAF9F5; padding: 20px; margin: 20px 0; }
+.af-loop-head { margin-bottom: 16px; }
+.af-loop-title { margin: 0 0 6px; font-family: Georgia, serif; font-weight: 600; font-size: 19px; }
+.af-loop-intro { margin: 0; font-size: 13px; color: #73726C; }
+.af-loop-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.af-loop-card { display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,19,0.08); padding: 12px; }
+.af-loop-card.emph { box-shadow: 0 0 0 1px rgba(20,20,19,0.12); }
+.af-loop-card-title { font-size: 14px; font-weight: 600; color: #141413; }
+.af-loop-card-desc { font-size: 13px; color: #73726C; }
+.af-loop-flow { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: stretch; }
+.af-loop-panel { display: flex; flex-direction: column; gap: 6px; border-radius: 10px; padding: 16px; }
+.af-loop-panel.act { background: #E5EDD9; }
+.af-loop-panel.judge { background: #DFE9F5; }
+.af-loop-panel-title { font-family: Georgia, serif; font-weight: 600; font-size: 14px; color: #141413; }
+.af-loop-panel-desc { font-size: 13px; color: #57564F; }
+.af-loop-hub { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-loop-edge { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #73726C; }
+.af-loop-hub-label { display: inline-flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 9999px; background: #fff; border: 1px solid rgba(20,20,19,0.10); font-family: Georgia, serif; font-size: 12px; font-weight: 600; text-align: center; color: #141413; }
+.af-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin: 20px 0; }
+.af-logo { height: 32px; width: auto; }
+@media (min-width: 520px) {
+  .af-loop-cards { grid-template-columns: 1fr 1fr; }
+  .af-loop-flow { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 12 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Explain what artifacts are and where your outputs live</li>
+<li>Create designs, decks, and living documents as artifacts (on paid plans)</li>
+<li>Edit an artifact directly, with a comment, or by asking in the conversation</li>
+<li>Share an artifact and control who can see and edit it</li>
+</ul>
+<h2 id="what-are-artifacts">What are artifacts?</h2>
+<p><a href="https://claude.com/features/artifacts">Artifacts</a> are the outputs you create with Claude: a document, a deck, a design, a dashboard, a prototype. Instead of getting a long block of code or text buried in the chat, you see the real thing take shape in a dedicated window alongside your conversation, ready to use and refine.</p>
+<p>Claude creates an artifact when you ask for something that stands on its own ΓÇö something you'll want to edit, reuse, or share rather than just read once. If you want to ensure Claude creates an artifact, just say so: "Create this as an artifact."</p>
+<p>On paid plans, an artifact isn't tied to the conversation that created it: everything you make is saved in the Artifacts tab, so you can come back to it later, keep editing it, and share it with others. Think of the conversation as where you create, and the Artifacts tab as where your outputs live. (On the Free plan, an artifact stays with the conversation that created it.)</p>
+<h2 id="designs-decks-and-living-documents">Designs, decks, and living documents</h2>
+<p>Claude has a dedicated way to make each of the most common work deliverables:</p>
+<ul>
+<li><strong>Claude Design</strong> creates visual work ΓÇö landing pages, one-pagers, product mockups, interface prototypes. You can bring in your design system so drafts come back in your brand, and edit directly on the canvas: drag, resize, and align anything.</li>
+<li><strong>Claude Slides</strong> creates presentations. Share the notes, report, or conversation you already have, and Claude outlines, writes, and lays out every slide. You can edit any slide directly, add your own images, and present without leaving Claude ΓÇö or export to PowerPoint or PDF when you're ready.</li>
+<li><strong>Claude Docs</strong> creates living documents ΓÇö rich-text pages you and Claude write together. Claude drafts in front of you, asks clarifying questions, and explains its choices in comments. You and your colleagues can edit the same doc at the same time, and changes save as you go. Claude can also pull data from your connected tools into charts and diagrams right in the page ΓÇö a snapshot, not a live feed; ask Claude to refresh it when you need the latest. Export to Google Docs or as a .docx file anytime.</li>
+</ul>
+<p>These work together in one conversation, and you can ask for one from another: "turn this doc into a deck," or "make a one-pager from this deck."</p>
+<div class="af-callout af-callout-note"><p class="af-callout-title">Plan availability</p><div class="af-callout-body"><p>Claude Design, Claude Slides, and Claude Docs are in beta and available on
+paid plans (Pro, Max, Team, and Enterprise). On Pro and Max they're on by
+default, and you can turn each one off in Settings &gt; Capabilities. On Team
+they're on by default, and an admin can turn them off. On Enterprise they're
+off by default until an admin turns them on in Organization settings &gt;
+Artifacts. If you don't see them, ask your admin, who also controls whether
+artifacts are on for your organization.</p></div></div>
+<h2 id="artifacts-on-every-plan">Artifacts on every plan</h2>
+<p>Not everything needs Claude Design, Claude Slides, or Claude Docs. Ask for a dashboard of your team's numbers, a tracker you update each week, a flowchart of your onboarding process, an interactive page, or working code, and Claude builds it as an artifact right in the conversation ΓÇö on every plan, including Free.</p>
+<p>Artifacts are different from Claude's file creation, which produces downloadable Word documents, Excel spreadsheets, PowerPoint presentations, and PDF files. The practical difference: an artifact opens and updates right in Claude and is shared by link, while file creation hands you a file to download and open in other apps.</p>
+<h2 id="creating-your-first-artifact">Creating your first artifact</h2>
+<p>Creating an artifact is as simple as having a conversation. Describe what you want in any conversation with Claude (the composer's Output menu lets you pick a design, slides, or a doc), or start from the Artifacts tab, where you can pick a design, a deck, or a doc and describe what you need.</p>
+<p>For example, you might say (the first three assume your plan ΓÇö and on Team and Enterprise, your admin ΓÇö has the design, deck, and doc experiences turned on):</p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Turn these meeting notes into a five-slide deck for my team meetingΓÇ¥</span><span class="af-prompt-note">Creates a deck you can edit slide by slide and present.</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Turn%20these%20meeting%20notes%20into%20a%20five-slide%20deck%20for%20my%20team%20meeting" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Draft a one-page project brief for the onboarding revamp as a doc I can share with the teamΓÇ¥</span><span class="af-prompt-note">Creates a living doc your team can edit with you.</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Draft%20a%20one-page%20project%20brief%20for%20the%20onboarding%20revamp%20as%20a%20doc%20I%20can%20share%20with%20the%20team" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Design a landing page for a productivity app with a hero section and feature listΓÇ¥</span><span class="af-prompt-note">Creates a design on an editable canvas.</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Design%20a%20landing%20page%20for%20a%20productivity%20app%20with%20a%20hero%20section%20and%20feature%20list" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Build an interactive dashboard that lets me input monthly expenses and see a breakdownΓÇ¥</span><span class="af-prompt-note">Creates an interactive dashboard ΓÇö available on any plan.</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Build%20an%20interactive%20dashboard%20that%20lets%20me%20input%20monthly%20expenses%20and%20see%20a%20breakdown" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p>When the artifact appears, you can copy it or download it ΓÇö and keep going: everything stays editable.</p>
+<p>Whatever you ask for, Claude uses the context it already has ΓÇö the files you've shared, the conversation so far, your project knowledge, and your connected tools ΓÇö so you don't have to feed it everything. If you've just worked through an analysis together, the deck starts from that thinking.</p>
+<h2 id="working-on-an-artifact">Working on an artifact</h2>
+<p>Once an artifact exists, you have three ways to change it ΓÇö and you can mix them freely (editing directly and commenting are part of the design, deck, and doc experiences):</p>
+<ul>
+<li><strong>Edit it directly.</strong> Type straight into a doc, edit any slide, or drag and resize elements on a design canvas. Your edits and Claude's can land side by side.</li>
+<li><strong>Comment for Claude.</strong> Leave a comment on the exact element, slide, or passage you want changed, and Claude makes the change there. In a doc, @-mention Claude in a comment and it replies explaining what it changed and why.</li>
+<li><strong>Just ask.</strong> Keep talking in the conversation and Claude takes the next pass on the artifact, showing you every change it makes.</li>
+</ul>
+<p>Fixing a typo or nudging a logo yourself means you don't have to describe the change and wait for a rewrite. One note on where this happens: editing directly, commenting, and changing sharing happen on desktop or web ΓÇö on mobile, you can ask for an artifact in any conversation and open it full screen in the Artifacts tab.</p>
+<h2 id="sharing-your-work">Sharing your work</h2>
+<p>Your artifacts are private until you share them. For designs, decks, and docs, add people by name or email and choose what each person can do ΓÇö view, comment, or edit (docs offer view and edit) ΓÇö or share a link with everyone in your organization. Anyone you share with needs a Claude account to open the artifact.</p>
+<ul>
+<li><strong>On Pro and Max plans</strong>, you choose between keeping an artifact to yourself or sharing it with anyone who has the link ΓÇö and you can publish a design or a deck as a public artifact. Only the artifact becomes public ΓÇö your conversation stays private.</li>
+<li><strong>On Team and Enterprise plans</strong>, links stay inside your organization by default. Sharing outside the organization ("anyone with the link") is available only after an Owner or Primary Owner turns on External sharing in Organization settings &gt; Artifacts.</li>
+<li><strong>On the Free plan</strong>, you can copy your work, download it, or publish it so anyone with the link can view it.</li>
+</ul>
+<p>When the work needs to leave Claude, export it. Artifacts export to files that match what you've made: a deck to .pptx or .pdf, a design to .pptx, .pdf, or .html, a doc to Google Docs or .docx. You can also copy or download any artifact directly from the artifact window.</p>
+<h2 id="tips-for-getting-the-most-from-artifacts">Tips for getting the most from artifacts</h2>
+<p><strong>Ask for the deliverable, not just the content.</strong> "Summarize our Q3 results" gets you a chat reply; "turn our Q3 results into a one-page doc for the leadership team" gets you an artifact you can share and keep working on.</p>
+<p><strong>Be specific about what you want.</strong> "Build a budget tracker" is good, but "Build a monthly budget tracker where I can input expenses by category, see a pie chart breakdown, and get a warning when I'm over budget" is better.</p>
+<p><strong>Describe the end user.</strong> Telling Claude who will use the artifact helps it make appropriate design choices. "This flowchart is for new employees" leads to different results than "This flowchart is for the engineering team."</p>
+<p><strong>Build on work you've already done.</strong> The best artifacts come at the end of a conversation, when Claude already understands the problem.</p>
+<p><strong>Refresh data when you need it current.</strong> Charts and diagrams embedded in a doc don't update on their own ΓÇö when you want the latest numbers, ask Claude to pull fresh data from your connected tools and update the chart.</p>
+<h2 id="lesson-reflection">Lesson reflection</h2>
+<p>Before moving on, consider:</p>
+<ul>
+<li>What's the deliverable you most often build by hand ΓÇö a status doc, a team deck, a one-pager ΓÇö that could start as an artifact instead?</li>
+<li>What recurring work could benefit from having an interactive artifact you can reuse?</li>
+<li>Who would you share your next piece of work with, and what should they be able to do ΓÇö view it, comment on it, or edit it with you?</li>
+</ul>
+<h2 id="whats-next">What's next</h2>
+<p>In the next lesson, you'll learn about Skills ΓÇö reusable instruction sets that teach Claude specialized workflows.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

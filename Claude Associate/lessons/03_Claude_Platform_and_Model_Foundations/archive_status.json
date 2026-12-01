@@ -1,0 +1,91 @@
+{
+  "screens": 14,
+  "source": "https://anthropic-partners.skilljar.com/content/wp/4hdejjwplbrm/7x7yg5ijqjjj/Associate_M1_vF2.html",
+  "interactive_module": "MODULE_OFFLINE.html",
+  "items": [
+    {
+      "index": 1,
+      "title": "Overview",
+      "status": "saved",
+      "textLength": 2332
+    },
+    {
+      "index": 2,
+      "title": "What to Expect from Generative AI",
+      "status": "saved",
+      "textLength": 2496
+    },
+    {
+      "index": 3,
+      "title": "Chat, Projects, Artifacts, Research",
+      "status": "saved",
+      "textLength": 3728
+    },
+    {
+      "index": 4,
+      "title": "A worked comparison",
+      "status": "saved",
+      "textLength": 1310
+    },
+    {
+      "index": 5,
+      "title": "Skills and Code Execution",
+      "status": "saved",
+      "textLength": 3465
+    },
+    {
+      "index": 6,
+      "title": "Memory",
+      "status": "saved",
+      "textLength": 1695
+    },
+    {
+      "index": 7,
+      "title": "A monthly report that got faster and more accurate at the same time",
+      "status": "saved",
+      "textLength": 1615
+    },
+    {
+      "index": 8,
+      "title": "Checkpoint",
+      "status": "interactive",
+      "textLength": 986
+    },
+    {
+      "index": 9,
+      "title": "Haiku, Sonnet, Opus",
+      "status": "saved",
+      "textLength": 3423
+    },
+    {
+      "index": 10,
+      "title": "Context Limits, Conversation Hygiene & Memory Management",
+      "status": "saved",
+      "textLength": 3502
+    },
+    {
+      "index": 11,
+      "title": "Exercise ┬╖ Pick the right feature for the job",
+      "status": "interactive",
+      "textLength": 3235
+    },
+    {
+      "index": 12,
+      "title": "Module 1 Quiz ┬╖ Platform & Model Selection",
+      "status": "interactive",
+      "textLength": 3850
+    },
+    {
+      "index": 13,
+      "title": "Five things that hold across this module",
+      "status": "saved",
+      "textLength": 2429
+    },
+    {
+      "index": 14,
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "status": "saved",
+      "textLength": 1748
+    }
+  ]
+}

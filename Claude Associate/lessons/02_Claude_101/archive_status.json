@@ -1,0 +1,119 @@
+[
+  {
+    "index": 1,
+    "title": "What is Claude?",
+    "status": "saved",
+    "videos": [
+      "https://academy.claude.com/embed/courses/claude-101/ThinkingPartnerSorter?lesson=what-is-claude&props=%7B%22title%22%3A%22Which%20of%20these%20needs%20a%20thinking%20partner%3F%20%E2%80%94%20interactive%20exercise%22%7D"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 2,
+    "title": "Your first conversation with Claude",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube-nocookie.com/embed/0vZ_UVLhSQQ"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 3,
+    "title": "Getting better results",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube-nocookie.com/embed/Zzn-g8lvLMA"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 4,
+    "title": "How you'll work with Claude on your desktop",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 5,
+    "title": "Introduction to projects",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube-nocookie.com/embed/GJ5jTgcbRHA"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 6,
+    "title": "Creating with artifacts",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 7,
+    "title": "Working with skills",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube-nocookie.com/embed/LpGpwhORWr0"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 8,
+    "title": "Connecting your tools",
+    "status": "saved",
+    "videos": [
+      "https://academy.claude.com/embed/courses/claude-101/ConnectorReachBuilder?lesson=connecting-your-tools&props=%7B%22title%22%3A%22Connect%20a%20source%2C%20ask%20for%20more%20%E2%80%94%20interactive%20exercise%22%7D"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 9,
+    "title": "Enterprise search",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 10,
+    "title": "Research for deep dives",
+    "status": "saved",
+    "videos": [
+      "https://academy.claude.com/embed/courses/claude-101/ResearchOrNot?lesson=research-mode-for-deep-dives&props=%7B%22title%22%3A%22Research%20or%20not%3F%20%E2%80%94%20interactive%20exercise%22%7D"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 11,
+    "title": "Claude in action: use-cases by role",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 12,
+    "title": "Other ways to work with Claude",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube-nocookie.com/embed/s-avRazvmLg",
+      "https://www.youtube-nocookie.com/embed/VojDzHaciKQ",
+      "https://www.youtube-nocookie.com/embed/8ZRTSIRWLu4",
+      "https://www.youtube-nocookie.com/embed/IypXvHej9eY"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 13,
+    "title": "What's next?",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 14,
+    "title": "Certificate of completion",
+    "status": "video or placeholder only",
+    "videos": [],
+    "downloads": 0
+  }
+]

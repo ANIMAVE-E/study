@@ -1,0 +1,106 @@
+[
+  {
+    "lesson": "What is Claude Code?",
+    "status": "saved",
+    "text_chars": 3040,
+    "videos": 1,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "How Claude Code works",
+    "status": "saved",
+    "text_chars": 3237,
+    "videos": 1,
+    "images": 2,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Installing Claude Code",
+    "status": "saved",
+    "text_chars": 11224,
+    "videos": 1,
+    "images": 6,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Your first prompt",
+    "status": "saved",
+    "text_chars": 10828,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "The explore → plan → code → commit workflow",
+    "status": "saved",
+    "text_chars": 11730,
+    "videos": 1,
+    "images": 4,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Context management",
+    "status": "saved",
+    "text_chars": 3408,
+    "videos": 1,
+    "images": 7,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Code review",
+    "status": "saved",
+    "text_chars": 267639,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "The CLAUDE.md file",
+    "status": "saved",
+    "text_chars": 3075,
+    "videos": 1,
+    "images": 2,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Subagents",
+    "status": "saved",
+    "text_chars": 10767,
+    "videos": 1,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Skills",
+    "status": "video transcript saved",
+    "text_chars": 437,
+    "videos": 1,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "MCP",
+    "status": "saved",
+    "text_chars": 3061,
+    "videos": 1,
+    "images": 6,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Hooks",
+    "status": "saved",
+    "text_chars": 3469,
+    "videos": 1,
+    "images": 2,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Course quiz",
+    "status": "interactive quiz",
+    "text_chars": 7296,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  }
+]

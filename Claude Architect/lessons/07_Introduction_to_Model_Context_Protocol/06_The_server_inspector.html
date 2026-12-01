@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The server inspector</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>The server inspector</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296693">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296693</a>. Videos and external links need internet access.</p>
+
+<p>When building MCP servers, you need a way to test your functionality without connecting to a full application. The Python MCP SDK includes a built-in browser-based inspector that lets you debug and test your server in real-time.</p>
+<h2>Starting the Inspector</h2>
+<p>First, make sure your Python environment is activated (check your project's README for the exact command). Then run the inspector with:</p>
+<pre><code>mcp dev mcp_server.py</code></pre>
+<p>This starts a development server and gives you a local URL, typically something like <code>http://127.0.0.1:6274</code>. Open this URL in your browser to access the MCP Inspector.</p>
+<h2>Using the Inspector Interface</h2>
+<p>The inspector interface is actively being developed, so it may look different when you use it. However, the core functionality remains consistent. Look for these key elements:</p>
+<ul>
+<li>A <strong>Connect</strong> button to start your MCP server</li>
+<li>Navigation tabs for <strong>Resources</strong>, <strong>Tools</strong>, <strong>Prompts</strong>, and other features</li>
+<li>A tools listing and testing panel</li>
+</ul>
+<p>Click the Connect button first to initialize your server. You'll see the connection status change from "Disconnected" to "Connected".</p>
+<h2>Testing Your Tools</h2>
+<p>Navigate to the Tools section and click "List Tools" to see all available tools from your server. When you select a tool, the right panel shows its details and input fields.</p>
+<p><img src="assets/09_005_The_Server_Inspector_10_1749849212534.png"/></p>
+<p>For example, to test a document reading tool:</p>
+<ol>
+<li>Select the <code>read_doc_contents</code> tool</li>
+<li>Enter a document ID (like "deposition.md")</li>
+<li>Click "Run Tool"</li>
+<li>Check the results for success and expected output</li>
+</ol>
+<p>The inspector shows both the success status and the actual returned data, making it easy to verify your tool works correctly.</p>
+<h2>Testing Tool Interactions</h2>
+<p>You can test multiple tools in sequence to verify complex workflows. For instance, after using an edit tool to modify a document, immediately test the read tool to confirm the changes were applied correctly.</p>
+<p>The inspector maintains your server state between tool calls, so edits persist and you can verify the complete functionality of your MCP server.</p>
+<h2>Development Workflow</h2>
+<p>The MCP Inspector becomes an essential part of your development process. Instead of writing separate test scripts or connecting to full applications, you can:</p>
+<ul>
+<li>Quickly iterate on tool implementations</li>
+<li>Test edge cases and error conditions</li>
+<li>Verify tool interactions and state management</li>
+<li>Debug issues in real-time</li>
+</ul>
+<p>This immediate feedback loop makes MCP server development much more efficient and helps catch issues early in the development process.</p>
+</body></html>

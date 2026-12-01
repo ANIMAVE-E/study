@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Enterprise search</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>Enterprise search</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383398">https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383398</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<style>
+.af-callout { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-figure { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.af-figure img { display: block; width: 100%; height: auto; }
+.af-figure-caption { font-size: 14px; line-height: 1.6; color: #73726C; }
+.af-figure-caption p { margin: 0; }
+.af-callout-title { font-weight: 600; margin: 0; }
+.af-callout-body p { margin: 6px 0 0; }
+.af-widget { border: 1px dashed rgba(20,20,19,0.25); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-widget-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin: 0 0 8px; }
+.af-widget p { margin: 0; }
+.af-qc { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-qc-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin-bottom: 8px; }
+.af-qc-q { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+.af-qc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-qc-opt { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #788C5D; background: #fff; color: #141413; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.af-qc-opt:hover { background: #F0EEE6; }
+.af-qc-opt.correct { background: #788C5D; color: #FAF9F5; border-color: #788C5D; }
+.af-qc-opt.incorrect { background: #fff; color: #9B3D2E; border-color: #9B3D2E; }
+.af-qc-fb { margin-top: 13px; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.af-qc-fb.ok { color: #3D4A33; }
+.af-qc-fb.no { color: #9B3D2E; }
+.af-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.af-tip-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #788C5D; padding-top: 3px; }
+.af-tip-body { flex: 1; min-width: 0; }
+.af-tip-body p { margin: 0; }
+.af-prompt { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; margin: 20px 0; overflow: hidden; }
+.af-prompt-body { padding: 16px 18px; font-size: 15px; line-height: 1.5; }
+.af-prompt-body p { margin: 0 0 8px; }
+.af-prompt-body p:last-child { margin: 0; }
+.af-prompt-foot { display: flex; justify-content: flex-end; border-top: 1px solid rgba(20,20,19,0.10); padding: 10px 18px; }
+.af-prompt-link { font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-prompt-link:hover { text-decoration: underline; }
+.af-prompt-list { list-style: none; margin: 20px 0; padding: 0; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; }
+.af-prompt-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(20,20,19,0.10); }
+.af-prompt-item:first-child { border-top: none; }
+.af-prompt-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; }
+.af-prompt-label { font-weight: 600; color: #141413; }
+.af-prompt-quote { font-style: italic; color: #57564F; }
+.af-prompt-note { display: block; color: #73726C; font-size: 13px; }
+.af-prompt-foot-sp { flex: 1; }
+.af-prompt-chips { display: inline-flex; gap: 6px; }
+.af-prompt-chip { display: inline-flex; align-items: center; border: 1px solid rgba(20,20,19,0.10); border-radius: 8px; background: #FAF9F5; padding: 3px 8px; font-size: 12px; color: #57564F; }
+.af-prompt-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.af-command { display: flex; overflow-x: auto; border-radius: 8px; background: #F0EEE6; padding: 8px 12px; margin: 16px 0; }
+.af-command code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #141413; white-space: pre; background: none; border: 0; padding: 0; }
+.af-downloads { margin: 24px 0; }
+.af-downloads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.af-download { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 0; }
+.af-download-title { margin: 0; font-weight: 600; color: #141413; }
+.af-download-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #57564F; }
+.af-download-link { align-self: flex-start; margin-top: 6px; font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-download-link:hover { text-decoration: underline; }
+.af-roadmap { background: #FAF9F5; border-radius: 12px; padding: 36px 32px 28px; margin: 24px 0; color: #141413; }
+.af-roadmap-title { font-family: Georgia, serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 28px; max-width: 8em; }
+.af-roadmap-steps { display: flex; align-items: flex-start; }
+.af-roadmap-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-roadmap-card { border-radius: 8px; padding: 14px 12px; min-height: 58px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.af-roadmap-card-title { font-family: Georgia, serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: #FAF9F5; }
+.af-roadmap-c1 { background: #6A9BCC; } .af-roadmap-c2 { background: #8FAFC4; } .af-roadmap-c3 { background: #9A9EB0; } .af-roadmap-c4 { background: #C4977A; } .af-roadmap-c5 { background: #D97757; }
+.af-roadmap-desc { display: block; font-size: 12px; line-height: 1.35; color: #73726C; padding: 0 2px; }
+.af-roadmap-arrow { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; padding-top: 20px; color: #7A7870; }
+@media (max-width: 720px) { .af-roadmap-steps { flex-direction: column; align-items: stretch; gap: 16px; } .af-roadmap-arrow { padding-top: 0; width: auto; } .af-roadmap-arrow svg { transform: rotate(90deg); } }
+.af-loop { border: 1px solid rgba(20,20,19,0.10); border-radius: 16px; background: #FAF9F5; padding: 20px; margin: 20px 0; }
+.af-loop-head { margin-bottom: 16px; }
+.af-loop-title { margin: 0 0 6px; font-family: Georgia, serif; font-weight: 600; font-size: 19px; }
+.af-loop-intro { margin: 0; font-size: 13px; color: #73726C; }
+.af-loop-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.af-loop-card { display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,19,0.08); padding: 12px; }
+.af-loop-card.emph { box-shadow: 0 0 0 1px rgba(20,20,19,0.12); }
+.af-loop-card-title { font-size: 14px; font-weight: 600; color: #141413; }
+.af-loop-card-desc { font-size: 13px; color: #73726C; }
+.af-loop-flow { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: stretch; }
+.af-loop-panel { display: flex; flex-direction: column; gap: 6px; border-radius: 10px; padding: 16px; }
+.af-loop-panel.act { background: #E5EDD9; }
+.af-loop-panel.judge { background: #DFE9F5; }
+.af-loop-panel-title { font-family: Georgia, serif; font-weight: 600; font-size: 14px; color: #141413; }
+.af-loop-panel-desc { font-size: 13px; color: #57564F; }
+.af-loop-hub { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-loop-edge { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #73726C; }
+.af-loop-hub-label { display: inline-flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 9999px; background: #fff; border: 1px solid rgba(20,20,19,0.10); font-family: Georgia, serif; font-size: 12px; font-weight: 600; text-align: center; color: #141413; }
+.af-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin: 20px 0; }
+.af-logo { height: 32px; width: auto; }
+@media (min-width: 520px) {
+  .af-loop-cards { grid-template-columns: 1fr 1fr; }
+  .af-loop-flow { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 17 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Explain what Enterprise Search is and the types of questions Enterprise Search can answer</li>
+<li>Understand how the setup process works for both admins and users</li>
+<li>Recognize how security and permissions protect organizational data</li>
+</ul>
+<div class="af-callout af-callout-note"><p class="af-callout-title">Plan availability</p><div class="af-callout-body"><p>Enterprise Search is available on Team and Enterprise plans, and must be enabled by a workspace admin. If you're on a Free, Pro, or Max plan, you can skip this lesson.</p></div></div>
+<h2 id="what-is-enterprise-search">What is Enterprise Search?</h2>
+<p>Enterprise Search adds a dedicated "Ask {Your Org Name}" option to your sidebar. This is designed specifically for finding and synthesizing knowledge buried across your company's tools and data sources. Think of Enterprise Search as a pre-built project for your entire organization ΓÇö your company's knowledge base is already loaded, so you can jump right in to get context-aware responses to your questions.</p>
+<p>Unlike regular chats with connectors enabled, Enterprise Search is specifically designed for information gathering, using custom instructions configured by the Anthropic team.</p>
+<h2 id="what-can-you-ask">What can you ask?</h2>
+<p>Enterprise Search is particularly valuable for questions that span multiple sources or require synthesizing information from across your organization. Here are some common use cases:</p>
+<p><strong>Getting up to speed</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What happened yesterday while I was out?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20happened%20yesterday%20while%20I%20was%20out%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Summarize key updates across the business from the last weekΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Summarize%20key%20updates%20across%20the%20business%20from%20the%20last%20week" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What are the current blockers on the Platform project?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20are%20the%20current%20blockers%20on%20the%20Platform%20project%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p><strong>Policy and process questions</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What is our company's remote work policy?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20is%20our%20company's%20remote%20work%20policy%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£How do I submit an expense report?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=How%20do%20I%20submit%20an%20expense%20report%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What's the process for requesting time off?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What's%20the%20process%20for%20requesting%20time%20off%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p><strong>Research and analysis</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What are the main reasons customers cite for choosing competitors?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20are%20the%20main%20reasons%20customers%20cite%20for%20choosing%20competitors%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Summarize discussions about the Q4 product roadmapΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Summarize%20discussions%20about%20the%20Q4%20product%20roadmap" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Find information about our customer onboarding processΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Find%20information%20about%20our%20customer%20onboarding%20process" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p><strong>Onboarding new team members</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£How does our authentication system work?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=How%20does%20our%20authentication%20system%20work%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Who should I talk to about learning the billing system?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Who%20should%20I%20talk%20to%20about%20learning%20the%20billing%20system%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What tools does the engineering team use for deployment?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20tools%20does%20the%20engineering%20team%20use%20for%20deployment%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p><strong>Performance and project tracking</strong></p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Find discussions and documents related to the marketing campaignΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Find%20discussions%20and%20documents%20related%20to%20the%20marketing%20campaign" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£What were the key decisions from last week's leadership meetings?ΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week's%20leadership%20meetings%3F" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Summarize team contributions to the Infrastructure initiativeΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Summarize%20team%20contributions%20to%20the%20Infrastructure%20initiative" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p>When you ask a question, Claude searches across all your connected toolsΓÇösuch as SharePoint documents, Slack conversations, Gmail threads, and Google Drive filesΓÇöand synthesizes information into a unified response. Plus, it always cites its sources so you can get the full context.</p>
+<h2 id="setting-up-enterprise-search">Setting up Enterprise Search</h2>
+<p>Enterprise Search requires a <strong>two-step setup process</strong>: first an admin configures it for the organization, then individual users authenticate with their personal accounts.</p>
+<h3 id="for-admins-owners">For admins (Owners)</h3>
+<p>The Enterprise Search project is enabled by default for all Team and Enterprise organizations, but an Owner needs to complete the initial setup before team members can use it:</p>
+<ol>
+<li>Click "Ask Your Org" in the left sidebar.</li>
+<li>Click "Set up for your org" to continue (or "Disable" to turn the feature off).</li>
+<li>Connect your organization's tools. You'll be required to choose a connector for <strong>Documents</strong> (like Google Drive or SharePoint) and <strong>Chat</strong> (like Slack or Microsoft Teams). Email is recommended but optional.</li>
+<li>Click "+ Add more" to set up any additional tools your team needs.</li>
+<li>Customize the project name. Whatever you enter will appear as "Ask [Name]" in everyone's sidebar.</li>
+<li>Add a description, then click "Finish set up."</li>
+</ol>
+<p>Once setup is complete, the project becomes available to all members of your organization.</p>
+<h3 id="for-users">For users</h3>
+<p>After an admin has set up Enterprise Search, you'll see the "Ask {Org Name}" project starred in your sidebar. Here's how to get started:</p>
+<ol>
+<li>Click on the project in your sidebar.</li>
+<li>Follow the guided onboarding flow to connect to the recommended services.</li>
+<li>Authenticate with each service you want to search (Slack, Google, Microsoft 365, etc.).</li>
+<li>Start asking Claude questions about your organization's knowledge.</li>
+</ol>
+<p>The more connectors you enable, the more comprehensive your search results will be. You can always add more connectors later by clicking "Connect" in the project's Instructions section.</p>
+<h2 id="thats-a-lot-of-data-is-this-safe">That's a lot of data ΓÇª is this safe?</h2>
+<p>In short, yes. Enterprise Search only shows what you already have permission to access in the original connected tool. Plus, your conversations remain private, and your connected data isn't indexed or stored separately.</p>
+<h2 id="lesson-reflection">Lesson reflection</h2>
+<p>Before moving on, consider:</p>
+<ul>
+<li>What questions do you frequently ask colleagues that could be answered by searching your organization's documents and communications?</li>
+<li>Are there onboarding or training scenarios where Enterprise Search could help new team members get up to speed faster?</li>
+<li>Which data sources would be most valuable to connect for your specific role?</li>
+</ul>
+<h2 id="whats-next">What's next</h2>
+<p>In the next lesson, you'll learn about Research ΓÇö Claude's capability for deep, multi-step investigations that go beyond quick lookups to comprehensive analysis.</p>
+<p>For more information on Enterprise Search, visit the <a href="https://support.claude.com/en/articles/12489464-using-enterprise-search">Anthropic Help Center</a>.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

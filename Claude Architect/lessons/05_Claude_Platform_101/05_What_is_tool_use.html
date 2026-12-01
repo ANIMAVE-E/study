@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is tool use?</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>What is tool use?</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486255">https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486255</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video"><h3 class="sjwc-section-title">Video</h3>
+<p><p><a href="https://www.youtube-nocookie.com/embed/Ao759wXbRc0">Online video: What is tool use?</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="What is tool use?"><h3 class="sjwc-section-title">What is tool use?</h3>
+<p>Your existing workflows rely on a lot of different technologies — project
+management software, databases, files. Claude can't just check these things
+itself. Instead, it relies on <strong>tools</strong>, which give Claude access to
+external data and actions.</p>
+<h2 id="what-a-tool-is">What a tool is</h2>
+<p>Simply put, a tool is a <strong>function you define and expose to Claude</strong>. You describe what it does and what inputs it takes, and Claude decides when to call it.</p>
+<p>Here's the key thing to internalize: <strong>Claude doesn't execute the tool — your code does</strong>. The flow looks like this:</p>
+<ol>
+<li><strong>Claude requests</strong> a tool call.</li>
+<li><strong>Your code executes</strong> the function.</li>
+<li><strong>The result goes back to Claude</strong>, and it keeps going.</li>
+</ol>
+<h2 id="how-tools-are-defined">How tools are defined</h2>
+<p>Tools are <strong>JSON schemas</strong> with three parts: a <strong>name</strong>, a <strong>description</strong>, and an <strong>input schema</strong>. You pass them to Claude in the request body as a <code>tools</code> array.</p>
+<p>The <strong>description</strong> is what Claude reads to decide whether to call the tool. If you write a vague description, you get bad tool use. This is the number one reason agents misfire or don't grab the tools that are available to them. Be specific.</p>
+<p>Here's what a tool definition looks like:</p>
+<pre class="language-json" tabindex="0"><code class="language-json">{
+  "name": "lookup_building_code",
+  "description": "Look up a specific building code section by its identifier. Returns the full text of that code section.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "section": {
+        "type": "string",
+        "description": "The building code section to look up"
+      }
+    },
+    "required": ["section"]
+  }
+}
+</code></pre>
+<p>So what happens when we use this? Say we send an agent a compliance report. On the first turn, Claude comes back with <strong><code>stop_reason: "tool_use"</code></strong> — that's our signal. Here's what that response looks like:</p>
+<p><img alt="An API response with stop_reason set to tool_use, containing a tool_use content block that names the tool and the input Claude wants to call it with" loading="lazy" src="assets/37e6ac925fbe21b0be0d4052be6e53bfce08c719cb9cedd1eefff5c050998cc5.png"/></p>
+<p>Our loop calls <code>lookup_building_code</code> with the parameter Claude requested, then feeds the result back as a <strong>tool result</strong> — a user message containing a <code>tool_result</code> block tied to the tool call's id:</p>
+<p><img alt="A user message containing a tool_result block with the tool_use_id and the looked-up building code text as its content" loading="lazy" src="assets/dab8a25e6e7add6d2508c64528216563a66b6064c2c74d0334639e7bb6b85e1e.png"/></p>
+<p>And Claude keeps going. At that point, we can keep calling tools and returning results to Claude until it has what it needs.</p>
+<h2 id="multiple-tools-letting-claude-pick">Multiple tools: letting Claude pick</h2>
+<p>One tool is useful, but the interesting part is giving Claude <strong>multiple tools</strong> and watching it pick which one to use, in what order.</p>
+<p>Picture this scenario: you're packing for a three-day trip to Denver, and you want both today's weather and the forecast for the next few days. So we declare two tools instead of one:</p>
+<pre class="language-typescript" tabindex="0"><code class="language-typescript">const tools = [
+  {
+    name: "get_weather",
+    description: "Get today's current weather for a city.",
+    input_schema: {
+      type: "object",
+      properties: {
+        city: { type: "string", description: "The city to check" }
+      },
+      required: ["city"]
+    }
+  },
+  {
+    name: "get_forecast",
+    description: "Get the weather forecast for the next few days for a city.",
+    input_schema: {
+      type: "object",
+      properties: {
+        city: { type: "string", description: "The city to check" }
+      },
+      required: ["city"]
+    }
+  }
+];
+</code></pre>
+<p>The loop is identical to the agent loops we've already seen. The only new piece is a <code>runTool</code> function that <strong>dispatches on the tool name</strong> with a switch statement — this block of code is just where your code actually runs:</p>
+<pre class="language-typescript" tabindex="0"><code class="language-typescript">function runTool(name, input) {
+  switch (name) {
+    case "get_weather":
+      return getWeather(input.city);
+    case "get_forecast":
+      return getForecast(input.city);
+  }
+}
+
+while (true) {
+  const response = await client.messages.create({
+    model: "claude-sonnet-5",
+    max_tokens: 1024,
+    messages,
+    tools,
+  });
+
+  if (response.stop_reason !== "tool_use") {
+    // Claude is done — this is the final answer
+    break;
+  }
+
+  messages.push({ role: "assistant", content: response.content });
+
+  const toolResults = response.content
+    .filter((block) =&gt; block.type === "tool_use")
+    .map((block) =&gt; ({
+      type: "tool_result",
+      tool_use_id: block.id,
+      content: runTool(block.name, block.input),
+    }));
+
+  messages.push({ role: "user", content: toolResults });
+}
+</code></pre>
+<p>And that's the whole pattern. Want a third tool? Add it to the array, add a case to the switch, and you're done.</p>
+<p>Run this, and you'll see Claude call <code>get_weather</code> and then <code>get_forecast</code> — sometimes in the same turn, sometimes one after the other. Then it answers: pack layers, expect snow flurries today, warming through the week.</p>
+<p>Now notice <em>how</em> Claude chose. It read the descriptions, mapped your prompt to "today's weather" and "the next few days," and picked the right tool for each. That's why your tool descriptions really matter.</p>
+<h2 id="the-tool-runner-skip-the-boilerplate">The tool runner: skip the boilerplate</h2>
+<p>You've probably already spotted two red flags with what we just wrote:</p>
+<ul>
+<li>That's a <strong>lot of code</strong> for two simple lookups.</li>
+<li>In a real codebase, you don't want to <strong>handwrite JSON schemas</strong> for every function you have. It's like writing your code twice.</li>
+</ul>
+<p>That's where the <strong>tool runner</strong> comes in. It ships in beta in the Claude SDKs: TypeScript, Python, Ruby, C#, Go, Java, and PHP. You define each tool once, and the runner handles the entire tool use / tool result loop internally.</p>
+<p>In TypeScript, the runner's recommended helper, <code>betaZodTool()</code>, describes each tool with a short schema written in Zod, a TypeScript library for declaring and validating the shape of data. The helper needs Zod 3.25.0 or later, which a fresh install gets you:</p>
+<pre class="language-bash" tabindex="0"><code class="language-bash">npm install zod
+</code></pre>
+<p>Your code shrinks down to: describe the tool, send the prompt, wait for the result. Here's the same two-tool weather demo wired through the tool runner:</p>
+<pre class="language-typescript" tabindex="0"><code class="language-typescript">import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { z } from "zod";
+
+// Wrap the same two lookups we ran by hand, each with a short Zod schema
+const weatherTool = betaZodTool({
+  name: "get_weather",
+  description: "Get today's current weather for a city.",
+  inputSchema: z.object({
+    city: z.string().describe("The city to check"),
+  }),
+  run: async ({ city }) =&gt; getWeather(city),
+});
+
+const forecastTool = betaZodTool({
+  name: "get_forecast",
+  description: "Get the weather forecast for the next few days for a city.",
+  inputSchema: z.object({
+    city: z.string().describe("The city to check"),
+  }),
+  run: async ({ city }) =&gt; getForecast(city),
+});
+
+const runner = client.beta.messages.toolRunner({
+  model: "claude-sonnet-5",
+  max_tokens: 1024,
+  messages: [
+    {
+      role: "user",
+      content:
+        "I'm packing for a three-day trip to Denver. What's the weather today and over the next few days?",
+    },
+  ],
+  tools: [weatherTool, forecastTool],
+});
+
+// Await the runner to get the final message after all the tool ping-pong has settled
+const finalMessage = await runner;
+</code></pre>
+<p>Same scenario, a fraction of the code:</p>
+<ul>
+<li><strong>No while loop</strong>, no stop reason switch, no manually pushing tool results back into messages — the runner handles all of that.</li>
+<li><strong>No handwritten JSON schemas</strong>, just a short Zod schema per tool, which also validates the input Claude sends.</li>
+<li>Each <code>run</code> function wraps the same lookup we ran by hand a minute ago.</li>
+<li>Awaiting the runner returns the final assistant message once everything has settled.</li>
+</ul>
+<p>Run it, and you get the same answer.</p>
+<h2 id="real-tools-wrap-your-existing-code">Real tools wrap your existing code</h2>
+<p>In real life, your tools wouldn't be hardcoded weather data. They'd wrap <strong>actual functions you already have in your application</strong>.</p>
+<p>Take a compliance review agent: its tools are thin wrappers around <code>lookup_building_code</code> and <code>search_building_code</code> functions that already exist in the codebase. With the tool runner, you wrap each of those functions in a short tool definition with its own Zod schema, and the agent cites specific code sections in every finding it writes:</p>
+<p><img alt="A compliance review app showing a structural report alongside agent findings, each flagged item citing the specific building code section it checked" loading="lazy" src="assets/4f12647940dbd1f6b762f36afcbfe0a134aece88896ff9f2e97f2c35b8008e94.png"/></p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li><strong>Tools give Claude access to your systems.</strong> A tool is a function you define and expose; Claude decides when to call it, and your code executes it.</li>
+<li>Tools are JSON schemas with a <strong>name</strong>, a <strong>description</strong>, and an <strong>input schema</strong>, passed in the request as a <code>tools</code> array.</li>
+<li><strong>Write specific descriptions.</strong> Vague descriptions are the number one reason agents misfire.</li>
+<li><code>stop_reason: "tool_use"</code> is your signal to run the tool and feed the result back as a tool result.</li>
+<li>For multiple tools, dispatch on the tool name. Adding a tool means adding to the array and adding a case.</li>
+<li>The SDK's <strong>tool runner</strong> (available in beta across the Claude SDKs) handles the whole loop, and in TypeScript each tool is a short definition with a Zod schema. Or you can run the loop yourself.</li>
+<li>You execute, or you delegate the loop. At the far end of that spectrum, <strong>managed agents</strong> delegate the whole agent to Anthropic.</li>
+</ul>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

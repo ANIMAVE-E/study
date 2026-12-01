@@ -1,0 +1,79 @@
+{
+  "screens": 12,
+  "source": "https://anthropic-partners.skilljar.com/content/wp/4hdejjwplbrm/3hkbvkggsy34p/Associate_M3_vF2.html",
+  "interactive_module": "MODULE_OFFLINE.html",
+  "items": [
+    {
+      "index": 1,
+      "title": "Evaluating & Validating Claude's Output",
+      "status": "saved",
+      "textLength": 3430
+    },
+    {
+      "index": 2,
+      "title": "Discernment: Evaluating Accuracy, Completeness, and Fitness",
+      "status": "saved",
+      "textLength": 3931
+    },
+    {
+      "index": 3,
+      "title": "Hallucinations, Inconsistencies & Bias",
+      "status": "saved",
+      "textLength": 3894
+    },
+    {
+      "index": 4,
+      "title": "Fact-Checking and Grounding Techniques",
+      "status": "saved",
+      "textLength": 2868
+    },
+    {
+      "index": 5,
+      "title": "Diligence: When Human Review Is Non-Negotiable",
+      "status": "saved",
+      "textLength": 2860
+    },
+    {
+      "index": 6,
+      "title": "Editing and Adapting Output for Your Audience",
+      "status": "saved",
+      "textLength": 2816
+    },
+    {
+      "index": 7,
+      "title": "Choosing Output Formats: Inline, Artifacts, Structured, Code-Executed",
+      "status": "saved",
+      "textLength": 3354
+    },
+    {
+      "index": 8,
+      "title": "Exercise: Triage the Output Set",
+      "status": "interactive",
+      "textLength": 1246
+    },
+    {
+      "index": 9,
+      "title": "Variant: Score Your Own Conversation",
+      "status": "saved",
+      "textLength": 553
+    },
+    {
+      "index": 10,
+      "title": "Module 3 Quiz: Output Evaluation & Validation",
+      "status": "interactive",
+      "textLength": 3434
+    },
+    {
+      "index": 11,
+      "title": "Key Takeaways",
+      "status": "saved",
+      "textLength": 1575
+    },
+    {
+      "index": 12,
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "status": "saved",
+      "textLength": 1731
+    }
+  ]
+}

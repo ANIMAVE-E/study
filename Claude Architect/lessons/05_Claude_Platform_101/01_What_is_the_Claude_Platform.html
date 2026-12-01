@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is the Claude Platform?</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>What is the Claude Platform?</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486250">https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486250</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video"><h3 class="sjwc-section-title">Video</h3>
+<p><p><a href="https://www.youtube-nocookie.com/embed/RfeC02NmLqs">Online video: What is the Claude Platform?</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="What is the Claude Platform?"><h3 class="sjwc-section-title">What is the Claude Platform?</h3>
+<p>The <strong>Claude Platform</strong> is Anthropic's infrastructure for building with
+Claude programmatically. Instead of chatting with Claude in a browser, you
+send structured requests from your code and get structured responses back,
+with control over every detail: which model to use, how many tokens to
+spend, what tools Claude can use, and what system instructions it follows.</p>
+<p>Concretely, the platform is made up of a few pieces:</p>
+<ul>
+<li>A <strong>REST API</strong> you can call from any language</li>
+<li><strong>SDKs</strong> for different programming languages</li>
+<li><strong>Command line interfaces</strong></li>
+<li>A <strong>console</strong> where you manage API keys, monitor usage, deploy managed agents, and test prompts</li>
+</ul>
+<h2 id="the-three-layers-of-the-platform">The three layers of the platform</h2>
+<p>A useful way to picture the platform is as three layers stacked on top of each other.</p>
+<ol>
+<li><strong>Primitives</strong> — the API building blocks tuned to Claude. This is the Messages API, tool use, files, web search, code execution, MCP servers, and skills. These are the pieces you actually call from your code.</li>
+<li><strong>Infrastructure</strong> — what you need to build and scale agentic systems past a prototype. Managed agents, retries, queues, observability — the plumbing that keeps things running when one Claude call becomes a thousand.</li>
+<li><strong>Controls</strong> — the tools for running those systems in production, like dashboards and evals. These are the dials your team uses once it's live.</li>
+</ol>
+<p><img alt="Diagram of the Claude Platform's three layers: Primitives (Messages API, tool use, files, web search, code execution, MCP), Infrastructure (managed agents, retries, queues, observability, prompt caching, memory), and Controls (dashboards, evaluations, workspaces, usage and spend limits, request logs)" loading="lazy" src="assets/c0b387c11cfeb9623b40a5f857693c4bf88212403b7307cba592b040a3d351a6.png"/></p>
+<p>The shorthand: <strong>build with primitives, scale on infrastructure, run with control.</strong></p>
+<p>You can see this structure reflected in the Claude Console itself — it's where the infrastructure and control layers live, with sections for building, managing agents, and analytics.</p>
+<h2 id="a-real-example-drafting-help-desk-replies">A real example: drafting help desk replies</h2>
+<p>Say you manage a basic help desk app, and you've been asked to add a feature: draft a reply based on the contents of a ticket, following your team's tone and guidelines. You want to wire this up to a button in the UI.</p>
+<p><img alt="A help desk app showing an open support ticket about a duplicate charge, with a Draft reply with Claude button above an empty reply box" loading="lazy" src="assets/95d639f351882b6778e264a898638447582768595d77be27fa478e7f80e8a611.png"/></p>
+<p>This is a perfect use case for the <strong>Messages API</strong>. The flow looks like this:</p>
+<ol>
+<li>Define a client</li>
+<li>Retrieve the ticket the chat refers to</li>
+<li>Call <code>messages.create</code></li>
+<li>Return the response to the button to render</li>
+</ol>
+<pre class="language-python" tabindex="0"><code class="language-python">client <span class="token operator">=</span> anthropic<span class="token punctuation">.</span>Anthropic<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+response <span class="token operator">=</span> client<span class="token punctuation">.</span>messages<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    model<span class="token operator">=</span><span class="token string">"claude-haiku-4-5"</span><span class="token punctuation">,</span>   <span class="token comment"># Haiku: a good fit for a simple drafting task</span>
+    max_tokens<span class="token operator">=</span><span class="token number">1024</span><span class="token punctuation">,</span>
+    system<span class="token operator">=</span>TONE_AND_GUIDELINES<span class="token punctuation">,</span>
+    messages<span class="token operator">=</span><span class="token punctuation">[</span>
+        <span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span> ticket_content<span class="token punctuation">}</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+
+draft <span class="token operator">=</span> response<span class="token punctuation">.</span>content
+</code></pre>
+<p>Each parameter does a specific job:</p>
+<ul>
+<li><strong>model</strong> — which model handles the request. Here that's <strong>Haiku</strong>, since drafting a reply is a simple task.</li>
+<li><strong>max_tokens</strong> — caps how long Claude's response can be.</li>
+<li><strong>system</strong> — the system prompt, where you define the role Claude plays. The relevant tone and guidelines go here.</li>
+<li><strong>messages</strong> — an array of objects. The <code>user</code> role tells Claude this is user input; the ticket content goes there.</li>
+</ul>
+<p>Then you retrieve the response and return it to the button to render. Done.</p>
+<p><img alt="The help desk app's reply box populated with a Claude-drafted refund response, with Discard and Send reply buttons and a note to review and edit before sending" loading="lazy" src="assets/0d0ae20981f7f5d29a69c70fc35854a5063c0c58eb8f454ac2571eb77ef6e308.png"/></p>
+<h2 id="from-ask-claude-a-question-to-claude-is-part-of-my-product">From "ask Claude a question" to "Claude is part of my product"</h2>
+<p>Notice what happened in that example: you're not building a chatbot from scratch. You're adding Claude into a product that already exists, and the API is how you wire it in.</p>
+<p>That's the core idea. The Claude Platform is your API-level access to Claude's models, tools, and infrastructure. It's how you go from <em>ask Claude a question</em> to <em>Claude is part of my product</em>.</p>
+<p>And when your product needs agents, the platform doesn't just hand you the model. With <strong>managed agents</strong>, it runs them for you.</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>The Claude Platform is Anthropic's infrastructure for building with Claude programmatically: a REST API, SDKs, CLIs, and a console for keys, usage, managed agents, and prompt testing.</li>
+<li>Think of it as three layers: <strong>primitives</strong> (Messages API, tool use, files, web search, code execution, MCP servers, skills), <strong>infrastructure</strong> (managed agents, retries, queues, observability), and <strong>controls</strong> (dashboards, evals).</li>
+<li>The shorthand: build with primitives, scale on infrastructure, run with control.</li>
+<li>A single <code>messages.create</code> call gives you full control over the model, response length, system prompt, and user input — enough to wire Claude into an existing feature like drafting help desk replies.</li>
+<li>The platform takes you from asking Claude questions to making Claude part of your product — and with managed agents, it can run your agents for you.</li>
+</ul>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built-in tools</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Built-in tools</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486258">https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486258</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video"><h3 class="sjwc-section-title">Video</h3>
+<p><p><a href="https://www.youtube-nocookie.com/embed/pm8iwdSIs3M">Online video: Built-in tools</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Built-in tools"><h3 class="sjwc-section-title">Built-in tools</h3>
+<p>You can build your own custom tools, but some capabilities are common enough
+that Anthropic ships them pre-built. You don't write the code. You don't
+host the sandbox. You just declare the tool, and Anthropic runs it.</p>
+<h2 id="server-tools-declared-by-you-run-by-anthropic">Server tools: declared by you, run by Anthropic</h2>
+<p>Anthropic provides <strong>server tools</strong> that run on their infrastructure. You don't execute these — Anthropic does. That means you don't need an agent loop for these calls. Claude calls the tools on its own, and the result comes back inside the same response.</p>
+<p>The main ones are:</p>
+<ul>
+<li><strong>Web search</strong> — searches the internet and returns results with citations</li>
+<li><strong>Code execution</strong> — writes and runs Python in a sandbox</li>
+<li><strong>Web fetch</strong> — retrieves full content from URLs</li>
+</ul>
+<h2 id="two-server-tools-in-one-file">Two server tools in one file</h2>
+<p>Let's check out some of the big ones in one file: two <code>messages.create</code> calls, one with web search and one with code execution.</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> anthropic
+
+client <span class="token operator">=</span> anthropic<span class="token punctuation">.</span>Anthropic<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># Call 1: web search — Anthropic runs the search server-side</span>
+search_response <span class="token operator">=</span> client<span class="token punctuation">.</span>messages<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    model<span class="token operator">=</span><span class="token string">"claude-opus-5"</span><span class="token punctuation">,</span>
+    max_tokens<span class="token operator">=</span><span class="token number">1024</span><span class="token punctuation">,</span>
+    tools<span class="token operator">=</span><span class="token punctuation">[</span><span class="token punctuation">{</span><span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"web_search_20260209"</span><span class="token punctuation">,</span> <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"web_search"</span><span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    messages<span class="token operator">=</span><span class="token punctuation">[</span>
+        <span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span> <span class="token string">"What is Anthropic's latest model release? Answer in one sentence."</span><span class="token punctuation">}</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+
+<span class="token keyword">for</span> block <span class="token keyword">in</span> search_response<span class="token punctuation">.</span>content<span class="token punctuation">:</span>
+    <span class="token keyword">if</span> block<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"server_tool_use"</span><span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Tool call: </span><span class="token interpolation"><span class="token punctuation">{</span>block<span class="token punctuation">.</span>name<span class="token punctuation">}</span></span><span class="token string"> — </span><span class="token interpolation"><span class="token punctuation">{</span>block<span class="token punctuation">.</span><span class="token builtin">input</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">elif</span> block<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"text"</span><span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span>block<span class="token punctuation">.</span>text<span class="token punctuation">)</span>
+
+<span class="token comment"># Call 2: code execution — Claude writes and runs Python in a sandbox</span>
+code_response <span class="token operator">=</span> client<span class="token punctuation">.</span>messages<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    model<span class="token operator">=</span><span class="token string">"claude-opus-5"</span><span class="token punctuation">,</span>
+    max_tokens<span class="token operator">=</span><span class="token number">1024</span><span class="token punctuation">,</span>
+    tools<span class="token operator">=</span><span class="token punctuation">[</span><span class="token punctuation">{</span><span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"code_execution_20260120"</span><span class="token punctuation">,</span> <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"code_execution"</span><span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    messages<span class="token operator">=</span><span class="token punctuation">[</span>
+        <span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span> <span class="token string">"Calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"</span><span class="token punctuation">}</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+
+<span class="token keyword">for</span> block <span class="token keyword">in</span> code_response<span class="token punctuation">.</span>content<span class="token punctuation">:</span>
+    <span class="token keyword">if</span> block<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"server_tool_use"</span><span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Tool call: </span><span class="token interpolation"><span class="token punctuation">{</span>block<span class="token punctuation">.</span>name<span class="token punctuation">}</span></span><span class="token string"> — </span><span class="token interpolation"><span class="token punctuation">{</span>block<span class="token punctuation">.</span><span class="token builtin">input</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">elif</span> block<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"bash_code_execution_tool_result"</span><span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"stdout: </span><span class="token interpolation"><span class="token punctuation">{</span>block<span class="token punctuation">.</span>content<span class="token punctuation">.</span>stdout<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">elif</span> block<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"text"</span><span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span>block<span class="token punctuation">.</span>text<span class="token punctuation">)</span>
+</code></pre>
+<p>Two things to notice:</p>
+<ol>
+<li><strong>There's no agent loop here.</strong> We don't switch on <code>stop_reason</code>. We don't push tool results back. Anthropic runs the tool server-side, and the response already contains the result.</li>
+<li><strong>The response has new block types.</strong> A <code>server_tool_use</code> block for the tool call, a code execution tool result block for the output, plus the regular <code>text</code> blocks.</li>
+</ol>
+<h2 id="running-it">Running it</h2>
+<p>For web search, you'll see Claude's tool call printed, then a one-sentence answer about the latest model release with the search citations folded in.</p>
+<p>For code execution, you'll see the actual Python Claude wrote, the stdout from the sandbox running it, and a final text answer.</p>
+<p>We didn't have to spin up a search crawler. We didn't run a Python sandbox. We declared two tools and got both for free.</p>
+<h2 id="the-other-category-client-tools">The other category: client tools</h2>
+<p>Worth knowing the other category exists. <strong>Client tools</strong> run where your code runs. Anthropic publishes their schemas and trains Claude on them, so you don't have to define the schema yourself. Two examples:</p>
+<ul>
+<li><strong>Memory</strong> — Claude reads and writes memory across sessions</li>
+<li><strong>Bash</strong> — a persistent bash shell so Claude can execute commands</li>
+</ul>
+<p><img alt="The Anthropic docs table of built-in tools, with memory and bash listed as client tools alongside server tools like web fetch and code execution" loading="lazy" src="assets/e1774053aa114f686c3fd446febc366ccd93ba98b80c25625a8164ac18ddd5fd.png"/></p>
+<p>They have the same shape as a custom tool, but the schema is built into Claude. Your code still runs them: for memory, four of the SDKs ship a helper that handles Claude's memory calls against storage you provide, and for bash, your application runs the shell itself.</p>
+<h2 id="why-this-matters-in-production">Why this matters in production</h2>
+<p>In a production app, this is the shortest path to features that would otherwise take weeks. Web search can power a fact-check endpoint that verifies every numeric and regulatory claim in a draft against the live web.</p>
+<p><img alt="A proposal review app using web search to fact-check the regulatory and numeric claims in a draft proposal" loading="lazy" src="assets/b99c7263b4d1f12e776017eca4f4d3557669c2b0e7a89ad56a84f5a560e845c1.png"/></p>
+<p>One reminder, though: just because something is validated on the internet doesn't mean it's true. Always double-check Claude's work.</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li><strong>Server tools</strong> — web search, code execution, web fetch — are declared in your <code>tools</code> array. Anthropic runs them.</li>
+<li>You get the result in the same response, with <strong>no agent loop required</strong>. Look for <code>server_tool_use</code> and tool result blocks alongside the regular text blocks.</li>
+<li><strong>Client tools</strong> like memory and bash run where your code runs. The schema is built into Claude, four of the SDKs ship a helper for memory, and for bash, your code runs the shell.</li>
+<li>The "hosted by Anthropic" idea scales all the way up: <strong>managed agents</strong> apply it to the entire agent, not just one tool.</li>
+</ul>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

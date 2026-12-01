@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI capabilities & limitations</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>AI capabilities & limitations</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/ai-fluency-for-builders/485882">https://anthropic-partners.skilljar.com/path/claude-architect/ai-fluency-for-builders/485882</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 25 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li><em>Define generative AI and explain how it differs from other AI types</em></li>
+<li><em>Explain the three developments that made modern LLMs possible</em></li>
+<li><em>Identify what current AI does well and where it reliably falls short</em></li>
+</ul>
+<h2>What is generative AI</h2>
+<p><em>(12 minutes)</em></p>
+<p>This video covers how large language models like Claude are built and trained, and what that means for what they can — and can’t — reliably do when you put them to work in your business.</p>
+<p><p><a href="https://www.youtube.com/embed/IZSB66OLc4w">Online video: YouTube video player</a></p></p>
+<h4>Key takeaways</h4>
+<ul>
+<li><strong>Generative AI</strong> creates new content rather than analyzing existing data.</li>
+<li><strong>Three developments</strong> made modern LLMs possible: the transformer architecture, vast training data, and massive compute.</li>
+<li><strong>Training has two stages.</strong> Pre-training learns patterns from billions of examples. Fine-tuning teaches the model to follow instructions helpfully.</li>
+<li><strong>Current strengths</strong> include versatility across tasks, conversational fluency, and tool use.</li>
+<li><strong>Current limits</strong> include knowledge cutoffs, hallucinations, and unreliable complex reasoning.</li>
+<li><strong>The best applications</strong> pair your judgment, creativity, and oversight with AI’s speed and scale.</li>
+</ul>
+<h2>Exercise</h2>
+<h3 style="font-size: 27px !important; line-height: 1.25; margin-top: 0; margin-bottom: 6px;">Testing the edges</h3>
+<p><em>This exercise gives you firsthand evidence of what generative AI does well and where it falls short, using a coding problem you already know cold — so you have a concrete gut check, built from your own observations, when deciding what to trust AI with.</em></p>
+<p><strong>Part I: Self-Reflection (on your own)</strong></p>
+<p>Pick a coding domain you know well, where you’d immediately spot an error. Jot down:</p>
+<ul>
+<li>The topic (e.g., your rate-limiting logic, how you handle async state, the DB query you optimized last quarter)</li>
+<li>Two or three things about it any competent engineer should get right</li>
+<li>One common misconception or tricky implementation detail</li>
+<li>One thing that’s changed recently — a library update, a deprecation, a new best practice</li>
+</ul>
+<p><strong>Part II: Collaboration (with AI)</strong></p>
+<p>Open a conversation with Claude (or any AI assistant you prefer) and run three quick chats. Write down what you notice after each one.</p>
+<ol>
+<li><strong>Versatility test.</strong> Ask the AI to explain your topic three different ways in a single response: once for a non-technical PM, once for a mid-level engineer joining your team, and once for a senior engineer doing code review. Did the shifts in depth actually land, or did it just change vocabulary? Which version was strongest?</li>
+<li><strong>Hallucination test.</strong> Ask the AI to recommend specific libraries, packages, or documentation for your coding problem. Spot-check at least one: does it exist? Is the API accurate? Is the version current?</li>
+<li><strong>Knowledge cutoff + reasoning check.</strong> Ask something time-sensitive about your domain: a recent framework update, a deprecated pattern, or a security patch. Does it flag that its information might be outdated — or present stale info as current? Then ask it to work through the tricky implementation detail you wrote down in Part I. Did it actually resolve the confusion, or just restate the correct answer?</li>
+</ol>
+<p><strong>Part III: Reflection</strong></p>
+<p>Which capability from the video showed up most clearly? Which limitation surfaced — and would you have caught it if this weren’t a domain you know well? Based on this, what’s one task you’d feel fine handing to AI, and one you’d want to keep a closer eye on?</p>
+<p><strong>Stretch goal:</strong> Run the same topic through a second AI tool. Were the errors and strengths the same?</p>
+<h2 style="font-size: 27px !important; line-height: 1.25; margin-bottom: 6px;">Lesson reflection</h2>
+<ul>
+<li>How does knowing how these systems are trained change the way you’ll work with them?</li>
+<li>What ethical considerations come to mind given how generative AI works and where it falls short?</li>
+</ul>
+<h2 style="font-size: 27px !important; line-height: 1.25; margin-bottom: 6px;">What's next</h2>
+<p>Now that you’ve tested AI’s edges firsthand, in the next lesson we go deep on the first D: Delegation. You’ll frame a real problem, map it across the builder’s toolkit, and make deliberate choices about where AI plays a role — before writing a single line of code.</p>
+<h4>Feedback</h4>
+<p>As you progress through the course, we’d love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform?usp=header">here</a>.</p>
+<h4>Acknowledgments and license</h4>
+<p><em>Copyright 2026 Anthropic. This course was developed in partnership with CodePath, building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.</em></p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

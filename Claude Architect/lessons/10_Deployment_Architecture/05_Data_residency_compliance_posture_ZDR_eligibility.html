@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data residency, compliance posture, ZDR eligibility</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Data residency, compliance posture, ZDR eligibility</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/deployment-architecture/486599">https://anthropic-partners.skilljar.com/path/claude-architect/deployment-architecture/486599</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<div>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+.cs-lesson { min-height: 100vh; }
+
+/* Lock this lesson to a light color scheme so the browser cannot auto-invert
+   colors when the user is in dark mode. */
+.cs-lesson {
+  color-scheme: light !important;
+
+  --ink: #141413;
+  --cream: #faf9f5;
+  --warm: #f2efe8;
+  --sand: #e8e6dc;
+  --stone: #b0aea5;
+  --rust: #d97757;
+  --blue: #6a9bcc;
+  --sage: #788c5d;
+  --ink-80: rgba(20,20,19,0.80);
+  --ink-65: rgba(20,20,19,0.65);
+  --ink-55: rgba(20,20,19,0.55);
+  --ink-30: rgba(20,20,19,0.30);
+  --ink-10: rgba(20,20,19,0.10);
+  --on-dark: #faf9f5;
+  --on-dark-70: rgba(250,249,245,0.70);
+  --on-dark-40: rgba(250,249,245,0.40);
+  --on-dark-12: rgba(250,249,245,0.12);
+  --on-dark-06: rgba(250,249,245,0.06);
+  --rust-15: rgba(217,119,87,0.15);
+  --rust-30: rgba(217,119,87,0.30);
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-full: 9999px;
+  --border: 1.5px solid var(--sand);
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  font-family: 'Poppins', Arial, sans-serif !important;
+  color: #141413 !important;
+  background: #faf9f5 !important;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+}
+
+.cs-lesson *,
+.cs-lesson *::before,
+.cs-lesson *::after { box-sizing: border-box; }
+
+.cs-lesson p { margin: 0; }
+
+/* Reveal animation */
+@keyframes csFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cs-lesson .cs-reveal { opacity: 0; }
+.cs-lesson .cs-reveal.cs-in { animation: csFadeUp 0.7s var(--ease-out) both; }
+.cs-lesson .cs-d-1 { animation-delay: 0.05s; }
+.cs-lesson .cs-d-2 { animation-delay: 0.15s; }
+.cs-lesson .cs-d-3 { animation-delay: 0.27s; }
+
+/* ─── HERO ─── */
+.cs-lesson .cs-hero { background: #141413 !important; color: #faf9f5 !important; padding: 72px 56px 80px; border-radius: var(--r-lg); margin-bottom: 56px; transition: padding 0.45s var(--ease-out), margin-bottom 0.45s var(--ease-out), border-radius 0.45s var(--ease-out); }
+.cs-lesson .cs-hero-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+/* Collapsed hero: after the learner first navigates away from topic 1, the
+   hero shrinks to a compact identity bar so it stops eating the viewport. */
+.cs-lesson .cs-hero.cs-hero-mini { padding: 22px 32px 24px; margin-bottom: 28px; border-radius: var(--r-md); }
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-eye { margin-bottom: 8px; }
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-h1 { font-size: 19px !important; letter-spacing: -0.4px; margin: 0 !important; line-height: 1.25 !important; }
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-lede,
+.cs-lesson .cs-hero.cs-hero-mini .cs-chips { display: none; }
+.cs-lesson .cs-hero-eye::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-hero-h1 { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(32px, 4.6vw, 52px) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -1.5px; color: #faf9f5 !important; margin: 0 0 22px !important; transition: font-size 0.45s var(--ease-out), letter-spacing 0.45s var(--ease-out); }
+.cs-lesson .cs-hero-h1 em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-hero-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17.5px; line-height: 1.7; color: rgba(250,249,245,0.70) !important; max-width: 620px; margin-bottom: 36px; }
+
+/* ─── SECTION SHELL ─── */
+.cs-lesson .cs-section { margin-bottom: 64px; }
+.cs-lesson .cs-section:last-child { margin-bottom: 0; }
+.cs-lesson .cs-eyebrow { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.cs-lesson .cs-eyebrow::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-h2 { margin: 0 0 18px !important; }
+.cs-lesson .cs-h2 em { font-style: normal !important; font-family: inherit !important; font-weight: inherit !important; font-size: inherit !important; color: inherit !important; }
+.cs-lesson .cs-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17px; line-height: 1.7; color: rgba(20,20,19,0.65) !important; max-width: 700px; margin: 0 0 22px; }
+.cs-lesson .cs-body { font-family: 'Lora', Georgia, serif !important; font-size: 16px; line-height: 1.75; color: rgba(20,20,19,0.80) !important; max-width: 720px; margin: 0; }
+.cs-lesson .cs-body strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── PRINCIPLE CALLOUT ─── */
+.cs-lesson .cs-principle { background: #141413 !important; color: #faf9f5 !important; border-radius: 14px; padding: 30px 36px; margin-top: 8px; }
+.cs-lesson .cs-principle-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-principle-q { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: italic; line-height: 1.6; color: #faf9f5 !important; }
+.cs-lesson .cs-principle-q strong { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: italic; line-height: 1.6; color: #d97757 !important; }
+
+/* ─── INFO GRID (2-COLUMN) ─── */
+.cs-lesson .cs-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 10px; border: 1.5px solid #e8e6dc; border-radius: 14px; overflow: hidden; background: #f2efe8; }
+.cs-lesson .cs-info-cell { padding: 22px 24px; border-right: 1.5px solid #e8e6dc; background: transparent; }
+.cs-lesson .cs-info-cell:nth-child(2n) { border-right: none; }
+.cs-lesson .cs-info-cell:nth-child(-n+2) { border-bottom: 1.5px solid #e8e6dc; }
+.cs-lesson .cs-info-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-info-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 14.5px; font-weight: 700; color: #141413 !important; margin-bottom: 6px; line-height: 1.3; }
+.cs-lesson .cs-info-b { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.55; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-info-b strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── FIT CARDS (2-CARD CONTRAST) ─── */
+.cs-lesson .cs-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+.cs-lesson .cs-fit-card { border: var(--border); border-radius: var(--r-md); padding: 26px 24px; background: #f2efe8 !important; color: #141413 !important; }
+.cs-lesson .cs-fit-card.cs-accent { background: #141413 !important; color: #faf9f5 !important; border-color: #141413; }
+.cs-lesson .cs-fit-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(20,20,19,0.55) !important; margin-bottom: 14px; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-lbl { color: #d97757 !important; }
+.cs-lesson .cs-fit-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 17px; font-weight: 700; color: #141413 !important; margin-bottom: 10px; line-height: 1.3; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-h { color: #faf9f5 !important; }
+.cs-lesson .cs-fit-b { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-b { color: rgba(250,249,245,0.70) !important; }
+
+/* ─── FLOW DIAGRAM ─── */
+.cs-lesson .cs-flow { display: flex; flex-direction: column; gap: 0; margin-top: 14px; background: #f2efe8; border: 1.5px solid #e8e6dc; border-radius: 14px; padding: 30px 28px; }
+.cs-lesson .cs-flow-step { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; padding: 14px 0; position: relative; }
+.cs-lesson .cs-flow-step:not(:last-child)::after { content: ''; position: absolute; left: 26px; top: 64px; bottom: -14px; width: 2px; background: linear-gradient(to bottom, #d97757 0%, #d97757 60%, transparent 100%); }
+.cs-lesson .cs-flow-num { width: 54px; height: 54px; border-radius: 50%; background: #faf9f5; border: 1.5px solid #d97757; color: #d97757; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', Arial, sans-serif !important; font-size: 18px; font-weight: 700; flex-shrink: 0; position: relative; z-index: 2; }
+.cs-lesson .cs-flow-num.cs-terminal { background: #d97757; color: #fff; }
+.cs-lesson .cs-flow-content { padding-top: 6px; }
+.cs-lesson .cs-flow-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #141413 !important; margin-bottom: 6px; }
+.cs-lesson .cs-flow-h em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 700 !important; }
+.cs-lesson .cs-flow-b { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.6; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-flow-b strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── CAROUSEL TOPIC NAVIGATION ───
+   One topic visible at a time. The down arrow hides the current topic and
+   shows the next; the up arrow above the content returns to the previous.
+   Built on existing tokens only. */
+/* All topics are shown at once (carousel nav removed). */
+.cs-lesson .cs-topic { display: block; }
+.cs-lesson .cs-topicnav { display: none !important; }
+/* Scroll-style transitions: outgoing content scrolls up off the page, incoming
+   scrolls in from below. Reversed when navigating back up. */
+@keyframes csExitUp   { from { opacity: 1; transform: translateY(0); }     to { opacity: 0; transform: translateY(-110px); } }
+@keyframes csEnterUp  { from { opacity: 0; transform: translateY(110px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes csExitDown { from { opacity: 1; transform: translateY(0); }     to { opacity: 0; transform: translateY(110px); } }
+@keyframes csEnterDown{ from { opacity: 0; transform: translateY(-110px); } to { opacity: 1; transform: translateY(0); } }
+.cs-lesson .cs-topic.cs-exit-up    { animation: csExitUp 0.38s var(--ease-out) both; }
+.cs-lesson .cs-topic.cs-enter-up   { animation: csEnterUp 0.5s var(--ease-out) both; }
+.cs-lesson .cs-topic.cs-exit-down  { animation: csExitDown 0.38s var(--ease-out) both; }
+.cs-lesson .cs-topic.cs-enter-down { animation: csEnterDown 0.5s var(--ease-out) both; }
+@keyframes csPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(217,119,87,0.45); }
+  70%  { box-shadow: 0 0 0 16px rgba(217,119,87,0); }
+  100% { box-shadow: 0 0 0 0 rgba(217,119,87,0); }
+}
+.cs-lesson .cs-topicnav { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 40px 0 64px; }
+.cs-lesson.cs-shown-all .cs-topicnav { display: none; }
+.cs-lesson .cs-next-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(20,20,19,0.55) !important; text-align: center; }
+.cs-lesson .cs-next-lbl strong { color: #d97757 !important; font-weight: 700; }
+.cs-lesson .cs-nav-btn { width: 58px; height: 58px; border-radius: 50%; background: #d97757 !important; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: csPulse 2.2s var(--ease-out) infinite; transition: transform 0.2s var(--ease-out), background 0.2s; }
+.cs-lesson .cs-nav-btn:hover { transform: translateY(3px); background: #c6613f !important; }
+.cs-lesson .cs-topicnav-up .cs-nav-btn { width: 42px; height: 42px; background: transparent !important; border: 1.5px solid rgba(20,20,19,0.30) !important; animation: none; }
+.cs-lesson .cs-topicnav-up .cs-nav-btn:hover { transform: translateY(-3px); border-color: #141413 !important; background: transparent !important; }
+/* When the hero has collapsed to its mini bar, its bottom margin shrinks, so
+   the pill's negative top margin would make them touch. Restore a clear gap. */
+.cs-lesson .cs-hero-mini + .cs-showall-wrap { margin-top: 24px; }
+
+/* ─── SIMULATION CONSOLE ───
+   The scored scenario lives in a full-width dark panel that reads as a
+   different mode from the lesson content. Sticky HUD tracks score and
+   progress; a trail rail down the left connects decision nodes that fill
+   with the learner's score color. Tokens only; div[role=button] choices. */
+@keyframes csBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.25; } }
+.cs-lesson .cs-sim { background: #141413 !important; border-radius: 24px; padding: 0 0 34px; margin-top: 18px; overflow: visible; }
+.cs-lesson .cs-sim-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #d97757 !important; border-radius: 24px 24px 0 0; padding: 16px 28px; }
+.cs-lesson .cs-sim-dot { width: 10px; height: 10px; border-radius: 50%; background: #141413; animation: csBlink 1.4s steps(1) infinite; flex-shrink: 0; }
+.cs-lesson .cs-sim-badge { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #141413 !important; }
+.cs-lesson .cs-sim-title { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(20,20,19,0.70) !important; margin-left: auto; }
+.cs-lesson .cs-sim-intro { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; color: rgba(250,249,245,0.70) !important; padding: 22px 28px 0; max-width: 680px; }
+.cs-lesson .cs-sim-intro strong { color: #faf9f5 !important; font-weight: 600; }
+.cs-lesson .cs-sim-hud { position: sticky; top: 10px; z-index: 6; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: #141413 !important; border: 1.5px solid rgba(250,249,245,0.12); border-radius: 9999px; padding: 12px 22px; margin: 20px 24px 8px; }
+.cs-lesson .cs-scn-meter-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(250,249,245,0.70) !important; white-space: nowrap; }
+.cs-lesson .cs-scn-meter-lbl strong { color: #d97757 !important; }
+.cs-lesson .cs-scn-track { flex: 1; min-width: 90px; height: 6px; background: rgba(250,249,245,0.12); border-radius: 3px; overflow: hidden; }
+.cs-lesson .cs-scn-fill { height: 100%; width: 0%; background: #d97757; border-radius: 3px; transition: width 0.5s var(--ease-out); }
+.cs-lesson .cs-hud-dots { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.cs-lesson .cs-hud-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(250,249,245,0.40); background: transparent; transition: all 0.3s; }
+.cs-lesson .cs-hud-dot.cs-dot-now { border-color: #d97757; animation: csPulse 2.2s var(--ease-out) infinite; }
+.cs-lesson .cs-hud-dot.cs-dot-2 { background: #788c5d !important; border-color: #788c5d; }
+.cs-lesson .cs-hud-dot.cs-dot-1 { background: #d97757 !important; border-color: #d97757; }
+.cs-lesson .cs-hud-dot.cs-dot-0 { background: #b0aea5 !important; border-color: #b0aea5; }
+.cs-lesson .cs-sim-steps { padding: 18px 28px 0; }
+.cs-lesson .cs-scn-step { display: none; grid-template-columns: 46px 1fr; gap: 16px; padding-bottom: 30px; position: relative; }
+.cs-lesson .cs-scn-step.cs-open { display: grid; }
+.cs-lesson .cs-scn-step:not(:last-of-type)::after { content: ''; position: absolute; left: 21px; top: 50px; bottom: -4px; width: 2px; background: linear-gradient(to bottom, rgba(250,249,245,0.25), rgba(250,249,245,0.05)); }
+.cs-lesson .cs-sim-node { width: 44px; height: 44px; border-radius: 50%; border: 2px dashed rgba(250,249,245,0.40); background: #141413; color: rgba(250,249,245,0.70) !important; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', Arial, sans-serif !important; font-size: 13px; font-weight: 700; position: relative; z-index: 2; transition: all 0.3s; }
+.cs-lesson .cs-scn-step.cs-open .cs-sim-node:not(.cs-node-2):not(.cs-node-1):not(.cs-node-0) { border-color: #d97757; border-style: solid; color: #d97757 !important; animation: csPulse 2.2s var(--ease-out) infinite; }
+.cs-lesson .cs-sim-node.cs-node-2 { background: #788c5d !important; border: 2px solid #788c5d; color: #faf9f5 !important; animation: none; }
+.cs-lesson .cs-sim-node.cs-node-1 { background: #d97757 !important; border: 2px solid #d97757; color: #faf9f5 !important; animation: none; }
+.cs-lesson .cs-sim-node.cs-node-0 { background: #b0aea5 !important; border: 2px solid #b0aea5; color: #141413 !important; animation: none; }
+.cs-lesson .cs-decision-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-decision-q { font-family: 'Lora', Georgia, serif !important; font-size: 16.5px; line-height: 1.6; color: #faf9f5 !important; margin-bottom: 16px; max-width: 680px; }
+.cs-lesson .cs-decision-q strong { color: #d97757 !important; font-weight: 600 !important; font-style: normal !important; font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-choice-hint { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 10px; }
+.cs-lesson .cs-choices { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 8px; max-width: 680px; }
+.cs-lesson .cs-choice { display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border: 1.5px solid rgba(250,249,245,0.30); border-radius: 14px; padding: 16px 18px; cursor: pointer; text-align: left; width: 100%; transition: all 0.25s cubic-bezier(0.25,0.46,0.45,0.94); }
+.cs-lesson .cs-choice:hover:not(.cs-locked) { border-color: #d97757; transform: translateX(6px); box-shadow: 0 4px 18px rgba(0,0,0,0.35); }
+.cs-lesson .cs-c-badge { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #d97757; color: #d97757 !important; background: transparent; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', Arial, sans-serif !important; font-size: 14px; font-weight: 700; flex-shrink: 0; transition: all 0.2s; }
+.cs-lesson .cs-choice:hover:not(.cs-locked) .cs-c-badge { background: #d97757 !important; color: #faf9f5 !important; }
+.cs-lesson .cs-choice .cs-c-label { font-family: 'Poppins', Arial, sans-serif !important; font-size: 13.5px; font-weight: 700; color: #141413 !important; margin-bottom: 4px; }
+.cs-lesson .cs-choice .cs-c-body { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.5; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-c-go { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #d97757 !important; display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: all 0.2s; white-space: nowrap; }
+.cs-lesson .cs-choice:hover:not(.cs-locked) .cs-c-go { opacity: 1; transform: translateX(0); }
+.cs-lesson .cs-choice.cs-locked { cursor: default; }
+.cs-lesson .cs-choice.cs-locked .cs-c-go { display: none; }
+.cs-lesson .cs-choice.cs-locked:not(.cs-best):not(.cs-pickedwrong) { opacity: 0.4; }
+.cs-lesson .cs-choice.cs-best { border-color: #788c5d !important; box-shadow: inset 4px 0 0 #788c5d; }
+.cs-lesson .cs-choice.cs-best .cs-c-badge { background: #788c5d !important; border-color: #788c5d !important; color: #faf9f5 !important; }
+.cs-lesson .cs-choice.cs-pickedwrong { border-color: #d97757 !important; box-shadow: inset 4px 0 0 #d97757; }
+.cs-lesson .cs-feedback { margin-top: 14px; max-width: 680px; border-radius: 14px; font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.35s, max-height 0.35s, padding 0.35s, margin-top 0.35s; padding: 0 22px; }
+.cs-lesson .cs-feedback.cs-visible { opacity: 1; max-height: 420px; padding: 18px 22px; }
+.cs-lesson .cs-feedback.cs-fb-2 { background: rgba(120,140,93,0.18) !important; border: 1.5px solid #788c5d; border-left: 5px solid #788c5d; color: #faf9f5 !important; }
+.cs-lesson .cs-feedback.cs-fb-1 { background: rgba(217,119,87,0.15) !important; border: 1.5px solid #d97757; border-left: 5px solid #d97757; color: #faf9f5 !important; }
+.cs-lesson .cs-feedback.cs-fb-0 { background: rgba(250,249,245,0.06) !important; border: 1.5px solid #b0aea5; border-left: 5px solid #b0aea5; color: rgba(250,249,245,0.80) !important; }
+.cs-lesson .cs-feedback strong { color: #faf9f5 !important; font-weight: 600; font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-scn-pts { display: inline-block; font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px; }
+.cs-lesson .cs-scn-pts.cs-pts-2 { background: #788c5d !important; color: #faf9f5 !important; }
+.cs-lesson .cs-scn-pts.cs-pts-1 { background: #d97757 !important; color: #faf9f5 !important; }
+.cs-lesson .cs-scn-pts.cs-pts-0 { background: #b0aea5 !important; color: #141413 !important; }
+.cs-lesson .cs-scn-score { display: none; margin: 14px 28px 0; padding: 30px 34px; border-radius: 14px; background: rgba(250,249,245,0.06) !important; border: 1.5px solid rgba(250,249,245,0.12); color: #faf9f5 !important; }
+.cs-lesson .cs-scn-score.cs-visible { display: block; }
+.cs-lesson .cs-scn-score-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 12px; }
+.cs-lesson .cs-scn-score-num { font-family: 'Lora', Georgia, serif !important; font-size: 56px; font-weight: 600; line-height: 1; color: #faf9f5 !important; margin-bottom: 6px; }
+.cs-lesson .cs-scn-score-num .cs-scn-denom { font-size: 0.42em; color: rgba(250,249,245,0.40) !important; }
+.cs-lesson .cs-scn-verdict { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #d97757 !important; margin-bottom: 12px; }
+.cs-lesson .cs-scn-trail { display: flex; align-items: center; gap: 0; margin: 6px 0 18px; flex-wrap: wrap; }
+.cs-lesson .cs-trail-node { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', Arial, sans-serif !important; font-size: 13px; font-weight: 700; color: #faf9f5 !important; flex-shrink: 0; }
+.cs-lesson .cs-trail-node.cs-dot-2 { background: #788c5d !important; }
+.cs-lesson .cs-trail-node.cs-dot-1 { background: #d97757 !important; }
+.cs-lesson .cs-trail-node.cs-dot-0 { background: #b0aea5 !important; color: #141413 !important; }
+.cs-lesson .cs-trail-line { width: 34px; height: 2px; background: rgba(250,249,245,0.25); flex-shrink: 0; }
+.cs-lesson .cs-trail-cap { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 8px; }
+.cs-lesson .cs-scn-score-body { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.7; color: rgba(250,249,245,0.70) !important; }
+.cs-lesson .cs-scn-score-body strong { color: #faf9f5 !important; font-weight: 600; }
+.cs-lesson .cs-reset-btn { margin-top: 18px; padding: 9px 18px; font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; border-radius: 9999px; background: transparent !important; color: rgba(250,249,245,0.70) !important; border: 1.5px solid rgba(250,249,245,0.40) !important; cursor: pointer; }
+.cs-lesson .cs-reset-btn:hover { color: #faf9f5 !important; border-color: #faf9f5 !important; }
+
+/* ─── ARTIFACT BLOCK ─── */
+.cs-lesson .cs-artefact { background: #faf9f5 !important; border: 2px dashed #d97757; border-radius: 14px; padding: 22px 26px; margin: 6px 0 22px; }
+.cs-lesson .cs-artefact-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.cs-lesson .cs-artefact-icon-wrap { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #d97757; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cs-lesson .cs-artefact-eyebrow { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 2px; }
+.cs-lesson .cs-artefact-meta { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; color: rgba(20,20,19,0.45) !important; letter-spacing: 0.3px; }
+.cs-lesson .cs-artefact-title { font-family: 'Poppins', Arial, sans-serif !important; font-size: 15px; font-weight: 700; color: #141413 !important; margin-bottom: 8px; line-height: 1.35; }
+.cs-lesson .cs-artefact-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.65; color: rgba(20,20,19,0.70) !important; margin-bottom: 12px; }
+.cs-lesson .cs-artefact-body strong { color: #141413 !important; font-weight: 600; }
+.cs-lesson .cs-artefact-step { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+.cs-lesson .cs-artefact-step:last-child { margin-bottom: 0; }
+.cs-lesson .cs-artefact-num { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; color: #d97757 !important; min-width: 20px; flex-shrink: 0; padding-top: 1px; }
+.cs-lesson .cs-artefact-step-text { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.6; color: rgba(20,20,19,0.65) !important; }
+
+/* ─── PRACTICE ─── */
+.cs-lesson .cs-practice { background: rgba(120,140,93,0.10) !important; border: 1.5px solid rgba(120,140,93,0.35); border-radius: 14px; padding: 18px 22px; display: flex; gap: 14px; align-items: flex-start; margin: 6px 0 22px; }
+.cs-lesson .cs-practice-icon-wrap { width: 32px; height: 32px; border-radius: 8px; background: rgba(120,140,93,0.20) !important; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.cs-lesson .cs-practice-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #788c5d !important; margin-bottom: 4px; }
+.cs-lesson .cs-practice-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.65; color: rgba(20,20,19,0.75) !important; margin: 0; }
+.cs-lesson .cs-practice-body strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── CLOSE BLOCK ─── */
+.cs-lesson .cs-close { background: #141413 !important; color: #faf9f5 !important; padding: 64px 56px; border-radius: 24px; margin-top: 48px; }
+.cs-lesson .cs-close-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(26px, 3.6vw, 40px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -1px; color: #faf9f5 !important; margin: 0 !important; }
+.cs-lesson .cs-close-h em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-close-rule { width: 40px; height: 3px; background: #d97757; border-radius: 2px; margin: 18px 0 26px; }
+.cs-lesson .cs-close-pull { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: normal; line-height: 1.65; color: rgba(250,249,245,0.70) !important; max-width: 640px; margin: 0 0 32px !important; }
+.cs-lesson .cs-close-pull strong { font-style: italic; color: #faf9f5 !important; font-weight: 600; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .cs-lesson .cs-hero { padding: 48px 28px 56px; border-radius: var(--r-md); margin-bottom: 40px; }
+  .cs-lesson .cs-section { margin-bottom: 48px; }
+  .cs-lesson .cs-info-grid { grid-template-columns: 1fr; }
+  .cs-lesson .cs-info-cell { border-right: none !important; border-bottom: 1.5px solid #e8e6dc; }
+  .cs-lesson .cs-info-cell:last-child { border-bottom: none; }
+  .cs-lesson .cs-fit { grid-template-columns: 1fr; gap: 14px; }
+  .cs-lesson .cs-close { padding: 48px 28px; border-radius: var(--r-md); }
+  .cs-lesson .cs-sim-steps { padding: 18px 18px 0; }
+  .cs-lesson .cs-sim-hud { margin: 16px 14px 8px; padding: 10px 16px; }
+  .cs-lesson .cs-scn-step { grid-template-columns: 36px 1fr; gap: 12px; }
+  .cs-lesson .cs-sim-node { width: 34px; height: 34px; font-size: 11.5px; }
+  .cs-lesson .cs-scn-step:not(:last-of-type)::after { left: 16px; top: 40px; }
+  .cs-lesson .cs-choice { grid-template-columns: 28px 1fr !important; }
+  .cs-lesson .cs-c-badge { width: 28px; height: 28px; font-size: 12px; }
+  .cs-lesson .cs-c-go { display: none; }
+  .cs-lesson .cs-scn-score { margin: 14px 14px 0; padding: 24px 22px; }
+}
+@media (max-width: 480px) {
+  .cs-lesson .cs-hero { padding: 36px 20px 44px; }
+  .cs-lesson .cs-hero-lede, .cs-lesson .cs-lede, .cs-lesson .cs-body { font-size: 15.5px; }
+  .cs-lesson .cs-close { padding: 36px 22px; }
+}
+
+/* ─── ACTION CARD (course close) ─── */
+.cs-lesson .cs-action-card { background: rgba(250,249,245,0.06) !important; border: 1.5px solid rgba(250,249,245,0.12); border-radius: 24px; padding: 24px 28px; max-width: 620px; margin-bottom: 16px; }
+.cs-lesson .cs-action-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-action-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #faf9f5 !important; line-height: 1.35; margin-bottom: 10px; }
+.cs-lesson .cs-action-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.6; color: rgba(250,249,245,0.70) !important; margin: 0; }
+.cs-lesson .cs-action-body strong { color: #faf9f5 !important; font-weight: 600; }
+</style>
+</div>
+<article class="cs-lesson"><!-- ═══ HERO ═══ --><header class="cs-hero">
+<div class="cs-hero-eye cs-reveal cs-d-1">LESSON 5 OF 5 · DEPLOYMENT ARCHITECTURE</div>
+<h1 class="cs-hero-h1 cs-reveal cs-d-2" style="font-family: 'Poppins', Arial, sans-serif !important; font-weight: 800 !important;">Answer the security questionnaire <em style="font-family: 'Poppins', Arial, sans-serif !important; font-weight: 800 !important; font-style: normal !important;">in the room</em></h1>
+<p class="cs-hero-lede cs-reveal cs-d-3">By the end of this lesson you can answer the training, retention, and residency questions a client security review asks, and state exactly what ZDR does and doesn't cover.</p>
+</header><!-- ═══ TOPIC 1 ═══ -->
+<div class="cs-topic cs-open" id="cs-topic-1">
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">The gate</div>
+<h2 class="cs-h2 cs-reveal">The questionnaire is the first item in pre-kickoff for a reason</h2>
+<p class="cs-lede cs-reveal">Every activation plan starts with the security onboarding questionnaire, because nothing else proceeds until it clears. Three questions decide it.</p>
+<div class="cs-flow cs-reveal">
+<div class="cs-flow-step">
+<div class="cs-flow-num">1</div>
+<div class="cs-flow-content">
+<div class="cs-flow-h">"Does our data train your models?"</div>
+<div class="cs-flow-b">Short answer: no, not under commercial terms. The full answer, including the one opt-in exception you must know about, is Topic 2.</div>
+</div>
+</div>
+<div class="cs-flow-step">
+<div class="cs-flow-num">2</div>
+<div class="cs-flow-content">
+<div class="cs-flow-h">"What do you retain, and for how long?"</div>
+<div class="cs-flow-b">Short answer: governed by your customer agreement; confirm the current retention window with your account team. ZDR is the no-server-side-persistence option on one specific path. Topics 2 and 3.</div>
+</div>
+</div>
+<div class="cs-flow-step">
+<div class="cs-flow-num cs-terminal">3</div>
+<div class="cs-flow-content">
+<div class="cs-flow-h">"Where does our data physically go?"</div>
+<div class="cs-flow-b">Short answer: it depends on the path you chose in 3.1, and one path behaves differently than clients assume. Topic 4.</div>
+</div>
+</div>
+</div>
+<p class="cs-body cs-reveal" style="margin-top: 22px;">You've already practiced the stakes: in the Meridian scenario, one wrong ZDR answer in front of a CISO cost more credibility than any architecture diagram earned back. This lesson gives you the complete answers, so the questionnaire becomes a meeting you run rather than a form you fear.</p>
+</section>
+<div class="cs-topicnav" data-go="2">
+<div class="cs-next-lbl">Next: <strong>Training and retention</strong></div>
+<div aria-label="Go to next topic" class="cs-nav-btn" role="button" style="width: 58px !important; height: 58px !important; border-radius: 50% !important; background: #d97757 !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; border: none !important; padding: 0 !important; margin: 0 !important;" tabindex="0"> </div>
+</div>
+</div>
+<!-- ═══ TOPIC 2 ═══ -->
+<div class="cs-topic" id="cs-topic-2">
+<div class="cs-topicnav cs-topicnav-up" data-go="1">
+<div class="cs-next-lbl">Back: <strong>The gate</strong></div>
+<div aria-label="Go to previous topic" class="cs-nav-btn" role="button" style="width: 42px !important; height: 42px !important; border-radius: 50% !important; background: transparent !important; border: 1.5px solid rgba(20,20,19,0.30) !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; padding: 0 !important; margin: 0 !important;" tabindex="0"> </div>
+</div>
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Training and retention</div>
+<h2 class="cs-h2 cs-reveal">The answers, with the nuances that survive fact-checking</h2>
+<p class="cs-lede cs-reveal">Half-right answers are worse than no answer, because security teams verify. These are the complete versions.</p>
+<p class="cs-body cs-reveal"><strong>Training:</strong> Anthropic does not train generative models on code or prompts sent to Claude Code under commercial terms: Team, Enterprise, API, and the cloud paths alike. The one exception is explicit opt-in, such as the Development Partner Program, which an org admin must actively join, and which isn't even available on Bedrock or Vertex. Say "no, unless you explicitly opt in," not "no, never": the qualified version survives the client's own research. <strong>Retention:</strong> Server-side retention is governed by the customer agreement; confirm the current retention window with your account team or the Anthropic privacy documentation rather than quoting a number that may not match their plan. And the answer endpoint-security teams actually need: Claude Code also caches session transcripts locally on each developer's machine, in plaintext under the user's home directory, configurable via settings. That's a device-management conversation, not a cloud one.</p>
+</section>
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Encryption at rest</div>
+<h2 class="cs-h2 cs-reveal">Where inference data lives, by path</h2>
+<div class="cs-info-grid cs-reveal">
+<div class="cs-info-cell">
+<div class="cs-info-lbl">Anthropic direct</div>
+<div class="cs-info-h">AES-256, ZDR available</div>
+<div class="cs-info-b">Infrastructure-level disk encryption, with zero data retention as the no-server-side-persistence option for eligible Enterprise orgs. Topic 3 covers eligibility.</div>
+</div>
+<div class="cs-info-cell">
+<div class="cs-info-lbl">Amazon Bedrock</div>
+<div class="cs-info-h">Client's AWS account, KMS optional</div>
+<div class="cs-info-b">AES-256 with AWS-managed keys, customer-managed keys available through KMS. Retention and key policy are governed by controls the client already audits.</div>
+</div>
+<div class="cs-info-cell">
+<div class="cs-info-lbl">Google Vertex AI</div>
+<div class="cs-info-h">Client's GCP project, CMEK optional</div>
+<div class="cs-info-b">Google-managed encryption keys by default, customer-managed (CMEK) available. Same logic as Bedrock: the client's cloud governance applies.</div>
+</div>
+<div class="cs-info-cell">
+<div class="cs-info-lbl">Microsoft Foundry</div>
+<div class="cs-info-h">The one that surprises people</div>
+<div class="cs-info-b">Foundry is an Azure-native deployment — Azure billing, Microsoft Entra ID authentication, and Azure RBAC policies apply. Confirm the data routing path with Anthropic before advising clients with cloud-specific data residency requirements. The "data never leaves our tenancy" question belongs in the path conversation, not the post-mortem.</div>
+</div>
+</div>
+</section>
+<div class="cs-topicnav" data-go="3">
+<div class="cs-next-lbl">Next: <strong>ZDR, precisely</strong></div>
+<div aria-label="Go to next topic" class="cs-nav-btn" role="button" style="width: 58px !important; height: 58px !important; border-radius: 50% !important; background: #d97757 !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; border: none !important; padding: 0 !important; margin: 0 !important;" tabindex="0"> </div>
+</div>
+</div>
+<!-- ═══ TOPIC 3 ═══ -->
+<div class="cs-topic" id="cs-topic-3">
+<div class="cs-topicnav cs-topicnav-up" data-go="2">
+<div class="cs-next-lbl">Back: <strong>Training and retention</strong></div>
+<div aria-label="Go to previous topic" class="cs-nav-btn" role="button" style="width: 42px !important; height: 42px !important; border-radius: 50% !important; background: transparent !important; border: 1.5px solid rgba(20,20,19,0.30) !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; padding: 0 !important; margin: 0 !important;" tabindex="0"> </div>
+</div>
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">ZDR, precisely</div>
+<h2 class="cs-h2 cs-reveal">Zero data retention is a scope, not a slogan</h2>
+<p class="cs-lede cs-reveal">ZDR applies to Claude Code on Claude for Enterprise, enabled per organization by the Anthropic account team after eligibility review. It is not in the standard Enterprise plan by default, and it is not available on the cloud paths.</p>
+<div class="cs-fit cs-reveal">
+<div class="cs-fit-card cs-accent">
+<div class="cs-fit-lbl">What it covers</div>
+<div class="cs-fit-h">Claude Code inference, full stop</div>
+<div class="cs-fit-b">Prompts and model responses from Claude Code sessions are processed in real time and not stored after the response returns, regardless of model, except where law or abuse-handling requires it. Admin capabilities like cost controls, analytics, and audit logs keep working.</div>
+</div>
+<div class="cs-fit-card">
+<div class="cs-fit-lbl">What it doesn't, and what it disables</div>
+<div class="cs-fit-h">The trade the client must choose</div>
+<div class="cs-fit-b">Not covered: claude.ai chat, Cowork, admin metadata like seat assignments, and anything third-party MCP servers process. Disabled outright because they require server-side storage: <strong>Claude Code on the web, remote sessions from the desktop app, and /feedback</strong>. And flagged sessions can still be retained up to 2 years under the usage policy. A client who wants ZDR and Claude Code on the web is choosing between them.</div>
+</div>
+</div>
+<p class="cs-body cs-reveal" style="margin-top: 22px;">Also worth saying in the room: analytics under ZDR shows usage metrics but not contribution metrics, so the Day 30 scorecard should be designed around what will actually be measurable. Each new org under the same account needs its own enablement, which is a detail that bites multi-org enterprises at rollout.</p>
+</section>
+<div class="cs-topicnav" data-go="4">
+<div class="cs-next-lbl">Next: <strong>Residency and certifications</strong></div>
+<div aria-label="Go to next topic" class="cs-nav-btn" role="button" style="width: 58px !important; height: 58px !important; border-radius: 50% !important; background: #d97757 !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; border: none !important; padding: 0 !important; margin: 0 !important;" tabindex="0"> </div>
+</div>
+</div>
+<!-- ═══ TOPIC 4 ═══ -->
+<div class="cs-topic" id="cs-topic-4">
+<div class="cs-topicnav cs-topicnav-up" data-go="3">
+<div class="cs-next-lbl">Back: <strong>ZDR, precisely</strong></div>
+<div aria-label="Go to previous topic" class="cs-nav-btn" role="button" style="width: 42px !important; height: 42px !important; border-radius: 50% !important; background: transparent !important; border: 1.5px solid rgba(20,20,19,0.30) !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; padding: 0 !important; margin: 0 !important;" tabindex="0"> </div>
+</div>
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Residency and certifications</div>
+<h2 class="cs-h2 cs-reveal">Residency follows the path. Certifications follow the Trust Center</h2>
+<p class="cs-lede cs-reveal">If the client has a hard residency requirement, the cloud paths are where region control lives: Bedrock offers region selection across AWS regions, Vertex offers global, multi-region, and regional endpoints.</p>
+<p class="cs-body cs-reveal">On the direct path, service availability follows Anthropic's supported countries; specific region-level processing guarantees are an account-team conversation, and the honest move is to say so rather than improvise one. For the certification half of the questionnaire, the artifact set is self-serve at <strong>trust.anthropic.com</strong>: SOC 2 Type 2, ISO 27001:2022, ISO/IEC 27017 and 27018 for cloud security and privacy, ISO/IEC 42001 for AI management systems, CSA STAR Level 2, HIPAA with BAA available, GDPR, NIST 800-171 attestation, FedRAMP High through Claude for Government, and annual third-party penetration test summaries. Knowing that list from memory is optional; knowing it's all downloadable the same day the CISO asks is not.</p>
+</section>
+<section class="cs-section">
+<div class="cs-principle cs-reveal">
+<div class="cs-principle-h">Working rule</div>
+<p class="cs-principle-q">Answer from the facts you can cite, name the one thing you'll verify, and <strong>never improvise a guarantee</strong>. Security teams forgive "I'll confirm the region commitment." They don't forgive a wrong yes.</p>
+</div>
+</section>
+<div class="cs-topicnav" data-go="5">
+<div class="cs-next-lbl">Next: <strong>Scenario: the questionnaire, live</strong></div>
+<div aria-label="Go to next topic" class="cs-nav-btn" role="button" style="width: 58px !important; height: 58px !important; border-radius: 50% !important; background: #d97757 !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; border: none !important; padding: 0 !important; margin: 0 !important;" tabindex="0"> </div>
+</div>
+</div>
+<!-- ═══ TOPIC 5: SCORED SCENARIO ═══ -->
+<div class="cs-topic" id="cs-topic-5">
+<div class="cs-topicnav cs-topicnav-up" data-go="4">
+<div class="cs-next-lbl">Back: <strong>Residency and certifications</strong></div>
+<div aria-label="Go to previous topic" class="cs-nav-btn" role="button" style="width: 42px !important; height: 42px !important; border-radius: 50% !important; background: transparent !important; border: 1.5px solid rgba(20,20,19,0.30) !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; padding: 0 !important; margin: 0 !important;" tabindex="0"> </div>
+</div>
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Scenario · The questionnaire, live</div>
+<h2 class="cs-h2 cs-reveal">Corvane Health's CISO reads the questions out loud</h2>
+<p class="cs-lede cs-reveal">A life-sciences client, pre-kickoff, and the CISO wants answers in the meeting, not in a follow-up email. Five questions, ten points. This is the course's final gate.</p>
+<div class="cs-sim cs-reveal">
+<div class="cs-sim-head">
+<div class="cs-sim-dot"> </div>
+<div class="cs-sim-badge">Simulation</div>
+<div class="cs-sim-title">Corvane Health · Security review</div>
+</div>
+<p class="cs-sim-intro"><strong>Click a card to commit.</strong> Choices lock, consequences land. Green is a strong call, orange is defensible, grey costs you the room.</p>
+<div class="cs-sim-hud">
+<div class="cs-scn-meter-lbl">Credibility · <strong id="csScnPts">0</strong> / 10</div>
+<div class="cs-scn-track">
+<div class="cs-scn-fill" id="csScnFill"></div>
+</div>
+<div class="cs-hud-dots">
+<div class="cs-hud-dot cs-dot-now" data-dot="1"> </div>
+<div class="cs-hud-dot" data-dot="2"> </div>
+<div class="cs-hud-dot" data-dot="3"> </div>
+<div class="cs-hud-dot" data-dot="4"> </div>
+<div class="cs-hud-dot" data-dot="5"> </div>
+</div>
+</div>
+<div class="cs-sim-steps"><!-- STEP 1 -->
+<div class="cs-scn-step cs-open" data-step="1">
+<div class="cs-sim-node" data-node="1">1</div>
+<div>
+<div class="cs-decision-lbl">Question 1 of 5 · Training</div>
+<div class="cs-decision-q"><strong>"Will our source code be used to train your models?"</strong></div>
+<div class="cs-choice-hint">Choose your answer</div>
+<div class="cs-choices" data-group="scn-1">
+<div class="cs-choice" data-points="2" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">A</div>
+<div>
+<div class="cs-c-label">"No, not under commercial terms, unless you explicitly opt in"</div>
+<div class="cs-c-body">Commercial data never trains models. The only exception is an admin-level opt-in like the Development Partner Program, which you'd have to join deliberately.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="0" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">B</div>
+<div>
+<div class="cs-c-label">"It's anonymized before any training use"</div>
+<div class="cs-c-body">Reassure them that personal and proprietary details are stripped before data reaches training pipelines.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="1" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">C</div>
+<div>
+<div class="cs-c-label">"Let me send you the data usage policy after this"</div>
+<div class="cs-c-body">Point to the official documentation rather than risk a wrong word in the room.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+</div>
+<div class="cs-feedback" data-feedback="scn-1"> </div>
+</div>
+</div>
+<!-- STEP 2 -->
+<div class="cs-scn-step" data-step="2">
+<div class="cs-sim-node" data-node="2">2</div>
+<div>
+<div class="cs-decision-lbl">Question 2 of 5 · Retention</div>
+<div class="cs-decision-q"><strong>"If we go Enterprise direct without ZDR, what exactly is retained, and where?"</strong></div>
+<div class="cs-choice-hint">Choose your answer</div>
+<div class="cs-choices" data-group="scn-2">
+<div class="cs-choice" data-points="1" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">A</div>
+<div>
+<div class="cs-c-label">"Server-side retention is governed by the agreement; check with your account team for the exact period"</div>
+<div class="cs-c-body">The server-side answer, without the local transcript piece the endpoint team will need.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="2" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">B</div>
+<div>
+<div class="cs-c-label">"30 days server-side, plus local transcripts on each laptop"</div>
+<div class="cs-c-body">The standard policy, and the part endpoint security needs: session transcripts cache in plaintext on developer machines for 30 days by default, configurable, which belongs in their device-management review.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="0" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">C</div>
+<div>
+<div class="cs-c-label">"Nothing is stored; sessions are ephemeral"</div>
+<div class="cs-c-body">Claude Code is a real-time tool; conversations disappear when the terminal closes.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+</div>
+<div class="cs-feedback" data-feedback="scn-2"> </div>
+</div>
+</div>
+<!-- STEP 3 -->
+<div class="cs-scn-step" data-step="3">
+<div class="cs-sim-node" data-node="3">3</div>
+<div>
+<div class="cs-decision-lbl">Question 3 of 5 · ZDR</div>
+<div class="cs-decision-q"><strong>"We want ZDR, and our teams are excited about Claude Code on the web. Both, yes?"</strong></div>
+<div class="cs-choice-hint">Choose your answer</div>
+<div class="cs-choices" data-group="scn-3">
+<div class="cs-choice" data-points="0" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">A</div>
+<div>
+<div class="cs-c-label">"Yes, both, that's the standard Enterprise package"</div>
+<div class="cs-c-body">Keep the energy up; the details can be confirmed during onboarding.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="2" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">B</div>
+<div>
+<div class="cs-c-label">"They conflict. ZDR disables the web surface; let's choose deliberately"</div>
+<div class="cs-c-body">ZDR disables Claude Code on the web, remote sessions, and /feedback because they require server-side storage. It's also enabled per org after eligibility review, not bundled. Frame the trade and let security and engineering decide together.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="1" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">C</div>
+<div>
+<div class="cs-c-label">"Let's secure ZDR first and revisit the web surface later"</div>
+<div class="cs-c-body">Lock in the compliance win now; the product surface question can wait for the next phase.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+</div>
+<div class="cs-feedback" data-feedback="scn-3"> </div>
+</div>
+</div>
+<!-- STEP 4 -->
+<div class="cs-scn-step" data-step="4">
+<div class="cs-sim-node" data-node="4">4</div>
+<div>
+<div class="cs-decision-lbl">Question 4 of 5 · Residency</div>
+<div class="cs-decision-q"><strong>"We're an Azure shop, so we'd use Foundry, and everything stays in our tenancy. Correct?"</strong></div>
+<div class="cs-choice-hint">Choose your answer</div>
+<div class="cs-choices" data-group="scn-4">
+<div class="cs-choice" data-points="1" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">A</div>
+<div>
+<div class="cs-c-label">"Broadly yes; I'll validate the specifics"</div>
+<div class="cs-c-body">Azure-native billing and auth, with a follow-up to confirm the data flow details.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="0" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">B</div>
+<div>
+<div class="cs-c-label">"Correct, it's all inside your Azure boundary"</div>
+<div class="cs-c-body">That's the point of going with the native cloud path; the data never leaves their subscription.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="2" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">C</div>
+<div>
+<div class="cs-c-label">"No, and that's worth pausing on: Foundry routes to Anthropic infrastructure"</div>
+<div class="cs-c-body">Unlike Bedrock and Vertex, Foundry requests are served on Anthropic-operated infrastructure. If hard tenancy residency is the requirement, Bedrock or Vertex satisfies it the way they're assuming; Foundry doesn't.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+</div>
+<div class="cs-feedback" data-feedback="scn-4"> </div>
+</div>
+</div>
+<!-- STEP 5 -->
+<div class="cs-scn-step" data-step="5">
+<div class="cs-sim-node" data-node="5">5</div>
+<div>
+<div class="cs-decision-lbl">Question 5 of 5 · Evidence</div>
+<div class="cs-decision-q"><strong>"Fine. Send me your certifications and your latest pen-test results by Friday."</strong></div>
+<div class="cs-choice-hint">Choose your answer</div>
+<div class="cs-choices" data-group="scn-5">
+<div class="cs-choice" data-points="2" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">A</div>
+<div>
+<div class="cs-c-label">"You'll have them today, from the Trust Center"</div>
+<div class="cs-c-body">SOC 2 Type 2, ISO 27001 and 42001, HIPAA BAA documentation, and the annual pen-test summary are self-serve at trust.anthropic.com. Send the links before the meeting ends.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="1" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">B</div>
+<div>
+<div class="cs-c-label">"We're SOC 2 certified; that should cover your framework"</div>
+<div class="cs-c-body">Lead with the certification most security teams anchor on and offer the rest if they need it.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="0" role="button" style="display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border-radius: 14px !important; padding: 16px 18px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-badge">C</div>
+<div>
+<div class="cs-c-label">"I'll raise a request with Anthropic legal to compile a package"</div>
+<div class="cs-c-body">Formal documents should come through formal channels; expect it within a couple of weeks.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+</div>
+<div class="cs-feedback" data-feedback="scn-5"> </div>
+</div>
+</div>
+</div>
+<!-- /cs-sim-steps --> <!-- SCORE PANEL -->
+<div class="cs-scn-score" id="csScnScore">
+<div class="cs-scn-score-h">Engagement debrief</div>
+<div class="cs-scn-score-num"><span id="csScnFinal">0</span><span class="cs-scn-denom"> / 10</span></div>
+<div class="cs-scn-verdict" id="csScnVerdict"></div>
+<div class="cs-trail-cap">The path you took</div>
+<div class="cs-scn-trail" id="csScnTrail"></div>
+<div class="cs-scn-score-body" id="csScnBody"></div>
+<button class="cs-reset-btn" id="csScnReset" type="button">Run the scenario again</button></div>
+</div>
+<!-- /cs-sim --></section>
+<!-- ═══ ARTIFACT (COMPLETE) ═══ -->
+<section class="cs-section">
+<div class="cs-artefact cs-reveal">
+<div class="cs-artefact-header">
+<div class="cs-artefact-icon-wrap"> </div>
+<div>
+<div class="cs-artefact-eyebrow">Course artifact · Lesson 5 contribution</div>
+<div class="cs-artefact-meta">Deployment Decision Doc</div>
+</div>
+</div>
+<div class="cs-artefact-title">Deployment Decision Doc</div>
+<div class="cs-artefact-body">This is the final section. With it, the doc carries everything an engagement lead needs to defend the deployment: <strong>path recommendation, parity-gap memo, network posture, gateway design, and compliance posture</strong>.</div>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">1</div>
+<div class="cs-artefact-step-text">Write the compliance section for your sample client: the training answer, the retention answer including local transcripts, and the ZDR position with its trade-offs.</div>
+</div>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">2</div>
+<div class="cs-artefact-step-text">Add the residency statement for your recommended path and the list of certification artifacts you'd send, with the Trust Center as source.</div>
+</div>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">3</div>
+<div class="cs-artefact-step-text">Assemble all five sections into the finished doc, then have a colleague play the client CISO and red-team it for fifteen minutes. Every question they ask that the doc can't answer is your edit list.</div>
+</div>
+<p class="cs-artefact-body" style="margin-top: 14px;">With path recommendation, gateway design, and data residency complete, this document answers every question a client security review will raise before the rollout can begin.</p>
+</div>
+</section>
+<!-- ═══ PRACTICE ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Practice</div>
+<div class="cs-practice cs-reveal">
+<div class="cs-practice-icon-wrap"> </div>
+<div>
+<div class="cs-practice-lbl">Try this</div>
+<p class="cs-practice-body">You've covered the four deployment paths, the gateway decision, and the data residency questions that come up in every security review. Before moving on: take a sample client profile and recommend a deployment path. Write up the rationale — cloud commitments, data residency position, and the parity gaps that would affect this client. That's the core of the Deployment Decision Doc, and the judgment call you'll need to make on every engagement.</p>
+</div>
+</div>
+</section>
+<!-- ═══ COURSE CLOSE ═══ --><footer class="cs-close">
+<div class="cs-close-eye cs-reveal">Deployment architecture · Complete</div>
+<h2 class="cs-close-h cs-reveal" style="font-family: 'Poppins', Arial, sans-serif !important; font-weight: 800 !important;">You can recommend, configure, and defend a path. <em style="font-family: 'Poppins', Arial, sans-serif !important; font-weight: 800 !important; font-style: normal !important;">That's the deployment workstream.</em></h2>
+<div class="cs-close-rule cs-reveal"> </div>
+<p class="cs-close-pull cs-reveal">Five lessons ago, deployment was a checkbox. Now it's a sequence you own: the <strong>path decision</strong> driven by commitments and compliance, the <strong>gaps flagged</strong> before contract, the network and <strong>gateway posture</strong> configured for Day 1, and a security questionnaire you answer in the room. Course 8 builds the delivery methodology on top of exactly this foundation.</p>
+<div class="cs-action-card cs-reveal">
+<div class="cs-action-lbl">Next Course</div>
+<div class="cs-action-h">Configuration and customization</div>
+<p class="cs-action-body">Course 4 covers the configuration decisions that shape how developers experience Claude Code across a client organisation — CLAUDE.md, managed settings, and permission policies. By the end you can customise any deployment for the client's security posture and team workflows.</p>
+</div>
+</footer></div>
+</article>
+<p>
+<script>
+(function () {
+  var root = document.querySelector('.cs-lesson');
+  if (!root) return;
+
+  var els = root.querySelectorAll('.cs-reveal');
+  function revealInView() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    els.forEach(function (el) {
+      if (el.classList.contains('cs-in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh - 40 && r.bottom > 0) el.classList.add('cs-in');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('cs-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    /* Fallback: in some embed/iframe contexts the observer never reports
+       intersection. A scroll/resize/load check guarantees in-view content
+       reveals and never stays stuck at opacity 0. */
+    window.addEventListener('scroll', revealInView, { passive: true });
+    window.addEventListener('resize', revealInView);
+    window.addEventListener('load', revealInView);
+    revealInView();
+    requestAnimationFrame(revealInView);
+    setTimeout(revealInView, 400);
+  } else {
+    els.forEach(function (el) { el.classList.add('cs-in'); });
+  }
+
+  // CAROUSEL TOPIC NAVIGATION with scroll-style transitions.
+  var navBusy = false;
+  function topicNum(t) { return parseInt(t.id.replace('cs-topic-', ''), 10) || 0; }
+  function goToTopic(n) {
+    if (navBusy) return;
+    var target = root.querySelector('#cs-topic-' + n);
+    if (!target || target.classList.contains('cs-open')) return;
+    var current = root.querySelector('.cs-topic.cs-open');
+    var goingDown = !current || parseInt(n, 10) > topicNum(current);
+    var hero = root.querySelector('.cs-hero');
+    if (hero) hero.classList.add('cs-hero-mini');
+    navBusy = true;
+    function showTarget() {
+      target.classList.add('cs-open', goingDown ? 'cs-enter-up' : 'cs-enter-down');
+      target.querySelectorAll('.cs-reveal').forEach(function (el) { el.classList.add('cs-in'); });
+      target.scrollIntoView({ block: 'start' });
+      setTimeout(function () {
+        target.classList.remove('cs-enter-up', 'cs-enter-down');
+        navBusy = false;
+      }, 520);
+    }
+    if (current) {
+      current.classList.add(goingDown ? 'cs-exit-up' : 'cs-exit-down');
+      setTimeout(function () {
+        current.classList.remove('cs-open', 'cs-exit-up', 'cs-exit-down');
+        showTarget();
+      }, 360);
+    } else {
+      showTarget();
+    }
+  }
+  root.addEventListener('click', function (e) {
+    var btn = e.target.closest('.cs-nav-btn');
+    if (!btn) return;
+    var nav = btn.closest('.cs-topicnav');
+    if (nav && nav.dataset.go) goToTopic(nav.dataset.go);
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var btn = e.target.closest('.cs-nav-btn');
+    if (!btn) return;
+    e.preventDefault();
+    var nav = btn.closest('.cs-topicnav');
+    if (nav && nav.dataset.go) goToTopic(nav.dataset.go);
+  });
+
+  var showAllBtn = root.querySelector('#csShowAll');
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', function () {
+      root.classList.add('cs-shown-all');
+      root.querySelectorAll('.cs-topic').forEach(function (t) {
+        t.classList.add('cs-open');
+        t.querySelectorAll('.cs-reveal').forEach(function (el) { el.classList.add('cs-in'); });
+      });
+      showAllBtn.parentNode.style.display = 'none';
+    });
+  }
+
+  // SCORED SCENARIO ENGINE (5 questions, 10 points).
+  var SCN_MAX = 10;
+  var consequences = {
+    'scn-1': {
+      2: '<strong>+2.</strong> The qualified no is the version that survives the CISO’s own research. When their analyst finds the Development Partner Program docs next week, your answer already accounted for it.',
+      1: '<strong>+1.</strong> The documentation backs you, but the CISO asked the most predictable question on the form and you deferred. In a life-sciences review, “I’ll send the policy” reads as “I haven’t been asked this before.”',
+      0: '<strong>+0.</strong> Anonymization-before-training isn’t the policy; not training on commercial data is. You’ve invented a mechanism that doesn’t exist, and the first person who checks finds out.'
+    },
+    'scn-2': {
+      2: '<strong>+2.</strong> The local-transcript detail is the one that earns trust: it shows you know where the data actually is, not just what the brochure says. The endpoint team adds one line to their device policy and moves on.',
+      1: '<strong>+1.</strong> Defensible, and incomplete in the way that surfaces later: the first laptop audit finds plaintext transcripts in a home directory, and retention becomes a re-opened question instead of a closed one.',
+      0: '<strong>+0.</strong> Sessions resume after the terminal closes, which means they’re stored, which means “ephemeral” was wrong in a way the client can demonstrate on any laptop in two minutes.'
+    },
+    'scn-3': {
+      2: '<strong>+2.</strong> You named the conflict before it could become a broken promise. Security and engineering make the trade with open eyes, and whichever way it lands, the decision is theirs and documented.',
+      1: '<strong>+1.</strong> Sequencing instead of deciding. ZDR lands, then engineering discovers the web surface they were promised is disabled, and the “later” conversation happens anyway, now with a sense of bait and switch.',
+      0: '<strong>+0.</strong> They can’t have both, and ZDR isn’t bundled in standard Enterprise either. Two wrong claims in one breezy sentence, both of which surface during onboarding with your name on the kickoff deck.'
+    },
+    'scn-4': {
+      2: '<strong>+2.</strong> The Foundry routing nuance is the single most valuable fact in this course for a residency-driven client. You may have just changed the path recommendation in the room, which is exactly when it’s cheap to change.',
+      1: '<strong>+1.</strong> “Broadly yes” is backwards here: the broad answer is no. The validation you promised will contradict what the room heard, and walking back a yes costs more than stating a no would have.',
+      0: '<strong>+0.</strong> Foundry requests route to Anthropic-operated infrastructure. The client builds their data-flow diagram on your “correct,” security signs it, and the correction, when it comes, arrives as an incident instead of a design input.'
+    },
+    'scn-5': {
+      2: '<strong>+2.</strong> Links in their inbox before the meeting ends. The CISO’s Friday deadline dissolves, and the engagement’s first impression of Anthropic’s compliance story is “self-serve and immediate.”',
+      1: '<strong>+1.</strong> SOC 2 anchors the conversation but the CISO asked for the set, including pen-test results. Now there’s a second request cycle for things you could have sent in one.',
+      0: '<strong>+0.</strong> A two-week legal request for documents that are sitting on a public Trust Center. The CISO finds trust.anthropic.com themselves on Thursday and wonders what else you didn’t know was self-serve.'
+    }
+  };
+  var verdicts = [
+    { min: 9, v: 'Delivery ready', b: 'Five questionnaire answers, in the room, each one accurate down to the nuance that survives verification. This is the compliance posture section of your Decision Doc, and with it the course outcome: you can recommend a deployment path and defend the full posture behind it.' },
+    { min: 5, v: 'Solid, with exposure', b: 'The review passed, but at least one answer will be contradicted by the client’s own fact-checking. In security conversations, the half-right answer costs more than the deferred one. Re-read Topics 2 through 4 and re-run before the capstone.' },
+    { min: 0, v: 'Do not enter that room yet', b: 'Wrong answers to a CISO compound: each one discovered makes every previous answer suspect. Re-read this lesson, then run the scenario until the nuances are reflexes. This meeting decides whether the activation happens at all.' }
+  ];
+  var scnTotal = 0;
+  var scnAnswered = {};
+  var scnPicks = [];
+  var scnSteps = root.querySelectorAll('.cs-scn-step');
+  var ptsEl = root.querySelector('#csScnPts');
+  var fillEl = root.querySelector('#csScnFill');
+
+  function updateMeter() {
+    if (ptsEl) ptsEl.textContent = scnTotal;
+    if (fillEl) fillEl.style.width = (scnTotal / SCN_MAX * 100) + '%';
+  }
+
+  function setHudDot(n, pts) {
+    var dot = root.querySelector('.cs-hud-dot[data-dot="' + n + '"]');
+    if (!dot) return;
+    dot.classList.remove('cs-dot-now');
+    if (pts !== null) dot.classList.add('cs-dot-' + pts);
+    else dot.classList.add('cs-dot-now');
+  }
+
+  function finishScenario() {
+    var panel = root.querySelector('#csScnScore');
+    if (!panel) return;
+    var finalEl = root.querySelector('#csScnFinal');
+    var verdictEl = root.querySelector('#csScnVerdict');
+    var bodyEl = root.querySelector('#csScnBody');
+    var trailEl = root.querySelector('#csScnTrail');
+    if (finalEl) finalEl.textContent = scnTotal;
+    for (var i = 0; i < verdicts.length; i++) {
+      if (scnTotal >= verdicts[i].min) {
+        if (verdictEl) verdictEl.textContent = verdicts[i].v;
+        if (bodyEl) bodyEl.textContent = verdicts[i].b;
+        break;
+      }
+    }
+    if (trailEl) {
+      trailEl.innerHTML = '';
+      scnPicks.forEach(function (p, idx) {
+        if (idx > 0) {
+          var line = document.createElement('div');
+          line.className = 'cs-trail-line';
+          trailEl.appendChild(line);
+        }
+        var node = document.createElement('div');
+        node.className = 'cs-trail-node cs-dot-' + p.pts;
+        node.textContent = (idx + 1) + p.letter;
+        node.title = 'Question ' + (idx + 1) + ': option ' + p.letter + ', +' + p.pts;
+        trailEl.appendChild(node);
+      });
+    }
+    panel.classList.add('cs-visible');
+    setTimeout(function () {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  }
+
+  function handleScnChoice(group, choice) {
+    var groupName = group.dataset.group;
+    if (scnAnswered[groupName]) return;
+    scnAnswered[groupName] = true;
+    var pts = parseInt(choice.dataset.points, 10) || 0;
+    scnTotal += pts;
+    updateMeter();
+    var badgeEl = choice.querySelector('.cs-c-badge');
+    scnPicks.push({ letter: badgeEl ? badgeEl.textContent.trim() : '?', pts: pts });
+    group.querySelectorAll('.cs-choice').forEach(function (b) {
+      b.classList.add('cs-locked');
+      if (b.dataset.points === '2') b.classList.add('cs-best');
+    });
+    if (pts !== 2) choice.classList.add('cs-pickedwrong');
+    var fb = root.querySelector('[data-feedback="' + groupName + '"]');
+    if (fb) {
+      var labels = { 2: 'Strong call', 1: 'Defensible', 0: 'Costly' };
+      var badge = '<span class="cs-scn-pts cs-pts-' + pts + '">' + labels[pts] + ' &middot; +' + pts + '</span><br>';
+      fb.innerHTML = badge + (consequences[groupName] && consequences[groupName][pts] ? consequences[groupName][pts] : '');
+      fb.classList.add('cs-visible', 'cs-fb-' + pts);
+    }
+    var step = group.closest('.cs-scn-step');
+    var stepNum = step ? parseInt(step.dataset.step, 10) : 0;
+    var node = step ? step.querySelector('.cs-sim-node') : null;
+    if (node) {
+      node.classList.add('cs-node-' + pts);
+      node.textContent = '+' + pts;
+    }
+    setHudDot(stepNum, pts);
+    var next = root.querySelector('.cs-scn-step[data-step="' + (stepNum + 1) + '"]');
+    if (next) {
+      setHudDot(stepNum + 1, null);
+      setTimeout(function () {
+        next.classList.add('cs-open');
+      }, 600);
+    } else {
+      setTimeout(finishScenario, 800);
+    }
+  }
+
+  root.querySelectorAll('.cs-scn-step .cs-choices').forEach(function (group) {
+    scnAnswered[group.dataset.group] = false;
+    group.addEventListener('click', function (e) {
+      var choice = e.target.closest('.cs-choice');
+      if (!choice) return;
+      handleScnChoice(group, choice);
+    });
+    group.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var choice = e.target.closest('.cs-choice');
+      if (!choice) return;
+      e.preventDefault();
+      handleScnChoice(group, choice);
+    });
+  });
+
+  var scnReset = root.querySelector('#csScnReset');
+  if (scnReset) {
+    scnReset.addEventListener('click', function () {
+      scnTotal = 0;
+      scnPicks = [];
+      updateMeter();
+      Object.keys(scnAnswered).forEach(function (k) { scnAnswered[k] = false; });
+      root.querySelectorAll('.cs-scn-step .cs-choice').forEach(function (b) {
+        b.classList.remove('cs-locked', 'cs-best', 'cs-pickedwrong');
+      });
+      root.querySelectorAll('.cs-scn-step .cs-feedback').forEach(function (f) {
+        f.classList.remove('cs-visible', 'cs-fb-2', 'cs-fb-1', 'cs-fb-0');
+        f.innerHTML = '';
+      });
+      scnSteps.forEach(function (s) {
+        if (s.dataset.step !== '1') s.classList.remove('cs-open');
+        var node = s.querySelector('.cs-sim-node');
+        if (node) {
+          node.classList.remove('cs-node-2', 'cs-node-1', 'cs-node-0');
+          node.textContent = s.dataset.step;
+        }
+      });
+      root.querySelectorAll('.cs-hud-dot').forEach(function (d) {
+        d.classList.remove('cs-dot-2', 'cs-dot-1', 'cs-dot-0', 'cs-dot-now');
+        if (d.dataset.dot === '1') d.classList.add('cs-dot-now');
+      });
+      var panel = root.querySelector('#csScnScore');
+      if (panel) panel.classList.remove('cs-visible');
+      var trailEl = root.querySelector('#csScnTrail');
+      if (trailEl) trailEl.innerHTML = '';
+      var first = root.querySelector('.cs-scn-step[data-step="1"]');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+})();
+</script>
+</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

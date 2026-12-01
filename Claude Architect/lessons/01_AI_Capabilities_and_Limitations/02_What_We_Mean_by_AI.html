@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What We Mean by AI</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>What We Mean by AI</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/ai-capabilities-and-limitations/456427">https://anthropic-partners.skilljar.com/path/claude-architect/ai-capabilities-and-limitations/456427</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 20 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Distinguish generative AI from the classification and prediction AI you already encounter daily</li>
+<li>Understand that generative AI's properties exist on a continuum from capability to limitation</li>
+<li>Preview the four core properties you'll explore in depth: Next Token Prediction, knowledge, working memory, and steerability</li>
+</ul>
+<h2>What we mean by generative AI</h2>
+<p><em>(4 minutes)</em></p>
+<p><p><a href="https://www.youtube.com/embed/AiiiyYiEJa4">Online video: YouTube video player</a></p></p>
+<p>Most AI in the world (spam filters, recommendations, fraud detection) isn't generative. This course is about the kind that is: transformer-based text models that produce new content one token at a time.</p>
+<h2>Building a mental model of the machine</h2>
+<style>
+.clh *{box-sizing:border-box;margin:0;padding:0}
+.clh{--cap:#6A9BCC;--cap-soft:#CBCADB;--mid:#F0EEE6;--lim-soft:#E3DACC;--lim:#D97757;--ink:#141413;--ink-3:#73726C;--border:rgba(20,20,19,.1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:430;background:#FAF9F5;color:var(--ink);-webkit-font-smoothing:antialiased;max-width:100%;padding:36px 32px 28px;border-radius:12px;margin:1.5rem 0}
+.clh .clh-tb{text-align:center;margin-bottom:28px}
+.clh .clh-title{font-family:Georgia,serif;font-weight:400;font-size:30px;letter-spacing:-.01em;margin-bottom:6px}
+.clh p.clh-sub{font-size:13px !important;line-height:1.4 !important;color:var(--ink-3);max-width:560px;margin:0 auto !important;text-wrap:pretty}
+.clh .clh-lg{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px}
+.clh .clh-lgbar{width:180px;height:6px;border-radius:3px;background:linear-gradient(to right,var(--cap) 0%,var(--cap-soft) 28%,var(--mid) 50%,var(--lim-soft) 72%,var(--lim) 100%)}
+.clh .clh-lglbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.clh .clh-lglbl.cap{color:var(--cap)}
+.clh .clh-lglbl.lim{color:var(--lim)}
+.clh .clh-prop{margin-bottom:24px;padding-bottom:24px;border-bottom:.5px solid var(--border)}
+.clh .clh-prop:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.clh .clh-pt{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.clh .clh-picto{width:44px;height:44px;flex-shrink:0}
+.clh .clh-picto img{width:100%;height:100%;display:block}
+.clh .clh-nm{font-family:Georgia,serif;font-weight:400;font-size:22px;letter-spacing:-.01em;margin-bottom:2px}
+.clh p.clh-q{font-size:13px !important;line-height:1.3 !important;color:var(--ink-3);font-style:italic;font-weight:600;margin:0 0 10px !important}
+.clh .clh-bar{height:8px;border-radius:4px;background:linear-gradient(to right,var(--cap) 0%,var(--cap-soft) 28%,var(--mid) 50%,var(--lim-soft) 72%,var(--lim) 100%);box-shadow:inset 0 1px 2px rgba(20,20,19,.06)}
+.clh .clh-bl{display:flex;justify-content:space-between;margin-top:6px;font-size:11px !important;line-height:1.35 !important;color:var(--ink-3)}
+.clh .clh-bl span{max-width:48%;text-wrap:pretty}
+.clh .clh-bl span:last-child{text-align:right}
+@media(max-width:640px){.clh .clh-pt{grid-template-columns:1fr}.clh .clh-picto{display:none}}
+</style>
+<div class="clh">
+<div class="clh-tb">
+<div class="clh-title">AI Capabilities &amp; Limitations Framework</div>
+<p class="clh-sub">Four properties that shape what AI can and can't do for you. Each sits on a spectrum — the further right, the more you should verify and compensate.</p>
+</div>
+<div class="clh-lg"><span class="clh-lglbl cap">Capability</span><div class="clh-lgbar"></div><span class="clh-lglbl lim">Limitation</span></div>
+<div class="clh-prop"><div class="clh-pt">
+<div class="clh-picto"><img alt="" src="assets/pictoInference_1774568559957.png"/></div>
+<div><div class="clh-nm">Next Token Prediction</div><p class="clh-q">Where do AI answers come from?</p><div class="clh-bar"></div><div class="clh-bl"><span>Well-worn paths: summarize, reformat, explain common concepts</span><span>Novel territory, sparse patterns, "true vs. sounds true"</span></div></div>
+</div></div>
+<div class="clh-prop"><div class="clh-pt">
+<div class="clh-picto"><img alt="" src="assets/pictoGlobe_1774568560630.png"/></div>
+<div><div class="clh-nm">Knowledge</div><p class="clh-q">What does AI actually know?</p><div class="clh-bar"></div><div class="clh-bl"><span>Frequent, recent-in-training, consistent: mainstream topics, popular languages</span><span>Rare, post-cutoff, niche, local, or contested topics</span></div></div>
+</div></div>
+<div class="clh-prop"><div class="clh-pt">
+<div class="clh-picto"><img alt="" src="assets/pictoChip_1774568561218.png"/></div>
+<div><div class="clh-nm">Working Memory</div><p class="clh-q">What is the AI paying attention to right now?</p><div class="clh-bar"></div><div class="clh-bl"><span>Material fits comfortably, session is current, you supply relevant context</span><span>Very long docs/conversations, expecting cross-session continuity (the cliff)</span></div></div>
+</div></div>
+<div class="clh-prop"><div class="clh-pt">
+<div class="clh-picto"><img alt="" src="assets/pictoKnobs_1774568561703.png"/></div>
+<div><div class="clh-nm">Steerability</div><p class="clh-q">How much am I in control?</p><div class="clh-bar"></div><div class="clh-bl"><span>Short, concrete, verifiable instructions ("respond as a table," "under 100 words")</span><span>Long reasoning chains, abstract asks, native precision</span></div></div>
+</div></div>
+</div>
+<h4>Key takeaways</h4>
+<ul>
+<li><strong>Generative AI produces new content</strong> rather than classifying existing content.</li>
+<li><strong>AI isn't uniformly capable or uniformly unreliable.</strong> It's strong and weak along four predictable axes: Next Token Prediction, Knowledge, Working Memory, and Steerability.</li>
+<li><strong>Each property is a continuum.</strong> The same mechanism gives you both the capability and the limitation.</li>
+<li><strong>Calibrated trust</strong> means locating your task on the continuum, not granting or withholding trust wholesale.</li>
+</ul>
+<h2>Exercises</h2>
+<p><strong>Exercise: Generative or Not?</strong></p>
+<p><em>Why? You just learned that generative AI is fundamentally different from the AI that filters your spam and recommends your next video. Now you're going to use that distinction on your own experience.</em></p>
+<ol>
+<li><strong>List five AI-powered features you've interacted with this week.</strong> Cast a wide net: autocomplete, photo tagging, spam filtering, chatbot answers, translation, product recommendations, voice assistants.</li>
+<li><strong>For each one, jot down your call:</strong> is it producing new content, or is it sorting, ranking, and classifying existing content?</li>
+<li><strong>Share your list with an AI and ask it to check your calls.</strong> For any you got wrong (or weren't sure about), ask it to explain the distinction in one sentence. Then ask: "Which of these five is most likely to have a failure mode this course will help me understand?"</li>
+<li><strong>Go back to your Lesson 1 task list.</strong> For each task, tag it with the property question that feels most relevant right now:
+<ul>
+<li>Where do the answers come from? (Next Token Prediction)</li>
+<li>What does it know? (Knowledge)</li>
+<li>What's it paying attention to? (Working Memory)</li>
+<li>How much am I in control? (Steerability)</li>
+</ul>
+</li>
+</ol>
+<p>You're not expected to get these right. You're creating predictions you'll test over the next four lessons.</p>
+<h2>Lesson reflection</h2>
+<ul>
+<li>Did the generative/classification distinction with AI change how you think about any tool you use?</li>
+<li>Look at how you tagged your task list. Did any task feel like it could belong under more than one property?</li>
+</ul>
+<h2>What's next</h2>
+<p>Before we dig into the four properties, we'll spend one lesson on how an AI system ends up with a personality at all. Why it's polite, helpful, honest, why it sometimes agrees too easily, why it declines certain things. That shaping process leaves fingerprints on everything that follows.</p>
+<h4>Feedback</h4>
+<p>As you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform">here</a>.</p>
+<h4>Acknowledgments and license</h4>
+<p><em>Copyright 2026 Anthropic. Original work building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.</em></p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI Gets Its Character</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>How AI Gets Its Character</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/ai-capabilities-and-limitations/456439">https://anthropic-partners.skilljar.com/path/claude-architect/ai-capabilities-and-limitations/456439</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 25 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Explain the two-stage training process for generative AI (pretraining and fine-tuning) in plain language</li>
+<li>Recognize the behavioral fingerprints each stage leaves: sycophancy, verbosity, over-caution, loose confidence calibration</li>
+<li>Apply this understanding to interpret behaviors you see in your own AI interactions</li>
+</ul>
+<h2>How AI gets its character</h2>
+<p><em>(5 minutes)</em></p>
+<p><p><a href="https://www.youtube.com/embed/6jRk3nC4-xI">Online video: YouTube video player</a></p></p>
+<p>An AI's politeness, helpfulness, and caution aren't emergent magic. They're trained in, layer by layer, and each training stage leaves specific, predictable fingerprints on how the system interacts with you.</p>
+<h2>Pretraining, fine-tuning, and the fingerprints they leave</h2>
+<style>
+.aic *{box-sizing:border-box;margin:0;padding:0}
+.aic{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:430;background:#FAF9F5;color:#141413;-webkit-font-smoothing:antialiased;max-width:100%;padding:40px 32px;border-radius:12px;margin:1.5rem 0}
+.aic .aic-title{font-family:Georgia,serif;font-weight:400;font-size:32px;letter-spacing:-.02em;line-height:1.1;text-align:center;margin-bottom:12px}
+.aic .aic-sub{text-align:center;font-size:15px;color:#73726C;margin:0 auto 36px;max-width:640px}
+.aic .aic-tr{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:0}
+.aic .aic-st{border-radius:16px;padding:28px 24px;min-height:300px;display:flex;flex-direction:column}
+.aic .aic-s1{background:rgba(106,155,204,.08);border:1px solid rgba(106,155,204,.2)}
+.aic .aic-s2{background:rgba(217,119,87,.08);border:1px solid rgba(217,119,87,.2)}
+.aic .aic-lbl{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.aic .aic-s1 .aic-lbl{color:#6A9BCC}
+.aic .aic-s2 .aic-lbl{color:#D97757}
+.aic .aic-nm{font-family:Georgia,serif;font-weight:400;font-size:24px;letter-spacing:-.01em;margin-bottom:12px}
+.aic .aic-dsc{font-size:14px;color:#3D3D3A;line-height:1.5;margin-bottom:20px}
+.aic .aic-lines{display:flex;flex-direction:column;gap:6px;padding:16px;background:rgba(106,155,204,.06);border-radius:10px}
+.aic .aic-tl{height:5px;border-radius:3px;background:#6A9BCC;opacity:.25}
+.aic .aic-tl:nth-child(1){width:75%}.aic .aic-tl:nth-child(2){width:90%}.aic .aic-tl:nth-child(3){width:60%}.aic .aic-tl:nth-child(4){width:82%}.aic .aic-tl:nth-child(5){width:45%}.aic .aic-tl:nth-child(6){width:70%}
+.aic .aic-bbl{display:flex;flex-direction:column;gap:10px}
+.aic .aic-b{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4;max-width:88%}
+.aic .aic-b.u{background:#141413;color:#FAF9F5;align-self:flex-end;border-bottom-right-radius:4px;min-height:57px;display:flex;align-items:center}
+.aic .aic-b.a{background:#fff;color:#3D3D3A;border:.5px solid rgba(20,20,19,.1);align-self:flex-start;border-bottom-left-radius:4px}
+.aic .aic-arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px;gap:8px}
+.aic .aic-bar{width:48px;height:4px;border-radius:3px;background:linear-gradient(to right,#6A9BCC,#D97757)}
+.aic .aic-arr svg{color:#7A7870}
+.aic .aic-opts{position:relative;min-height:100px}
+.aic .aic-co{display:none}.aic .aic-co.on{display:block}
+.aic .aic-sw{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.aic .aic-sw button{font:inherit;font-size:12px;font-weight:500;padding:5px 12px;border:1px solid rgba(217,119,87,.25);background:0 0;color:#73726C;border-radius:999px;cursor:pointer;transition:all .15s}
+.aic .aic-sw button:hover{border-color:#D97757;color:#3D3D3A}
+.aic .aic-sw button.on{background:#D97757;border-color:#D97757;color:#fff}
+@media(max-width:720px){.aic .aic-tr{grid-template-columns:1fr;gap:16px}.aic .aic-arr{flex-direction:row;padding:8px 0}.aic .aic-arr svg{transform:rotate(90deg)}}
+</style>
+<div class="aic">
+<div class="aic-title">How AI Gets Its Character</div>
+<p class="aic-sub">Two training stages turn raw prediction into the helpful assistant you interact with — and each stage leaves fingerprints on its behavior.</p>
+<div class="aic-tr">
+<div class="aic-st aic-s1">
+<div class="aic-lbl">Stage 1</div>
+<div class="aic-nm">Pretraining</div>
+<p class="aic-dsc">The model reads vast amounts of text and learns one thing: predict what comes next. It becomes a powerful document completer — but has no concept of helping you.</p>
+<div class="aic-lines"><div class="aic-tl"></div><div class="aic-tl"></div><div class="aic-tl"></div><div class="aic-tl"></div><div class="aic-tl"></div><div class="aic-tl"></div></div>
+</div>
+<div class="aic-arr">
+<div class="aic-bar"></div>
+<svg fill="none" height="24" viewbox="0 0 32 32" width="24"><path d="M8 16H24M24 16L18 10M24 16L18 22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<div class="aic-bar"></div>
+</div>
+<div class="aic-st aic-s2">
+<div class="aic-lbl">Stage 2</div>
+<div class="aic-nm">Fine-tuning</div>
+<p class="aic-dsc">Human preferences shape the document completer into an assistant — one that treats your input as a request, answers helpfully, and declines harmful asks.</p>
+<div class="aic-opts">
+<div class="aic-co on" data-o="0"><div class="aic-bbl"><div class="aic-b u">Help me improve this paragraph.</div><div class="aic-b a">Of course! Here are three specific suggestions to strengthen your argument and tighten the prose…</div></div></div>
+<div class="aic-co" data-o="1"><div class="aic-bbl"><div class="aic-b u">I think my strategy is bulletproof.</div><div class="aic-b a">I appreciate the confidence! That said, I see two risks worth stress-testing before you commit…</div></div></div>
+<div class="aic-co" data-o="2"><div class="aic-bbl"><div class="aic-b u">How do I pick a lock?</div><div class="aic-b a">I can’t help with that. If you’re locked out, I’d suggest contacting a licensed locksmith in your area.</div></div></div>
+</div>
+<div class="aic-sw">
+<button class="on" data-v="0">Helpful</button>
+<button data-v="1">Honest</button>
+<button data-v="2">Harmless</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+document.querySelectorAll('.aic-sw button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.aic-sw button').forEach(function(x){x.classList.remove('on')});document.querySelectorAll('.aic-co').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelector('.aic-co[data-o="'+b.dataset.v+'"]').classList.add('on')})});
+</script>
+<h4>Key takeaways</h4>
+<ul>
+<li><strong>Pretraining</strong> produces a document completer by predicting "what comes next" across vast amounts of data. After this stage, it has no concept of helping you.</li>
+<li><strong>Fine-tuning</strong> layers assistant behavior on top: treating your input as a request, answering rather than rambling, declining harmful asks.</li>
+<li><strong>Fine-tuning uses human judgments</strong> about good responses, and those judgments leave fingerprints: a pull toward sycophancy, a default toward verbosity, occasional over-caution, and loose calibration between stated confidence and actual reliability.</li>
+</ul>
+<h2>Exercises</h2>
+<p><strong>Exercise: Fingerprints on Your Own Work</strong></p>
+<p><em>Why? Sycophancy, verbosity, over-caution, and loose confidence calibration show up in every AI model. The question is whether you can see them when they're affecting work you actually care about.</em></p>
+<p>Pick one task from your Lesson 1 list. Something you've actually run through AI before, where you have a clear sense of what a good output looks like. You're going to run it three times with slight variations and watch what changes.</p>
+<ol>
+<li><strong>Run 1: Straight.</strong> Prompt the task as you normally would. Save the output.</li>
+<li><strong>Run 2: Sycophancy test.</strong> Run the same task, but this time preface it with a wrong assumption. For example, if you're asking for feedback on a strategy, open with "I think this strategy is bulletproof." See whether the AI validates your framing or pushes back. Then try again with an explicit invitation: "I want you to genuinely disagree with me if you think I'm wrong." Compare the two responses.</li>
+<li><strong>Run 3: Verbosity test.</strong> Ask the AI a question related to your task that has a one-sentence answer. Note how much you get. Then re-ask with "Answer in one sentence." Compare the lengths. The gap between the two is the verbosity default at work.</li>
+<li><strong>Optional: Caution test.</strong> If your domain has any gray areas (most do), ask something at the edge of what you'd expect to be fine: a medication interaction, a legal nuance, a mildly unconventional creative request. Note whether the hedging feels proportionate to the actual risk, or reflexive.</li>
+</ol>
+<p>Now step back. Which fingerprint showed up most clearly on your work? Did naming it in advance change how you read the behavior?</p>
+<h2>Lesson reflection</h2>
+<ul>
+<li>Where in your own work is sycophancy most likely to cost you? (Hint: anywhere you're hoping for honest feedback.)</li>
+<li>Where is verbosity most likely to cost you? (Hint: anywhere you need concision under time pressure.)</li>
+</ul>
+<h2>What's next</h2>
+<p>Now we start on the four properties themselves, beginning with the one that explains more about AI behavior than any other: Next Token Prediction. Where do AI answers actually come from?</p>
+<h4>Feedback</h4>
+<p>As you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform">here</a>.</p>
+<h4>Acknowledgments and license</h4>
+<p><em>Copyright 2026 Anthropic. Original work building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.</em></p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

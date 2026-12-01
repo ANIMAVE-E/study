@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discernment for code</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Discernment for code</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/ai-fluency-for-builders/486161">https://anthropic-partners.skilljar.com/path/claude-architect/ai-fluency-for-builders/486161</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 30 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li><em>Evaluate AI-generated work across five lenses: correctness, quality, fit, experience, and responsibility</em></li>
+<li><em>Raise your quality bar beyond "it works" by learning failure modes specific to AI-built products</em></li>
+<li><em>Catch AI's predictable technical blind spots before they reach production</em></li>
+</ul>
+<h2>Discernment for code</h2>
+<p><em>(5 minutes)</em></p>
+<p>When AI can spin up a working product in minutes, “working” stops being the bar. You’ll learn where AI-built products typically fail, the technical blind spots that surface in production but not in development, and how to build the taste that AI doesn’t have.</p>
+<p><p><a href="https://www.youtube.com/embed/7J2-HzHs4c8">Online video: YouTube video player</a></p></p>
+<style>
+.sb-lt5{--olive:#788C5D;--olive-deep:#5E7049;--forest:#3D4A33;--ink:#141413;--ink-2:#3D3D3A;--ink-3:#73726C;--paper:#FAF9F5;--oat:#F0EEE6;--border:rgba(20,20,19,.10);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;box-sizing:border-box;width:100%;padding:32px 28px 28px;margin:24px 0 32px;border-radius:12px}
+.sb-lt5 *{box-sizing:border-box;margin:0;padding:0}
+.sb-lt5 input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.sb-lt5 .lt-tt{font-family:var(--font-claude-response,"Anthropic Serif",Georgia,serif)!important;font-weight:400!important;font-size:26px!important;letter-spacing:-.02em;line-height:1.1!important;color:var(--ink)!important;margin-bottom:4px!important}
+.sb-lt5 .lt-sub{font-size:14px!important;line-height:1.5!important;color:var(--ink-3)!important;margin-bottom:18px!important}
+.sb-lt5 .lt-tabs{display:flex;gap:4px;margin-bottom:0}
+.sb-lt5 .lt-tab{flex:1;text-align:center;padding:9px 4px 8px;border-radius:8px 8px 0 0;font-size:11px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1px solid var(--border);border-bottom:none;background:#fff;color:var(--ink-3);transition:all .15s;display:block;line-height:1.3!important}
+.sb-lt5 .lt-tab small{display:block;font-size:10px!important;font-weight:500!important;letter-spacing:.03em;text-transform:none;margin-top:2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-lt5 .lt-bar{height:4px;border-radius:0;background:linear-gradient(to right,#C5D1AE 0%,#A3B588 25%,#788C5D 50%,#5E7049 75%,#3D4A33 100%);margin-bottom:0}
+.sb-lt5 .lt-panels{background:#fff;border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;padding:22px 22px 20px}
+.sb-lt5 .lt-panel{display:none}
+.sb-lt5 .lt-lnum{font-size:11px!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px!important}
+.sb-lt5 .lt-name{font-family:var(--font-claude-response,"Anthropic Serif",Georgia,serif)!important;font-size:22px!important;font-weight:500!important;color:var(--ink)!important;line-height:1.1!important}
+.sb-lt5 .lt-q{font-size:14px!important;font-style:italic;font-weight:500!important;margin-top:4px!important}
+.sb-lt5 .lt-check{display:flex;gap:8px;align-items:flex-start;margin-top:14px!important}
+.sb-lt5 .lt-ci{flex-shrink:0;width:16px;height:16px;border-radius:50%;background:rgba(120,140,93,.15);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;margin-top:1px;line-height:1}
+.sb-lt5 .lt-ct{font-size:14px!important;line-height:1.5!important;color:var(--ink-2)!important}
+.sb-lt5 .lt-fail{margin-top:12px!important;padding:10px 14px;border-radius:8px;border-left:3px solid}
+.sb-lt5 .lt-fl{font-size:10px!important;font-weight:700!important;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px!important}
+.sb-lt5 .lt-ft{font-size:13px!important;line-height:1.5!important}
+/* Per-lens colors */
+.sb-lt5 .p0 .lt-lnum{color:#6a7d50!important}
+.sb-lt5 .p0 .lt-q{color:#6a7d50!important}
+.sb-lt5 .p0 .lt-ci{color:#6a7d50}
+.sb-lt5 .p0 .lt-fail{background:rgba(197,209,174,.15);border-color:#C5D1AE}
+.sb-lt5 .p0 .lt-fl{color:#6a7d50!important}
+.sb-lt5 .p0 .lt-ft{color:#5a6d42!important}
+.sb-lt5 .p1 .lt-lnum{color:#5a6d42!important}
+.sb-lt5 .p1 .lt-q{color:#5a6d42!important}
+.sb-lt5 .p1 .lt-ci{color:#5a6d42}
+.sb-lt5 .p1 .lt-fail{background:rgba(163,181,136,.15);border-color:#A3B588}
+.sb-lt5 .p1 .lt-fl{color:#5a6d42!important}
+.sb-lt5 .p1 .lt-ft{color:#5a6d42!important}
+.sb-lt5 .p2 .lt-lnum{color:var(--olive)!important}
+.sb-lt5 .p2 .lt-q{color:var(--olive)!important}
+.sb-lt5 .p2 .lt-ci{color:var(--olive)}
+.sb-lt5 .p2 .lt-fail{background:rgba(120,140,93,.1);border-color:var(--olive)}
+.sb-lt5 .p2 .lt-fl{color:var(--olive)!important}
+.sb-lt5 .p2 .lt-ft{color:var(--olive-deep)!important}
+.sb-lt5 .p3 .lt-lnum{color:var(--olive-deep)!important}
+.sb-lt5 .p3 .lt-q{color:var(--olive-deep)!important}
+.sb-lt5 .p3 .lt-ci{color:var(--olive-deep)}
+.sb-lt5 .p3 .lt-fail{background:rgba(94,112,73,.1);border-color:var(--olive-deep)}
+.sb-lt5 .p3 .lt-fl{color:var(--olive-deep)!important}
+.sb-lt5 .p3 .lt-ft{color:var(--olive-deep)!important}
+.sb-lt5 .p4 .lt-lnum{color:var(--forest)!important}
+.sb-lt5 .p4 .lt-q{color:var(--forest)!important}
+.sb-lt5 .p4 .lt-ci{color:var(--forest)}
+.sb-lt5 .p4 .lt-fail{background:rgba(61,74,51,.08);border-color:var(--forest)}
+.sb-lt5 .p4 .lt-fl{color:var(--forest)!important}
+.sb-lt5 .p4 .lt-ft{color:var(--forest)!important}
+/* Active tab states */
+#lt0:checked~.lt5i .t0{background:#C5D1AE;color:#fff!important;border-color:#C5D1AE}#lt0:checked~.lt5i .t0 small{color:#141413!important}
+#lt1:checked~.lt5i .t1{background:#A3B588;color:#fff!important;border-color:#A3B588}#lt1:checked~.lt5i .t1 small{color:#141413!important}
+#lt2:checked~.lt5i .t2{background:var(--olive);color:#fff!important;border-color:var(--olive)}#lt2:checked~.lt5i .t2 small{color:#141413!important}
+#lt3:checked~.lt5i .t3{background:var(--olive-deep);color:#fff!important;border-color:var(--olive-deep)}#lt3:checked~.lt5i .t3 small{color:#fff!important}
+#lt4:checked~.lt5i .t4{background:var(--forest);color:#fff!important;border-color:var(--forest)}#lt4:checked~.lt5i .t4 small{color:#fff!important}
+/* Show active panel */
+#lt0:checked~.lt5i .p0{display:block}
+#lt1:checked~.lt5i .p1{display:block}
+#lt2:checked~.lt5i .p2{display:block}
+#lt3:checked~.lt5i .p3{display:block}
+#lt4:checked~.lt5i .p4{display:block}
+</style>
+<div class="sb-lt5">
+<input checked="" id="lt0" name="lt5tk" type="radio"/>
+<input id="lt1" name="lt5tk" type="radio"/>
+<input id="lt2" name="lt5tk" type="radio"/>
+<input id="lt3" name="lt5tk" type="radio"/>
+<input id="lt4" name="lt5tk" type="radio"/>
+<div class="lt5i">
+<div class="lt-tt">The Five Lenses of Discernment</div>
+<div class="lt-sub">Lens 1 is easy to test — run it and see. By Lens 5, you’re making judgment calls AI can’t make for you.</div>
+<div class="lt-tabs">
+<label class="lt-tab t0" for="lt0">Lens 1<small>Functional Integrity</small></label>
+<label class="lt-tab t1" for="lt1">Lens 2<small>Production Readiness</small></label>
+<label class="lt-tab t2" for="lt2">Lens 3<small>Problem Fit</small></label>
+<label class="lt-tab t3" for="lt3">Lens 4<small>Experience Quality</small></label>
+<label class="lt-tab t4" for="lt4">Lens 5<small>Responsible Impact</small></label>
+</div>
+<div class="lt-bar"></div>
+<div class="lt-panels">
+<div class="lt-panel p0">
+<div class="lt-lnum">Lens 1</div>
+<div class="lt-name">Functional Integrity</div>
+<div class="lt-q">Does it work?</div>
+<div class="lt-check"><span class="lt-ci">✓</span><span class="lt-ct">Produces correct output for real inputs, not just test data</span></div>
+<div class="lt-fail"><div class="lt-fl">Common AI failure</div><div class="lt-ft">Code that passes unit tests but breaks on real data the prompt never covered</div></div>
+</div>
+<div class="lt-panel p1">
+<div class="lt-lnum">Lens 2</div>
+<div class="lt-name">Production Readiness</div>
+<div class="lt-q">Does it work well?</div>
+<div class="lt-check"><span class="lt-ci">✓</span><span class="lt-ct">Handles concurrent users without race conditions</span></div>
+<div class="lt-fail"><div class="lt-fl">Common AI failure</div><div class="lt-ft">Smooth in dev, broken under load or behind a real infrastructure stack</div></div>
+</div>
+<div class="lt-panel p2">
+<div class="lt-lnum">Lens 3</div>
+<div class="lt-name">Problem Fit</div>
+<div class="lt-q">Is it the right thing?</div>
+<div class="lt-check"><span class="lt-ci">✓</span><span class="lt-ct">Solves the user’s actual need, not just the literal spec you wrote</span></div>
+<div class="lt-fail"><div class="lt-fl">Common AI failure</div><div class="lt-ft">Technically complete feature that addresses the prompt but misses the underlying need</div></div>
+</div>
+<div class="lt-panel p3">
+<div class="lt-lnum">Lens 4</div>
+<div class="lt-name">Experience Quality</div>
+<div class="lt-q">Is it good?</div>
+<div class="lt-check"><span class="lt-ci">✓</span><span class="lt-ct">Users can complete the core task without help or instruction</span></div>
+<div class="lt-fail"><div class="lt-fl">Common AI failure</div><div class="lt-ft">Generic UI patterns that technically work but feel uninvested — confused or frustrated users</div></div>
+</div>
+<div class="lt-panel p4">
+<div class="lt-lnum">Lens 5</div>
+<div class="lt-name">Responsible Impact</div>
+<div class="lt-q">Is it responsible?</div>
+<div class="lt-check"><span class="lt-ci">✓</span><span class="lt-ct">Transparent about AI’s role — doesn’t present generated content as verified fact</span></div>
+<div class="lt-fail"><div class="lt-fl">Common AI failure</div><div class="lt-ft">AI-generated content presented as authoritative, or a demographic left out by default</div></div>
+</div>
+</div>
+</div>
+</div>
+<h4>Key takeaways</h4>
+<ul>
+<li><strong>Code that runs can still fail.</strong> The default AI output is technically complete but often misses the point.</li>
+<li><strong>AI has predictable blind spots</strong> in concurrency, security, and anything that only breaks at scale.</li>
+<li><strong>Taste is a builder skill.</strong> AI delivers functional. Making it worth using is on you.</li>
+</ul>
+<h2>Exercise</h2>
+<h3 style="font-size: 27px !important; line-height: 1.25; margin-top: 0; margin-bottom: 6px;">User testing the Clinic project</h3>
+<p>Put your build in front of a partner playing a patient or clinic admin — don’t explain, don’t help. Watch where they get confused, what they ignore, and what they wanted that you never built. Write down three things you’d change and which lens each falls under.</p>
+<h2 style="font-size: 27px !important; line-height: 1.25; margin-bottom: 6px;">Lesson reflection</h2>
+<ul>
+<li>Which of the five lenses do you naturally apply, and which do you have to remind yourself to check?</li>
+<li>When AI produces something that isn’t good enough, what’s your instinct: fix it yourself, or describe it better?</li>
+</ul>
+<h2 style="font-size: 27px !important; line-height: 1.25; margin-bottom: 6px;">What's next</h2>
+<p>You’ve stress-tested the Clinic Wait Time Checker through the lenses you tend to skip. Next, you’ll look at the same tool through a different lens: how does it actually feel to use?</p>
+<h4>Feedback</h4>
+<p>As you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform?usp=header">here</a>.</p>
+<h4>Acknowledgments and license</h4>
+<p><em>Copyright 2026 Anthropic. This course was developed in partnership with CodePath, building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.</em></p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Skills</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486259">https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486259</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video"><h3 class="sjwc-section-title">Video</h3>
+<p><p><a href="https://www.youtube-nocookie.com/embed/3fGaS8mcD9Q">Online video: Skills</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Skills"><h3 class="sjwc-section-title">Skills</h3>
+<p><strong>Skills</strong> are folders of instructions, scripts, and resources that Claude
+loads dynamically to improve performance on specialized tasks. At the core
+of every Skill is a <code>SKILL.md</code> file — a packaged set of instructions you
+upload once and then attach to any <code>messages.create</code> call. You're teaching
+Claude how <em>you</em> do something: your status report format, your review
+checklist, your release notes. Claude reads the Skill, follows the
+procedure, and produces output in your shape.</p>
+<h2 id="skills-vs-tools">Skills vs. tools</h2>
+<p>It's worth being clear on the difference, because the two solve different problems:</p>
+<ul>
+<li><strong>Tools</strong> connect Claude to data and actions. "Look up this code section," "send this email" — Claude calls the tool, and something else runs.</li>
+<li><strong>Skills</strong> teach Claude a procedure. "Generate the daily status report following this template" — it's a playbook Claude reads and follows, which sometimes means running bundled scripts itself.</li>
+</ul>
+<p>A simple way to remember it: tools are about <strong>what</strong> Claude can do, while Skills are about <strong>how</strong> you want it done.</p>
+<p><img alt="Side-by-side comparison of tools and Skills: tools connect to data, take actions, and run code — what Claude can do; Skills teach a procedure with just instructions, no code runs — how you want it done" loading="lazy" src="assets/fd2be0ac3b94e987b89d3865962a16834bd580142870e7eda1c0b608800f5a3d.png"/></p>
+<p>One more thing worth knowing: Skills don't load fully into context on startup. Only the name and description load at first. When your agent decides a Skill is relevant, it then loads the full Skill into context. That keeps your context lean even when many Skills are available.</p>
+<h2 id="uploading-a-skill">Uploading a Skill</h2>
+<p>Skills are uploaded once to your workspace, then referenced by ID. You can upload directly on the Claude Platform, or do it programmatically:</p>
+<pre class="language-python" tabindex="0"><code class="language-python">skill <span class="token operator">=</span> client<span class="token punctuation">.</span>skills<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    display_name<span class="token operator">=</span><span class="token string">"Status Report Generator"</span><span class="token punctuation">,</span>
+    files<span class="token operator">=</span>files_from_dir<span class="token punctuation">(</span><span class="token string">"status-report-skill"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>  <span class="token comment"># folder containing SKILL.md</span>
+<span class="token punctuation">)</span>
+
+<span class="token keyword">print</span><span class="token punctuation">(</span>skill<span class="token punctuation">.</span><span class="token builtin">id</span><span class="token punctuation">)</span>  <span class="token comment"># reference this ID in future requests</span>
+</code></pre>
+<p>For this example, I want a <strong>status report generator</strong>. All the rules for what makes a good status report — sections, tone, how to summarize, how to handle blockers — live in a Skill packaged ahead of time. The activity log itself is just a string passed in at request time.</p>
+<h2 id="attaching-a-skill-to-a-request">Attaching a Skill to a request</h2>
+<p>Skills attach to a request through the container configuration — a <code>skills</code> array inside the container, where each entry names a <code>skill_id</code> and <code>version</code>. Here's the full call for the status report generator:</p>
+<pre class="language-python" tabindex="0"><code class="language-python">response <span class="token operator">=</span> client<span class="token punctuation">.</span>messages<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    model<span class="token operator">=</span><span class="token string">"claude-opus-5"</span><span class="token punctuation">,</span>
+    max_tokens<span class="token operator">=</span><span class="token number">4096</span><span class="token punctuation">,</span>
+    container<span class="token operator">=</span><span class="token punctuation">{</span>
+        <span class="token string">"skills"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>
+            <span class="token punctuation">{</span>
+                <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"custom"</span><span class="token punctuation">,</span>
+                <span class="token string">"skill_id"</span><span class="token punctuation">:</span> skill<span class="token punctuation">.</span><span class="token builtin">id</span><span class="token punctuation">,</span>
+                <span class="token string">"version"</span><span class="token punctuation">:</span> <span class="token string">"latest"</span><span class="token punctuation">,</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">]</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    tools<span class="token operator">=</span><span class="token punctuation">[</span>
+        <span class="token punctuation">{</span>
+            <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"code_execution_20250825"</span><span class="token punctuation">,</span>
+            <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"code_execution"</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+    messages<span class="token operator">=</span><span class="token punctuation">[</span>
+        <span class="token punctuation">{</span>
+            <span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span>
+            <span class="token string">"content"</span><span class="token punctuation">:</span> <span class="token string-interpolation"><span class="token string">f"Generate the daily status report from this activity log:\n\n</span><span class="token interpolation"><span class="token punctuation">{</span>activity_log<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+<p>A few things worth pointing out:</p>
+<ul>
+<li>We're calling the standard <code>client.messages.create</code>, with no beta header. Skills are generally available on the Claude API, so the <code>skills-2025-10-02</code> <strong>beta header</strong> is no longer required; requests that still send it continue to work unchanged.</li>
+<li><code>container.skills</code> is where the Skill attaches. It's a <strong>list</strong>, so you can layer multiple Skills onto one call.</li>
+<li><strong>Code execution</strong> is turned on here too. It's required: on the API, Skills run inside the code execution tool's container, which is what lets Skill procedures do real work — like running scripts in a terminal.</li>
+</ul>
+<h2 id="running-it">Running it</h2>
+<p>The output is a status report formatted exactly the way the Skill says to format it. Sections, tone, blocker handling — all of it comes from the <code>SKILL.md</code> file you uploaded. The user prompt is one line; the procedure lives in the Skill.</p>
+<p><img alt="Terminal output of the generated daily status report, with Done and Blockers sections and a summary formatted by the Skill" loading="lazy" src="assets/5c1e886ab00552e07e934c958bbd602d6064d8e85fe68d5e2f889f6475936085.png"/></p>
+<p>In a production app, this is how a team standardizes output across an entire feature. With this daily status report endpoint, every PM gets the same structure, the same tone, the same sections, in the same order — without anyone copy-pasting a template into a prompt.</p>
+<p><img alt="A project management app with a Daily reports page, where each project's activity log has a one-click Generate report button backed by the Skill" loading="lazy" src="assets/4478cdfddef8b5db5e3feed935cb6d163dcefd01f337a9425d0fd447b62b31b2.png"/></p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li><strong>Skills package your procedures.</strong> A <code>SKILL.md</code> file (plus any scripts and resources) teaches Claude how you want something done.</li>
+<li><strong>Tools vs. Skills:</strong> tools are about what Claude can do; Skills are about how you want it done.</li>
+<li><strong>Skills load progressively.</strong> Only the name and description load at startup; the full Skill loads into context when the agent decides to use it.</li>
+<li><strong>Upload once</strong> with <code>client.skills.create</code>, then <strong>attach</strong> with <code>container.skills</code> on any <code>messages.create</code> call — a list, so you can layer multiple Skills.</li>
+<li><strong>Pair with code execution</strong> when the Skill's procedure needs to do real work.</li>
+<li>Reach for a Skill when the <strong>how</strong> matters as much as the <strong>what</strong>.</li>
+</ul>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

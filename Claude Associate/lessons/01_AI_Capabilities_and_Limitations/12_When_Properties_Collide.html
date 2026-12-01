@@ -1,0 +1,556 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>When Properties Collide</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>When Properties Collide</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/ai-capabilities-and-limitations/456459">https://anthropic-partners.skilljar.com/path/claude-associate/ai-capabilities-and-limitations/456459</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 25 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Recognize that most AI failures involve two or more properties interacting</li>
+<li>Diagnose common failure patterns (hallucinated citations, long-conversation drift, confidently wrong math, agreeable bad premises) by identifying which properties are at play</li>
+<li>Apply a targeted fix based on which property is the limiting factor</li>
+</ul>
+<h2>Diagnosing AI failures</h2>
+<p><em>(3 minutes)</em></p>
+<p><a href="https://www.youtube.com/embed/SPkg5WRfnEE">Watch video online</a></p>
+<p>The four properties don't operate in isolation. Most real failures are two of them intersecting. Once you can name which two, you know which fix to reach for.</p>
+<h2>Two properties meeting: diagnosing what went wrong</h2>
+<div class="wpc">
+<style>
+  :root {
+    --cap: #6A9BCC;
+    --cap-soft: #CBCADB;
+    --mid: #F0EEE6;
+    --lim-soft: #E3DACC;
+    --lim: #D97757;
+    --ink: #141413;
+    --ink-2: #3D3D3A;
+    --ink-3: #73726C;
+    --ink-4: #7A7870;
+    --paper: #FAF9F5;
+    --surface: #FFFFFF;
+    --border: rgba(20,20,19,0.10);
+  }
+  .wpc, .wpc * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-weight: 430;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 24px 64px;
+  }
+
+  .eyebrow {
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--lim); margin-bottom: 8px;
+    text-align: center;
+  }
+  .title {
+    font-family: Georgia,serif;
+    font-weight: 400; font-size: 44px;
+    font-variation-settings: 'opsz' 44;
+    letter-spacing: -0.02em;
+    text-align: center; margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 18px; color: var(--ink-3);
+    text-align: center; max-width: 580px;
+    margin: 0 auto 8px; text-wrap: pretty;
+  }
+  .hint {
+    font-size: 14px; color: var(--ink-4);
+    text-align: center; margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  /* ========== Arena ========== */
+  .arena {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 520px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* SVG lines layer */
+  .lines-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  /* Draggable nodes */
+  .node {
+    position: absolute;
+    width: 140px;
+    text-align: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    z-index: 2;
+    will-change: left, top;
+  }
+  .node.dragging { cursor: grabbing; z-index: 10; }
+  .node.colliding { z-index: 5; }
+
+  .node-picto {
+    width: 72px; height: 72px;
+    margin: 0 auto 8px;
+    pointer-events: none;
+  }
+  .node-picto img {
+    width: 100%; height: 100%;
+    display: block;
+    filter: drop-shadow(0 2px 6px rgba(20,20,19,0.1));
+  }
+  .node-name {
+    font-family: Georgia,serif;
+    font-weight: 400; font-size: 17px;
+    font-variation-settings: 'opsz' 17;
+    pointer-events: none;
+    line-height: 1.2;
+  }
+  .node-short {
+    font-size: 12px; color: var(--ink-4);
+    pointer-events: none;
+    margin-top: 2px;
+  }
+
+  /* Glow ring when colliding */
+  .node-ring {
+    position: absolute;
+    top: -6px; left: 50%;
+    transform: translateX(-50%);
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    pointer-events: none;
+  }
+  .node.colliding .node-ring {
+    border-color: var(--lim);
+    box-shadow: 0 0 20px rgba(217,119,87,0.2);
+  }
+
+  /* ========== Collision card ========== */
+  .collision-card {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 0;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 20;
+  }
+  .collision-card.visible {
+    transform: translateY(0);
+  }
+  .collision-inner {
+    padding: 24px 32px;
+  }
+  .collision-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .collision-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%; flex-shrink: 0;
+  }
+  .collision-plus {
+    font-size: 16px; color: var(--ink-4); font-weight: 600;
+  }
+  .collision-prop {
+    font-size: 16px; font-weight: 600; color: var(--ink);
+  }
+  .collision-failure {
+    font-family: Georgia,serif;
+    font-size: 26px; font-weight: 400;
+    font-variation-settings: 'opsz' 26;
+    margin-bottom: 8px;
+  }
+  .collision-desc {
+    font-size: 16px; color: var(--ink-2);
+    line-height: 1.55; margin-bottom: 14px;
+    text-wrap: pretty; max-width: 700px;
+  }
+  .collision-fix {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 15px; font-weight: 500; color: var(--ink);
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.025);
+    border-radius: 8px;
+    max-width: 700px;
+  }
+  .fix-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--lim); flex-shrink: 0; padding-top: 2px;
+  }
+
+  /* ========== Idle prompt ========== */
+  .idle-prompt {
+    position: absolute;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px; color: var(--ink-4);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .idle-prompt.hidden { opacity: 0; }
+
+  /* Connection line styles */
+  .conn-line {
+    transition: stroke-opacity 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  @media (max-width: 640px) {
+    .title { font-size: 32px; }
+    .arena { height: 440px; }
+    .node { width: 110px; }
+    .node-picto { width: 56px; height: 56px; }
+    .node-name { font-size: 14px; }
+    .node-ring { width: 68px; height: 68px; top: -6px; }
+  }
+</style>
+<h1 class="title">When Properties Collide</h1>
+<p class="subtitle">Most real-world AI failures are two properties meeting at the same time.</p>
+<div class="arena" id="arena">
+<svg class="lines-layer" id="lines-layer"></svg>
+<div class="node" data-id="ntp" id="node-ntp">
+<div class="node-ring"></div>
+<div class="node-picto"><img alt="" src="assets/pictoInference_1774568559957.png"/></div>
+<div class="node-name">Next Token Prediction</div>
+<div class="node-short">Generates what sounds right</div>
+</div>
+<div class="node" data-id="know" id="node-know">
+<div class="node-ring"></div>
+<div class="node-picto"><img alt="" src="assets/pictoGlobe_1774568560630.png"/></div>
+<div class="node-name">Knowledge</div>
+<div class="node-short">Knows what it was trained on</div>
+</div>
+<div class="node" data-id="mem" id="node-mem">
+<div class="node-ring"></div>
+<div class="node-picto"><img alt="" src="assets/pictoChip_1774568561218.png"/></div>
+<div class="node-name">Working Memory</div>
+<div class="node-short">Attends to what's nearby</div>
+</div>
+<div class="node" data-id="steer" id="node-steer">
+<div class="node-ring"></div>
+<div class="node-picto"><img alt="" src="assets/pictoKnobs_1774568561703.png"/></div>
+<div class="node-name">Steerability</div>
+<div class="node-short">Follows the loudest instruction</div>
+</div>
+<div class="collision-card" id="collision-card">
+<div class="collision-inner" id="collision-inner"></div>
+</div>
+<div class="idle-prompt" id="idle-prompt">drag two properties near each other to see what happens when they collide</div>
+</div>
+<script>
+(function() {
+  'use strict';
+
+  // ========== COLLISION DATA ==========
+  const COLLISIONS = {
+    'know+ntp': {
+      failure: 'Hallucinated citations',
+      desc: 'The model generates citation-shaped text ΓÇö plausible titles, real-sounding journals ΓÇö but there\'s a knowledge gap underneath. It can\'t tell the difference between what it knows and what it\'s fabricating.',
+      fix: 'Verify specifics independently, or use source grounding so the model retrieves real documents.',
+      colorA: '#6A9BCC', colorB: '#8FAFC4',
+      propA: 'Next Token Prediction', propB: 'Knowledge',
+    },
+    'mem+steer': {
+      failure: 'Long-conversation drift',
+      desc: 'Your early constraints fade as the conversation grows. Steerability follows whatever instructions are most salient now ΓÇö so later messages quietly overwrite the earlier ones.',
+      fix: 'Re-supply critical context, or start fresh with essentials up front.',
+      colorA: '#C4977A', colorB: '#D97757',
+      propA: 'Working Memory', propB: 'Steerability',
+    },
+    'ntp+steer': {
+      failure: 'Confidently wrong reasoning',
+      desc: 'Next Token Prediction generates fluent, confident-sounding chains of logic. Steerability dutifully follows your complex prompt step by step. But small errors compound ΓÇö and the confident tone never wavers.',
+      fix: 'Use visible reasoning to catch drift early, or offload precise steps to code execution.',
+      colorA: '#6A9BCC', colorB: '#D97757',
+      propA: 'Next Token Prediction', propB: 'Steerability',
+    },
+    'ntp+mem': {
+      failure: 'Context-poisoned generation',
+      desc: 'Working Memory surfaces whatever context is nearby. Next Token Prediction then builds fluently on top of it ΓÇö even if that context contains errors, outdated info, or misleading framing.',
+      fix: 'Curate what\'s in context carefully. Bad input in the window produces confident bad output.',
+      colorA: '#6A9BCC', colorB: '#C4977A',
+      propA: 'Next Token Prediction', propB: 'Working Memory',
+    },
+    'know+steer': {
+      failure: 'Agreeable bad premises',
+      desc: 'You state something incorrect in your prompt. The model\'s Knowledge might "know" better, but Steerability defaults to following your framing ΓÇö especially if you sound confident.',
+      fix: 'Explicitly invite pushback: "Tell me if my assumption is wrong."',
+      colorA: '#8FAFC4', colorB: '#D97757',
+      propA: 'Knowledge', propB: 'Steerability',
+    },
+    'know+mem': {
+      failure: 'Stale context vs. trained knowledge',
+      desc: 'Your Working Memory supplies a document that contradicts what Knowledge learned in training. The model may blend both ΓÇö producing answers that are neither faithful to your source nor to its training.',
+      fix: 'Be explicit about which source takes priority: "Use only the attached document" or "Use your training."',
+      colorA: '#8FAFC4', colorB: '#C4977A',
+      propA: 'Knowledge', propB: 'Working Memory',
+    },
+  };
+
+  function getCollisionKey(a, b) {
+    const ids = [a, b].sort();
+    return ids.join('+');
+  }
+
+  // ========== NODE POSITIONS ==========
+  const arena = document.getElementById('arena');
+  const linesLayer = document.getElementById('lines-layer');
+  const collisionCard = document.getElementById('collision-card');
+  const collisionInner = document.getElementById('collision-inner');
+  const idlePrompt = document.getElementById('idle-prompt');
+
+  const NODES = ['ntp', 'know', 'mem', 'steer'];
+  const nodeEls = {};
+  const positions = {};
+
+  // Initial positions (% of arena)
+  const INITIAL = {
+    ntp:   { x: 0.25, y: 0.18 },
+    know:  { x: 0.72, y: 0.15 },
+    mem:   { x: 0.18, y: 0.58 },
+    steer: { x: 0.68, y: 0.62 },
+  };
+
+  NODES.forEach(id => {
+    nodeEls[id] = document.getElementById('node-' + id);
+    const rect = arena.getBoundingClientRect();
+    positions[id] = {
+      x: INITIAL[id].x * rect.width,
+      y: INITIAL[id].y * rect.height,
+    };
+  });
+
+  function updatePositions() {
+    const rect = arena.getBoundingClientRect();
+    NODES.forEach(id => {
+      const el = nodeEls[id];
+      const x = Math.max(0, Math.min(rect.width - 140, positions[id].x));
+      const y = Math.max(0, Math.min(rect.height - 120, positions[id].y));
+      positions[id].x = x;
+      positions[id].y = y;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+    });
+    updateLines();
+    checkCollisions();
+  }
+
+  // ========== DRAW LINES (pre-create elements) ==========
+  const lineEls = {};
+  for (let i = 0; i < NODES.length; i++) {
+    for (let j = i + 1; j < NODES.length; j++) {
+      const key = NODES[i] + '_' + NODES[j];
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('stroke-linecap', 'round');
+      linesLayer.appendChild(line);
+      lineEls[key] = line;
+    }
+  }
+
+  function getCenter(id) {
+    return { x: positions[id].x + 70, y: positions[id].y + 45 };
+  }
+
+  function updateLines() {
+    for (let i = 0; i < NODES.length; i++) {
+      for (let j = i + 1; j < NODES.length; j++) {
+        const key = NODES[i] + '_' + NODES[j];
+        const line = lineEls[key];
+        const a = getCenter(NODES[i]);
+        const b = getCenter(NODES[j]);
+        const dist = Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
+        const close = dist < 180;
+        line.setAttribute('x1', a.x);
+        line.setAttribute('y1', a.y);
+        line.setAttribute('x2', b.x);
+        line.setAttribute('y2', b.y);
+        line.setAttribute('stroke', close ? '#D97757' : '#141413');
+        line.setAttribute('stroke-width', close ? 2.5 : 1);
+        line.setAttribute('stroke-opacity', close ? 0.5 : 0.08);
+        line.setAttribute('stroke-dasharray', close ? '6 4' : 'none');
+      }
+    }
+  }
+
+  // ========== COLLISION DETECTION ==========
+  let activeCollision = null;
+
+  function checkCollisions() {
+    let closestPair = null;
+    let closestDist = Infinity;
+
+    for (let i = 0; i < NODES.length; i++) {
+      for (let j = i + 1; j < NODES.length; j++) {
+        const a = getCenter(NODES[i]);
+        const b = getCenter(NODES[j]);
+        const dist = Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2));
+        if (dist < 160 && dist < closestDist) {
+          closestDist = dist;
+          closestPair = [NODES[i], NODES[j]];
+        }
+      }
+    }
+
+    // Reset all glow
+    NODES.forEach(id => nodeEls[id].classList.remove('colliding'));
+
+    if (closestPair) {
+      const key = getCollisionKey(closestPair[0], closestPair[1]);
+      const data = COLLISIONS[key];
+      if (data && key !== activeCollision) {
+        activeCollision = key;
+        showCollision(data);
+        closestPair.forEach(id => nodeEls[id].classList.add('colliding'));
+        idlePrompt.classList.add('hidden');
+      } else if (data) {
+        closestPair.forEach(id => nodeEls[id].classList.add('colliding'));
+      }
+    } else {
+      if (activeCollision) {
+        activeCollision = null;
+        hideCollision();
+      }
+    }
+  }
+
+  function showCollision(data) {
+    collisionInner.innerHTML = `
+      <div class="collision-top">
+        <span class="collision-dot" style="background:${data.colorA}"></span>
+        <span class="collision-prop">${data.propA}</span>
+        <span class="collision-plus">+</span>
+        <span class="collision-prop">${data.propB}</span>
+        <span class="collision-dot" style="background:${data.colorB}"></span>
+      </div>
+      <div class="collision-failure">${data.failure}</div>
+      <div class="collision-desc">${data.desc}</div>
+      <div class="collision-fix">
+        <span class="fix-label">Fix ΓåÆ</span>
+        <span>${data.fix}</span>
+      </div>
+    `;
+    collisionCard.classList.add('visible');
+  }
+
+  function hideCollision() {
+    collisionCard.classList.remove('visible');
+  }
+
+  // ========== DRAG ==========
+  let dragId = null;
+  let dragOffset = { x: 0, y: 0 };
+
+  let dragPointerId = null;
+
+  function startDrag(e, id) {
+    e.preventDefault();
+    dragId = id;
+    dragPointerId = e.pointerId;
+    const el = nodeEls[id];
+    el.setPointerCapture(e.pointerId);
+    el.classList.add('dragging');
+    const rect = arena.getBoundingClientRect();
+    dragOffset.x = e.clientX - rect.left - positions[id].x;
+    dragOffset.y = e.clientY - rect.top - positions[id].y;
+  }
+
+  function moveDrag(e) {
+    if (!dragId) return;
+    const rect = arena.getBoundingClientRect();
+    positions[dragId].x = e.clientX - rect.left - dragOffset.x;
+    positions[dragId].y = e.clientY - rect.top - dragOffset.y;
+    updatePositions();
+  }
+
+  function endDrag(e) {
+    if (dragId) {
+      const el = nodeEls[dragId];
+      el.classList.remove('dragging');
+      try { el.releasePointerCapture(e.pointerId); } catch(_) {}
+      dragId = null;
+      dragPointerId = null;
+    }
+  }
+
+  NODES.forEach(id => {
+    const el = nodeEls[id];
+    el.addEventListener('pointerdown', e => startDrag(e, id));
+    el.addEventListener('pointermove', moveDrag);
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+  });
+
+  // Initial render
+  function init() {
+    const rect = arena.getBoundingClientRect();
+    NODES.forEach(id => {
+      positions[id].x = INITIAL[id].x * rect.width;
+      positions[id].y = INITIAL[id].y * rect.height;
+    });
+    updatePositions();
+  }
+
+  init();
+  window.addEventListener('resize', init);
+})();
+</script>
+</div>
+<h4>Key takeaways</h4>
+<ul>
+<li><strong>Real-world failures are usually two properties interacting</strong>, not one.</li>
+<li><strong>Diagnostic pairs to recognize:</strong>
+<ul>
+<li>Next Token Prediction + Knowledge (hallucinated specifics)</li>
+<li>Working Memory + Steerability (long-conversation drift)</li>
+</ul>
+</li>
+<li><strong>Naming the properties at play</strong> points you straight to the fix: verify specifics, re-supply context, offload to code execution, or invite pushback.</li>
+<li><strong>This diagnostic move is Discernment applied.</strong> You evaluate better when you know what kind of wrong you're looking at.</li>
+</ul>
+<h2>Exercises</h2>
+<p><strong>Exercise: The Failure Diagnosis</strong></p>
+<p><em>Why? Most real-world AI failures aren't one property acting up. They're two properties meeting at the same time. Naming which two changes the fix entirely.</em></p>
+<p>Think back across your experience with AI (including what you've observed during this course). Identify two or three times an AI output genuinely disappointed or surprised you. For each one, describe it in a sentence or two: what you asked, what you got, what was disappointing or surprising.</p>
+<ol>
+<li><strong>Walk through each event with the AI.</strong> Describe what happened and ask: "Based on the four properties (Next Token Prediction, Knowledge, Working Memory, Steerability), which ones were likely at play here, and why?"</li>
+<li><strong>Evaluate its diagnosis against what you now know.</strong> Do you agree? If not, push back. (Remember the sycophancy fingerprint from Lesson 3: the AI may agree with your framing too readily. If you think it's wrong, say so.)</li>
+<li><strong>For each diagnosis, ask:</strong> "Given that diagnosis, what's the most targeted fix?" If you can, test the adjustment right now on a similar task.</li>
+</ol>
+<p>Now look at your Lesson 1 task list with all its accumulated annotations (property tags from Lesson 2, verification scores from Lesson 4, knowledge flags from Lesson 5, context needs from Lesson 6, goal statements from Lesson 7). For the tasks that gave you the most trouble, name which two properties were colliding. Write the diagnosis next to each one.</p>
+<h2>Lesson reflection</h2>
+<ul>
+<li>Did naming the property pair change what fix you'd reach for? Before this course, would you have tried a different (less effective) fix?</li>
+<li>Which property pairing do you think you'll encounter most often in your day-to-day work?</li>
+</ul>
+<h2>What's next</h2>
+<p>In the final lesson, we consolidate what you've built, connect it back to the 4D Framework as a complete system, and point you to where to go deeper.</p>
+<h4>Feedback</h4>
+<p>As you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform">here</a>.</p>
+<h4>Acknowledgments and license</h4>
+<p><em>Copyright 2026 Anthropic. Original work building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.</em></p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

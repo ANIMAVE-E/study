@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Other ways to work with Claude</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>Other ways to work with Claude</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383402">https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383402</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<style>
+.af-callout { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-figure { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.af-figure img { display: block; width: 100%; height: auto; }
+.af-figure-caption { font-size: 14px; line-height: 1.6; color: #73726C; }
+.af-figure-caption p { margin: 0; }
+.af-callout-title { font-weight: 600; margin: 0; }
+.af-callout-body p { margin: 6px 0 0; }
+.af-widget { border: 1px dashed rgba(20,20,19,0.25); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-widget-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin: 0 0 8px; }
+.af-widget p { margin: 0; }
+.af-qc { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-qc-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin-bottom: 8px; }
+.af-qc-q { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+.af-qc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-qc-opt { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #788C5D; background: #fff; color: #141413; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.af-qc-opt:hover { background: #F0EEE6; }
+.af-qc-opt.correct { background: #788C5D; color: #FAF9F5; border-color: #788C5D; }
+.af-qc-opt.incorrect { background: #fff; color: #9B3D2E; border-color: #9B3D2E; }
+.af-qc-fb { margin-top: 13px; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.af-qc-fb.ok { color: #3D4A33; }
+.af-qc-fb.no { color: #9B3D2E; }
+.af-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.af-tip-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #788C5D; padding-top: 3px; }
+.af-tip-body { flex: 1; min-width: 0; }
+.af-tip-body p { margin: 0; }
+.af-prompt { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; margin: 20px 0; overflow: hidden; }
+.af-prompt-body { padding: 16px 18px; font-size: 15px; line-height: 1.5; }
+.af-prompt-body p { margin: 0 0 8px; }
+.af-prompt-body p:last-child { margin: 0; }
+.af-prompt-foot { display: flex; justify-content: flex-end; border-top: 1px solid rgba(20,20,19,0.10); padding: 10px 18px; }
+.af-prompt-link { font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-prompt-link:hover { text-decoration: underline; }
+.af-prompt-list { list-style: none; margin: 20px 0; padding: 0; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; }
+.af-prompt-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(20,20,19,0.10); }
+.af-prompt-item:first-child { border-top: none; }
+.af-prompt-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; }
+.af-prompt-label { font-weight: 600; color: #141413; }
+.af-prompt-quote { font-style: italic; color: #57564F; }
+.af-prompt-note { display: block; color: #73726C; font-size: 13px; }
+.af-prompt-foot-sp { flex: 1; }
+.af-prompt-chips { display: inline-flex; gap: 6px; }
+.af-prompt-chip { display: inline-flex; align-items: center; border: 1px solid rgba(20,20,19,0.10); border-radius: 8px; background: #FAF9F5; padding: 3px 8px; font-size: 12px; color: #57564F; }
+.af-prompt-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.af-command { display: flex; overflow-x: auto; border-radius: 8px; background: #F0EEE6; padding: 8px 12px; margin: 16px 0; }
+.af-command code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #141413; white-space: pre; background: none; border: 0; padding: 0; }
+.af-downloads { margin: 24px 0; }
+.af-downloads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.af-download { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 0; }
+.af-download-title { margin: 0; font-weight: 600; color: #141413; }
+.af-download-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #57564F; }
+.af-download-link { align-self: flex-start; margin-top: 6px; font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-download-link:hover { text-decoration: underline; }
+.af-roadmap { background: #FAF9F5; border-radius: 12px; padding: 36px 32px 28px; margin: 24px 0; color: #141413; }
+.af-roadmap-title { font-family: Georgia, serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 28px; max-width: 8em; }
+.af-roadmap-steps { display: flex; align-items: flex-start; }
+.af-roadmap-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-roadmap-card { border-radius: 8px; padding: 14px 12px; min-height: 58px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.af-roadmap-card-title { font-family: Georgia, serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: #FAF9F5; }
+.af-roadmap-c1 { background: #6A9BCC; } .af-roadmap-c2 { background: #8FAFC4; } .af-roadmap-c3 { background: #9A9EB0; } .af-roadmap-c4 { background: #C4977A; } .af-roadmap-c5 { background: #D97757; }
+.af-roadmap-desc { display: block; font-size: 12px; line-height: 1.35; color: #73726C; padding: 0 2px; }
+.af-roadmap-arrow { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; padding-top: 20px; color: #7A7870; }
+@media (max-width: 720px) { .af-roadmap-steps { flex-direction: column; align-items: stretch; gap: 16px; } .af-roadmap-arrow { padding-top: 0; width: auto; } .af-roadmap-arrow svg { transform: rotate(90deg); } }
+.af-loop { border: 1px solid rgba(20,20,19,0.10); border-radius: 16px; background: #FAF9F5; padding: 20px; margin: 20px 0; }
+.af-loop-head { margin-bottom: 16px; }
+.af-loop-title { margin: 0 0 6px; font-family: Georgia, serif; font-weight: 600; font-size: 19px; }
+.af-loop-intro { margin: 0; font-size: 13px; color: #73726C; }
+.af-loop-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.af-loop-card { display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,19,0.08); padding: 12px; }
+.af-loop-card.emph { box-shadow: 0 0 0 1px rgba(20,20,19,0.12); }
+.af-loop-card-title { font-size: 14px; font-weight: 600; color: #141413; }
+.af-loop-card-desc { font-size: 13px; color: #73726C; }
+.af-loop-flow { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: stretch; }
+.af-loop-panel { display: flex; flex-direction: column; gap: 6px; border-radius: 10px; padding: 16px; }
+.af-loop-panel.act { background: #E5EDD9; }
+.af-loop-panel.judge { background: #DFE9F5; }
+.af-loop-panel-title { font-family: Georgia, serif; font-weight: 600; font-size: 14px; color: #141413; }
+.af-loop-panel-desc { font-size: 13px; color: #57564F; }
+.af-loop-hub { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-loop-edge { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #73726C; }
+.af-loop-hub-label { display: inline-flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 9999px; background: #fff; border: 1px solid rgba(20,20,19,0.10); font-family: Georgia, serif; font-size: 12px; font-weight: 600; text-align: center; color: #141413; }
+.af-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin: 20px 0; }
+.af-logo { height: 32px; width: auto; }
+@media (min-width: 520px) {
+  .af-loop-cards { grid-template-columns: 1fr 1fr; }
+  .af-loop-flow { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 17 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Understand when to use Claude Code, Claude Tag, Claude Design, Claude for Microsoft 365, and Claude in Chrome</li>
+</ul>
+<p>As we mentioned at the start of this course, Claude is an intelligence. <a href="https://Claude.ai">Claude.ai</a> is just one way of working with it.</p>
+<p>Claude is also available in several specialized tools designed to meet you where you already work. This lesson introduces additional ways to work with Claude, each tailored to specific workflows and use cases.</p>
+<h2 id="claude-code">Claude Code</h2>
+<p><a href="https://www.youtube-nocookie.com/embed/s-avRazvmLg">Watch video online</a></p><p>Claude Code is an agentic coding tool that works where you work ΓÇö in your
+terminal, IDE, browser, or even in Slack. It understands your codebase,
+executes commands, and handles entire development workflows through natural
+language.</p>
+<p><strong>When to use Claude Code:</strong></p>
+<ul>
+<li>You want to build features by describing what you need in plain English, and have Claude write the code, run tests, and create commits</li>
+<li>You need to debug issues by pasting error messages and having Claude analyze your codebase to identify and fix problems</li>
+<li>You're navigating an unfamiliar codebase and want to ask questions about how different parts work together</li>
+<li>You want to automate tedious tasks like fixing lint errors, resolving merge conflicts, or writing release notes</li>
+<li>You prefer working in your terminal alongside your existing IDE and development tools rather than switching to a separate interface</li>
+</ul>
+<h2 id="claude-tag">Claude Tag</h2>
+<p><a href="https://www.youtube-nocookie.com/embed/VojDzHaciKQ">Watch video online</a></p><p>Claude Tag brings Claude directly into Slack, allowing you to get help in
+channels and threads or bring Slack context into your Claude conversations ΓÇö
+just tag Claude in any thread.</p>
+<p><strong>When to use <a href="https://claude.com/product/tag">Claude Tag</a>:</strong></p>
+<ul>
+<li>You want to draft responses to messages, summarize lengthy threads, or break down complex discussions without leaving Slack</li>
+<li>You need to prepare for meetings by having Claude pull together relevant conversations and shared documents from your workspace</li>
+<li>You're onboarding to a new team and want help understanding ongoing projects by reviewing channel history</li>
+<li>You want to hand off coding tasks directly from a bug report or feature discussionΓÇöjust tag Claude and it can spin up a Claude Code session using the surrounding context</li>
+<li>You need to quickly get answers about industry trends, technical concepts, or company information during a conversation</li>
+</ul>
+<h2 id="claude-design">Claude Design</h2>
+<p>Claude Design turns ideas into working interfaces. Describe what you want in plain language ΓÇö or start from a sketch or screenshot ΓÇö and Claude builds an interactive prototype as an artifact you can edit directly, share with your team, or hand to Claude Code to build. It works inside any conversation with Claude and in the Artifacts tab, and it's also available as a dedicated space at claude.ai/design.</p>
+<p><strong>When to use Claude Design:</strong></p>
+<ul>
+<li>You want to go from a written brief, sketch, or reference screenshot to a working UI prototype without writing code</li>
+<li>You're exploring design directions and want to generate and compare several variations quickly</li>
+<li>You need to iterate on layout, copy, or interactions without editing markup ΓÇö on the canvas, with a comment, or by asking (the "Creating with artifacts" lesson covers the mechanics)</li>
+<li>You want a prototype that uses your team's design system, so what you hand off matches what engineering will build</li>
+</ul>
+<div class="af-callout af-callout-note"><p class="af-callout-title">Availability</p><div class="af-callout-body"><p>Claude Design inside your conversations is in beta and available on paid
+plans (Pro, Max, Team, and Enterprise). On Pro and Max it's on by default.
+On Team it's on by default, and an admin can turn it off. On Enterprise an
+admin turns it on in Organization settings &gt; Artifacts. The standalone
+claude.ai/design space has its own separate settings. The "Creating with
+artifacts" lesson covers how it fits alongside Claude Slides and Claude Docs.</p></div></div>
+<h2 id="claude-for-excel">Claude for Excel</h2>
+<p><a href="https://www.youtube-nocookie.com/embed/8ZRTSIRWLu4">Watch video online</a></p><p>Claude for Excel brings Claude directly into Microsoft Excel through a
+sidebar, allowing you to analyze, understand, and modify spreadsheets
+through conversation.</p>
+<p><strong>When to use Claude for Excel:</strong></p>
+<ul>
+<li>You're working with a complex multi-tab workbook and want to understand how specific formulas or calculation flows work across sheets</li>
+<li>You need to update assumptions or inputs across your model while preserving formula dependencies and relationships</li>
+<li>You're debugging spreadsheet errors like #REF!, #VALUE!, or circular references and want Claude to trace them to their source and suggest fixes</li>
+<li>You want to create new spreadsheets or populate existing templates with data while maintaining proper formula structure</li>
+<li>You need to quickly build pivot tables or charts to visualize your data</li>
+</ul>
+<h2 id="claude-for-powerpoint">Claude for PowerPoint</h2>
+<p>Claude for PowerPoint brings Claude into Microsoft PowerPoint as a sidebar, so you can draft, edit, and restructure presentations through conversation while keeping your existing template and brand styling intact.</p>
+<p><strong>When to use Claude for PowerPoint:</strong></p>
+<ul>
+<li>You want to turn an outline, document, or set of notes into a first-draft slide deck without building each slide by hand</li>
+<li>You need to rewrite or tighten slide copy ΓÇö shortening bullets, adding speaker notes, or adjusting tone for a specific audience</li>
+<li>You're restructuring an existing deck and want help reordering sections, splitting dense slides, or merging overlapping ones</li>
+<li>You want consistent formatting applied across the deck ΓÇö titles, bullet styles, and layouts ΓÇö without manually fixing each slide</li>
+<li>You'd like quick visual suggestions for a slide, such as which layout or chart type best fits the point you're making</li>
+</ul>
+<h2 id="claude-for-word">Claude for Word</h2>
+<p>Claude for Word brings Claude into Microsoft Word as a sidebar, so you can draft, revise, and restructure the document you have open ΓÇö working with tracked changes and comments, and pulling context from connected sources to ground what you write.</p>
+<p><strong>When to use Claude for Word:</strong></p>
+<ul>
+<li>You want to turn an outline or rough notes into a structured first draft in your team's template</li>
+<li>You need to revise a section ΓÇö tighten the writing, adjust the tone for a specific reader, or rework the structure ΓÇö without leaving the document</li>
+<li>You're responding to reviewer comments and tracked changes and want help working through them in place</li>
+<li>You want the draft grounded in source material you've connected, so claims in the document trace back to where they came from</li>
+</ul>
+<h2 id="claude-for-outlook">Claude for Outlook</h2>
+<p>Claude for Outlook brings Claude into your inbox as a sidebar, so you can triage mail, draft replies with context from related threads and your calendar, and turn a long email chain into a clear summary or a set of next steps.</p>
+<div class="af-callout af-callout-note"><p class="af-callout-title">Availability</p><div class="af-callout-body"><p>Claude for Outlook is currently in beta and is installed separately from the
+other Microsoft 365 add-ins. See
+<a href="https://support.claude.com/en/articles/14855664-use-claude-for-outlook">Claude for Outlook</a>
+for setup.</p></div></div>
+<h2 id="claude-in-chrome">Claude in Chrome</h2>
+<p><a href="https://www.youtube-nocookie.com/embed/IypXvHej9eY">Watch video online</a></p><p>Claude in Chrome is a browser extension that adds Claude as a sidebar in
+Google Chrome. It can observe what you're working on and take actions
+directly within your browser.</p>
+<p><strong>When to use Claude in Chrome:</strong></p>
+<ul>
+<li>You want to summarize articles, research papers, or web pages while browsing</li>
+<li>You need help drafting email responses or managing your inbox</li>
+<li>You're filling out repetitive forms and want to automate the process</li>
+<li>You want to test website features or navigate multi-step workflows without manually clicking through each step</li>
+<li>You need a browsing assistant that maintains context as you move between tabs and tasks. This makes it great for pulling context from niche internal tools, CRMs, or dashboards.</li>
+</ul>
+<div class="af-callout af-callout-note"><p class="af-callout-title">Important note</p><div class="af-callout-body"><p>Claude in Chrome is generally available. It's on by default on the Pro, Max,
+and Team plans, and on the Enterprise plan it's off by default until an org
+admin turns it on. It isn't available on the Free plan. Anthropic recommends
+using it for low-risk tasks on trusted websites. The extension asks for
+permission before taking high-risk actions like purchasing or sharing
+personal data, and certain categories of websites (financial services, adult
+content) are blocked by default.</p></div></div>
+<hr/>
+<h2 id="summary">Summary</h2>
+<p>Each of these tools extends Claude's capabilities into the specific environments where you work:</p>
+<table><thead><tr><th>Tool</th><th>Best for</th><th>Where it runs</th></tr></thead><tbody><tr><td>Claude.ai</td><td>General tasks, research, writing, analysis, file creation</td><td>Web, desktop, and mobile apps</td></tr><tr><td>Claude Code</td><td>Software development, codebase navigation, git workflows</td><td>Terminal/command line, IDE, or your browser</td></tr><tr><td>Claude Cowork</td><td>Complex, multi-step tasks: research briefs, document creation, file organization, data analysis</td><td>Desktop (plus web and mobile, in beta, on eligible plans)</td></tr><tr><td>Claude Tag</td><td>Team collaboration, meeting prep, quick answers in context</td><td>Slack workspace</td></tr><tr><td>Claude Design</td><td>UI prototypes, design exploration, design-system-aware mockups</td><td>Any conversation with Claude (paid plans), plus claude.ai/design</td></tr><tr><td>Claude for Microsoft 365</td><td>Editing in place and carrying context across documents</td><td>Excel, PowerPoint, Word, and Outlook sidebars</td></tr><tr><td>Claude in Chrome</td><td>Web research, email management, browser automation</td><td>Chrome browser sidebar</td></tr></tbody></table>
+<h2 id="whats-next">What's next</h2>
+<p>Wrap up with a short recap of this course and a quiz to earn your completion badge that you can share on LinkedIn, and with your team.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

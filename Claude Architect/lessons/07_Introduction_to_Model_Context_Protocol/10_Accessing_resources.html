@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessing resources</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Accessing resources</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296695">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296695</a>. Videos and external links need internet access.</p>
+
+<p>Resources in MCP allow your server to expose information that can be directly included in prompts, rather than requiring tool calls to access data. This creates a more efficient way to provide context to AI models.</p>
+<img src="assets/09_008_Accessing_Resources_00_1749849281584.png"/>
+<p>The diagram above shows how resources work: when a user types something like "What's in the @..." our code recognizes this as a resource request, sends a ReadResourceRequest to the MCP server, and gets back a ReadResourceResult with the actual content.</p>
+<h2>Implementing Resource Reading</h2>
+<p>To enable resource access in your MCP client, you need to implement a <code>read_resource</code> function. First, add the necessary imports:</p>
+<pre><code>import json
+from pydantic import AnyUrl</code></pre>
+<p>The core function makes a request to the MCP server and processes the response based on its MIME type:</p>
+<pre><code>async def read_resource(self, uri: str) -&gt; Any:
+    result = await self.session().read_resource(AnyUrl(uri))
+    resource = result.contents[0]
+    
+    if isinstance(resource, types.TextResourceContents):
+        if resource.mimeType == "application/json":
+            return json.loads(resource.text)
+    
+    return resource.text</code></pre>
+<h2>Understanding the Response Structure</h2>
+<p>When you request a resource, the server returns a result with a <code>contents</code> list. We access the first element since we typically only need one resource at a time. The response includes:</p>
+<ul>
+<li>The actual content (text or data)</li>
+<li>A MIME type that tells us how to parse the content</li>
+<li>Other metadata about the resource</li>
+</ul>
+<h2>Content Type Handling</h2>
+<p>The function checks the MIME type to determine how to process the content:</p>
+<ul>
+<li>If it's <code>application/json</code>, parse the text as JSON and return the parsed object</li>
+<li>Otherwise, return the raw text content</li>
+</ul>
+<p>This approach handles both structured data (like JSON) and plain text documents seamlessly.</p>
+<h2>Testing Resource Access</h2>
+<p>Once implemented, you can test the resource functionality through your CLI application. When you type "@" followed by a resource name, the system will:</p>
+<ol>
+<li>Show available resources in an autocomplete list</li>
+<li>Let you select a resource using arrow keys and space</li>
+<li>Include the resource content directly in your prompt</li>
+<li>Send everything to the AI model without requiring additional tool calls</li>
+</ol>
+<p>This creates a much smoother user experience compared to having the AI model make separate tool calls to access document contents. The resource content becomes part of the initial context, allowing for immediate responses about the data.</p>
+</body></html>

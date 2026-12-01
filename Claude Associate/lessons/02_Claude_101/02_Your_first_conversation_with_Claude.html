@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Your first conversation with Claude</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>Your first conversation with Claude</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383390">https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383390</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<style>
+.af-callout { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-figure { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.af-figure img { display: block; width: 100%; height: auto; }
+.af-figure-caption { font-size: 14px; line-height: 1.6; color: #73726C; }
+.af-figure-caption p { margin: 0; }
+.af-callout-title { font-weight: 600; margin: 0; }
+.af-callout-body p { margin: 6px 0 0; }
+.af-widget { border: 1px dashed rgba(20,20,19,0.25); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-widget-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin: 0 0 8px; }
+.af-widget p { margin: 0; }
+.af-qc { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-qc-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin-bottom: 8px; }
+.af-qc-q { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+.af-qc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-qc-opt { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #788C5D; background: #fff; color: #141413; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.af-qc-opt:hover { background: #F0EEE6; }
+.af-qc-opt.correct { background: #788C5D; color: #FAF9F5; border-color: #788C5D; }
+.af-qc-opt.incorrect { background: #fff; color: #9B3D2E; border-color: #9B3D2E; }
+.af-qc-fb { margin-top: 13px; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.af-qc-fb.ok { color: #3D4A33; }
+.af-qc-fb.no { color: #9B3D2E; }
+.af-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.af-tip-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #788C5D; padding-top: 3px; }
+.af-tip-body { flex: 1; min-width: 0; }
+.af-tip-body p { margin: 0; }
+.af-prompt { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; margin: 20px 0; overflow: hidden; }
+.af-prompt-body { padding: 16px 18px; font-size: 15px; line-height: 1.5; }
+.af-prompt-body p { margin: 0 0 8px; }
+.af-prompt-body p:last-child { margin: 0; }
+.af-prompt-foot { display: flex; justify-content: flex-end; border-top: 1px solid rgba(20,20,19,0.10); padding: 10px 18px; }
+.af-prompt-link { font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-prompt-link:hover { text-decoration: underline; }
+.af-prompt-list { list-style: none; margin: 20px 0; padding: 0; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; }
+.af-prompt-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(20,20,19,0.10); }
+.af-prompt-item:first-child { border-top: none; }
+.af-prompt-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; }
+.af-prompt-label { font-weight: 600; color: #141413; }
+.af-prompt-quote { font-style: italic; color: #57564F; }
+.af-prompt-note { display: block; color: #73726C; font-size: 13px; }
+.af-prompt-foot-sp { flex: 1; }
+.af-prompt-chips { display: inline-flex; gap: 6px; }
+.af-prompt-chip { display: inline-flex; align-items: center; border: 1px solid rgba(20,20,19,0.10); border-radius: 8px; background: #FAF9F5; padding: 3px 8px; font-size: 12px; color: #57564F; }
+.af-prompt-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.af-command { display: flex; overflow-x: auto; border-radius: 8px; background: #F0EEE6; padding: 8px 12px; margin: 16px 0; }
+.af-command code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #141413; white-space: pre; background: none; border: 0; padding: 0; }
+.af-downloads { margin: 24px 0; }
+.af-downloads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.af-download { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 0; }
+.af-download-title { margin: 0; font-weight: 600; color: #141413; }
+.af-download-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #57564F; }
+.af-download-link { align-self: flex-start; margin-top: 6px; font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-download-link:hover { text-decoration: underline; }
+.af-roadmap { background: #FAF9F5; border-radius: 12px; padding: 36px 32px 28px; margin: 24px 0; color: #141413; }
+.af-roadmap-title { font-family: Georgia, serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 28px; max-width: 8em; }
+.af-roadmap-steps { display: flex; align-items: flex-start; }
+.af-roadmap-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-roadmap-card { border-radius: 8px; padding: 14px 12px; min-height: 58px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.af-roadmap-card-title { font-family: Georgia, serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: #FAF9F5; }
+.af-roadmap-c1 { background: #6A9BCC; } .af-roadmap-c2 { background: #8FAFC4; } .af-roadmap-c3 { background: #9A9EB0; } .af-roadmap-c4 { background: #C4977A; } .af-roadmap-c5 { background: #D97757; }
+.af-roadmap-desc { display: block; font-size: 12px; line-height: 1.35; color: #73726C; padding: 0 2px; }
+.af-roadmap-arrow { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; padding-top: 20px; color: #7A7870; }
+@media (max-width: 720px) { .af-roadmap-steps { flex-direction: column; align-items: stretch; gap: 16px; } .af-roadmap-arrow { padding-top: 0; width: auto; } .af-roadmap-arrow svg { transform: rotate(90deg); } }
+.af-loop { border: 1px solid rgba(20,20,19,0.10); border-radius: 16px; background: #FAF9F5; padding: 20px; margin: 20px 0; }
+.af-loop-head { margin-bottom: 16px; }
+.af-loop-title { margin: 0 0 6px; font-family: Georgia, serif; font-weight: 600; font-size: 19px; }
+.af-loop-intro { margin: 0; font-size: 13px; color: #73726C; }
+.af-loop-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.af-loop-card { display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,19,0.08); padding: 12px; }
+.af-loop-card.emph { box-shadow: 0 0 0 1px rgba(20,20,19,0.12); }
+.af-loop-card-title { font-size: 14px; font-weight: 600; color: #141413; }
+.af-loop-card-desc { font-size: 13px; color: #73726C; }
+.af-loop-flow { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: stretch; }
+.af-loop-panel { display: flex; flex-direction: column; gap: 6px; border-radius: 10px; padding: 16px; }
+.af-loop-panel.act { background: #E5EDD9; }
+.af-loop-panel.judge { background: #DFE9F5; }
+.af-loop-panel-title { font-family: Georgia, serif; font-weight: 600; font-size: 14px; color: #141413; }
+.af-loop-panel-desc { font-size: 13px; color: #57564F; }
+.af-loop-hub { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-loop-edge { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #73726C; }
+.af-loop-hub-label { display: inline-flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 9999px; background: #fff; border: 1px solid rgba(20,20,19,0.10); font-family: Georgia, serif; font-size: 12px; font-weight: 600; text-align: center; color: #141413; }
+.af-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin: 20px 0; }
+.af-logo { height: 32px; width: auto; }
+@media (min-width: 520px) {
+  .af-loop-cards { grid-template-columns: 1fr 1fr; }
+  .af-loop-flow { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 13 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Start a new conversation with Claude and navigate the interface</li>
+<li>Write effective prompts using clear, specific language</li>
+<li>Upload files and images to provide Claude with additional context</li>
+<li>Use follow-up messages to iterate and refine Claude's responses</li>
+</ul>
+<h2 id="video-getting-started-with-claudeai">Video: Getting started with Claude.ai</h2>
+<p><a href="https://www.youtube-nocookie.com/embed/0vZ_UVLhSQQ">Watch video online</a></p>
+<p><em>This video was published in December 2025. The "Use style" menu it shows has since been deprecated.</em></p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Claude is a powerful, intelligent collaborator that amplifies your capabilities across all of your work. Claude brings AI intelligence, but you bring the context and expertise that makes the work meaningful.</li>
+<li>The best approach when speaking to Claude is like you would a coworkerΓÇönaturally, concisely, and conversationally.</li>
+<li>Before your next conversation with Claude, consider: <strong>setting the stage</strong> (your role, objectives, and context), <strong>defining the task</strong> (what action you want Claude to take), and <strong>specifying rules</strong> (style, tone, and examples).</li>
+<li>When you upload relevant documents or background information into a chat, Claude considers that content in its responseΓÇöthink of it as a shortcut so Claude can understand what your needs are.</li>
+<li>The real power of Claude comes with continued and frequent communication, not just one-off prompts.</li>
+</ul>
+<h2 id="starting-your-first-conversation">Starting your first conversation</h2>
+<p>When you open Claude.ai, you'll see a clean interface with a text input area at the bottom of the screen.</p>
+<p>Your prompts can range from simple questions (like brainstorming code names for a new feature) to complex requests to co-create files.</p>
+<h2 id="writing-effective-prompts">Writing effective prompts</h2>
+<p>All interactions with Claude begin with a prompt, and these prompts, combined with other context, impact Claude's response. The best approach when speaking to Claude is like you would a coworkerΓÇönaturally, concisely, and conversationally.</p>
+<p>But you may ask, what is a good prompt? Before your next conversation with Claude, consider a few things:</p>
+<ol>
+<li><strong>Setting the stage:</strong> What is your role and what are your objectives? Is there context about your work that Claude should know about?</li>
+<li><strong>Defining the task:</strong> What action do you want Claude to take? Do you want Claude to write, analyze, build, or something else?</li>
+<li><strong>Specifying rules:</strong> What's the style or tone you want Claude to use? Are there examples that you can attach to show Claude what you're looking for?</li>
+</ol>
+<h3 id="putting-it-together">Putting it together</h3>
+<p>Here's an example prompt that uses all three elements:</p>
+<div class="af-prompt"><div class="af-prompt-body"><p>I'm the marketing lead at an indie streaming startup, and we're preparing an investor pitch deck for Series A investors. Can you research the current state of the independent film streaming market and identify key trends, competitor positioning, and growth opportunities? Use current web research with citations and structure it as a professional report of up to 5 pages, with an executive summary, market analysis, competitive landscape, and growth opportunities.</p></div><div class="af-prompt-foot"><span class="af-prompt-foot-sp"></span><a class="af-prompt-link" href="https://claude.ai/new?q=I'm%20the%20marketing%20lead%20at%20an%20indie%20streaming%20startup%2C%20and%20we're%20preparing%20an%20investor%20pitch%20deck%20for%20Series%20A%20investors.%20Can%20you%20research%20the%20current%20state%20of%20the%20independent%20film%20streaming%20market%20and%20identify%20key%20trends%2C%20competitor%20positioning%2C%20and%20growth%20opportunities%3F%20Use%20current%20web%20research%20with%20citations%20and%20structure%20it%20as%20a%20professional%20report%20of%20up%20to%205%20pages%2C%20with%20an%20executive%20summary%2C%20market%20analysis%2C%20competitive%20landscape%2C%20and%20growth%20opportunities." rel="noopener noreferrer" target="_blank">Open in Claude</a></div></div>
+<p>In this prompt:</p>
+<div class="af-tip"><span class="af-tip-tag">Prompt</span><div class="af-tip-body"><p><strong>Setting the stage.</strong> We tell Claude this is for an investor pitch deck
+for a new indie streaming appΓÇöthat's the context and objective.</p></div></div>
+<div class="af-tip"><span class="af-tip-tag">Prompt</span><div class="af-tip-body"><p><strong>Defining the task.</strong> We provide the specific action (research the
+market) with relevant details (trends, competitors, opportunities).</p></div></div>
+<div class="af-tip"><span class="af-tip-tag">Prompt</span><div class="af-tip-body"><p><strong>Specifying rules.</strong> We ask for current web research with citations,
+structured as a professional reportΓÇötelling Claude exactly what style and
+format we need.</p></div></div>
+<p><strong>Want to go deeper?</strong> This prompt framework is adapted from the <strong>4D Framework for AI Fluency</strong>, developed through research collaboration between Professor Rick Dakan (Ringling College of Art and Design) and Professor Joseph Feller (University College Cork). The framework identifies four core competenciesΓÇöDelegation, Description, Discernment, and DiligenceΓÇöthat enable effective collaboration with AI.</p>
+<p><a href="https://academy.claude.com/courses/ai-fluency-framework-foundations">Take our free AI Fluency course</a> to learn how all four competencies work together to enable efficient, effective, ethical, and safe AI use.</p>
+<h2 id="adding-context">Adding context</h2>
+<p>Uploads, connectors, and custom preferences offer ways to give Claude even more context about your work.</p>
+<p>Claude can analyze both text and visual elements (like images, charts, and graphics) in PDFs and other documents. Supported file types include PDF, DOCX, CSV, TXT, and common image formats like PNG and JPEG.</p>
+<p>Some practical ways to use file uploads:</p>
+<ul>
+<li>Upload a document and ask Claude to summarize the key points</li>
+<li>Share an image and ask Claude to describe or analyze what it sees</li>
+<li>Attach a spreadsheet and ask Claude to identify trends in the data</li>
+<li>Upload code and ask Claude to explain how it works or find bugs</li>
+</ul>
+<p>Once uploaded, Claude will automatically attempt to parse the file's content. In the chat, the file appears as an attachment and you can then prompt Claude about it.</p>
+<div class="af-callout af-callout-tip"><p class="af-callout-title">Pro-tip</p><div class="af-callout-body"><p>If you'd like Claude to consider specific preferences in every response, go
+to Settings &gt; Account &gt; 'Instructions for Claude' to set preferences that
+apply to every conversation.</p></div></div>
+<h2 id="iterating-on-claudes-responses">Iterating on Claude's responses</h2>
+<p>Conversations with Claude are meant to be iterative. Chaining bite-sized prompts together allows for a natural dialogue where you guide the conversation based on Claude's replies.</p>
+<p>If Claude's first response isn't quite what you wanted, you have several options:</p>
+<p><strong>Ask follow-up questions</strong>: Build on Claude's response by asking for more detail, a different angle, or clarification. For example: "Can you expand on the second point?" or "That's helpful, but can you make it more concise?"</p>
+<p><strong>Provide feedback</strong>: Tell Claude what you liked and didn't like about its response. "This is good, but the tone is too formal. Can you make it more conversational?"</p>
+<p><strong>Redirect or restart:</strong> If Claude went in a different direction than you intended, simply steer it back. "Actually, I was asking about X, not Y. Let me clarify...". Worst case, restart your conversation in a new chat to fully refresh the context.</p>
+<div class="af-callout af-callout-tip"><p class="af-callout-title">Pro tip</p><div class="af-callout-body"><p>You can also click the pencil icon on any of your messages to edit and
+resubmit your prompt ΓÇö useful when you want to refine your request rather
+than add a new message.</p></div></div>
+<h2 id="personalizing-claude">Personalizing Claude</h2>
+<p>There are two features that help Claude work better for you over time to increase the power of your prompts.</p>
+<p><strong>Memory</strong> automatically saves key context from your conversations ΓÇö your role, preferences, past decisions, and working style ΓÇö so you don't have to repeat yourself every time you start a new chat. For example, if you tell Claude you work in marketing at a B2B company, it'll remember that context going forward. You can review, edit, or delete anything Claude remembers anytime in Settings, and memory syncs across all your devices.</p>
+<p><strong>Skills</strong> are reusable sets of instructions that teach Claude how to approach specific tasks and workflows. They can encode your preferences for everything from how you write and the output formats you want to the specific processes you follow, the expertise you want applied, or how you like different types of work handled. Claude applies them automatically whenever they're relevant. Lesson 7, Working with skills, shows you how to enable and create them; for a quick overview, visit the <a href="https://support.claude.com/en/articles/12512176-what-are-skills">Anthropic Help Center</a>.</p>
+<h2 id="put-it-into-practice">Put it into practice</h2>
+<p>Before moving on, try prompting Claude with a question or task. If you need an idea to get started, feel free to explore our <a href="https://academy.claude.com/all?kind=use-case">use-case gallery</a>.</p>
+<h2 id="whats-next">What's next</h2>
+<p>In the next lesson, we'll explore how to give Claude directionΓÇöadjusting its tone, format, and approach to match exactly what you need.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

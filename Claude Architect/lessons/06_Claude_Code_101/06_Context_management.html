@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context management</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Context management</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469793">https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469793</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video">
+<p><p><a href="https://www.youtube-nocookie.com/embed/eW3oTyfeWZ0">Online video: Context management</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Context Management">
+<p>Context is Claude's working memory. Every file it reads, every command it
+runs, every message you send — it all takes up space in the context window.</p>
+<h2 id="what-is-the-context-window">What is the Context Window?</h2>
+<p>Think of the context window as the amount of space Claude can hold in its memory. Whenever you enter a prompt, Claude reads a file, runs a tool call, or receives a tool call result, it's all adding to the context window. Since there's a finite amount of space, it becomes important to optimize how you use it.</p>
+<p><img alt="Diagram showing the context window as a grid of tokens — some taken, most available" loading="lazy" src="assets/0b452da83b5903a000236abfd55cc34f13f28dbfeb7e3acc9f6da07cdd78241e.jpg"/></p>
+<h2 id="what-happens-when-context-fills-up">What Happens When Context Fills Up</h2>
+<p>When you approach the limit, the context window is automatically <strong>compacted</strong>. Compaction summarizes important details and removes unnecessary tool call results to free up space. Note that this process can potentially lose details.</p>
+<p><img alt="Claude Code showing 'Compacting conversation...' as it summarizes the context" loading="lazy" src="assets/9511065cfe218d3894f551b9096b6eead92b74f5714126e6ccdd26e2d4a5f4a0.jpg"/></p>
+<p><img alt="Claude Code displaying a compact summary of the previous conversation including key technical concepts and files" loading="lazy" src="assets/c3ffa828680432059b60f9d16757bd282558ded41e12d4bca1d3ef32bf1d8b57.jpg"/></p>
+<h2 id="commands">Commands</h2>
+<p>You can run compaction manually with the <code>/compact</code> command. This compacts everything up to that point. It's handy when you want to free up context space while keeping a memory of what you previously worked on.</p>
+<p><img alt="The /compact command in Claude Code's autocomplete menu" loading="lazy" src="assets/d348719608e1d100f9adaca481d43be6759a9d3e896b67de6054e8cf6591dfe5.jpg"/></p>
+<p>If you want to completely start from scratch with no memory of the previous session, run <code>/clear</code>. This removes everything.</p>
+<p><img alt="Running /clear in Claude Code to start a fresh session" loading="lazy" src="assets/d4580543d210eb2c29558798da0662f934a44553fccb2609e8038ee4ad1104c2.jpg"/></p>
+<p>To check the state of your context, run the <code>/context</code> command. You'll get a high-level overview of your context size, the categories taking up the most space, and a visual graphic showing the breakdown.</p>
+<p><img alt="Output of the /context command showing context usage breakdown with a visual bar chart" loading="lazy" src="assets/d0b6a1d0ad4a21aa61a48751f2d382a77edc3fde154f8f5aebd2509ebc325420.jpg"/></p>
+<h2 id="when-to-use-which">When to Use Which</h2>
+<p>A general rule of thumb:</p>
+<ul>
+<li>
+<p><strong>Use <code>/compact</code></strong> when you're working on a specific feature and running up against the context limit but need to continue. Keeping the context relevant to your current feature is important.</p>
+</li>
+<li>
+<p><strong>Use <code>/clear</code></strong> when you want to start a new feature. You don't want the previous conversation to introduce bias into something new. For things you want Claude to remember across sessions, put them in your CLAUDE.md file so it doesn't have to rediscover things from scratch.</p>
+<p><img alt="A CLAUDE.md file with commands, important notes, and architecture sections" loading="lazy" src="assets/c31ad4239bea62c006ae5d41ab0c60d0c0d2e89676ddeee440e139e1690c1f67.jpg"/></p>
+</li>
+</ul>
+<h2 id="tips-for-saving-context-space">Tips for Saving Context Space</h2>
+<p><strong>Be specific.</strong> A vague prompt might seem smaller, but it actually costs more context in the long run. Without clear instructions, Claude is forced to explore your codebase more and do its own reasoning — which takes up far more context space than a detailed prompt would.</p>
+<p><strong>Manage your MCP servers.</strong> By default, a connected MCP server loads only its tool names and instructions into context, and Claude loads a tool's full details when it needs that tool. Each server still takes some space, so if you have servers configured for things unrelated to the current project, consider turning them off.</p>
+<p><strong>Use subagents.</strong> Subagents run in parallel with your main agent but have a completely separate context window. For tasks where you only need the answer — like "where are the authentication endpoints located?" — a subagent does the work and returns just a summary to your main agent, keeping your primary context clean.</p>
+<h2 id="recap">Recap</h2>
+<p>Managing context within Claude Code is crucial. Use <code>/compact</code> to summarize long sessions and <code>/clear</code> to start fresh. To use your context window effectively: be specific with your prompts, check what's consuming your current context, and use subagents to delegate tasks where you only need the result.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

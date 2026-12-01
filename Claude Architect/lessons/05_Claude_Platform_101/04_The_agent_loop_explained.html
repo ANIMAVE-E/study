@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The agent loop explained</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>The agent loop explained</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486254">https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486254</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video"><h3 class="sjwc-section-title">Video</h3>
+<p><p><a href="https://www.youtube-nocookie.com/embed/tBIdyIoCQVU">Online video: The agent loop explained</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="The agent loop explained"><h3 class="sjwc-section-title">The agent loop explained</h3>
+<p>You've made API calls, but a single call only returns one response. If you
+want to automate a workflow, Claude needs to act, look at the result, decide
+what's next, and keep going. That pattern is what people mean when they talk
+about <strong>agentic workflows</strong>.</p>
+<h2 id="what-an-agent-actually-is">What an agent actually is</h2>
+<p>An <strong>agent</strong> is an autonomous version of Claude, running both sides of the messaging loop without a human in the middle. An agent receives a task, picks a tool, and executes code in a loop until Claude decides the task is done.</p>
+<p>The easiest way to implement an agent loop looks like this:</p>
+<ol>
+<li>Send a message to Claude with tools available.</li>
+<li>Claude responds with either a final answer or a request to use a tool you defined.</li>
+<li>Your code executes that tool.</li>
+<li>You send the result back to Claude.</li>
+<li>Repeat until the <strong>stop reason</strong> is <code>end_turn</code>.</li>
+</ol>
+<p>Think of it as a conversation where the turns alternate: the user kicks things off, the agent calls a tool, the tool returns a result, and the agent keeps going until it has an answer.</p>
+<h2 id="a-minimal-working-example">A minimal working example</h2>
+<p>To see this loop run end to end without dragging in a database or a UI, we'll wire up a fake tool called <code>get_weather</code> and ask Claude what to wear in Austin today. Claude has no way to know the weather on its own, so it has to call the tool, read the result, and then give you an answer.</p>
+<p>Here's the whole script:</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> anthropic
+
+client <span class="token operator">=</span> anthropic<span class="token punctuation">.</span>Anthropic<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># The tools array tells Claude what's available:</span>
+<span class="token comment"># a name, a description, and a JSON schema for the inputs.</span>
+tools <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span>
+        <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"get_weather"</span><span class="token punctuation">,</span>
+        <span class="token string">"description"</span><span class="token punctuation">:</span> <span class="token string">"Get the current weather for a city."</span><span class="token punctuation">,</span>
+        <span class="token string">"input_schema"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+            <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"object"</span><span class="token punctuation">,</span>
+            <span class="token string">"properties"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+                <span class="token string">"city"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+                    <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"string"</span><span class="token punctuation">,</span>
+                    <span class="token string">"description"</span><span class="token punctuation">:</span> <span class="token string">"The city to get weather for"</span><span class="token punctuation">,</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span><span class="token punctuation">,</span>
+            <span class="token string">"required"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"city"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+
+<span class="token comment"># run_tool is just a hardcoded lookup.</span>
+<span class="token comment"># In a real app, this would hit your database, an API, whatever.</span>
+<span class="token keyword">def</span> <span class="token function">run_tool</span><span class="token punctuation">(</span>name<span class="token punctuation">,</span> tool_input<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> name <span class="token operator">==</span> <span class="token string">"get_weather"</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token string-interpolation"><span class="token string">f"Weather in </span><span class="token interpolation"><span class="token punctuation">{</span>tool_input<span class="token punctuation">[</span><span class="token string">'city'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">: 95F, sunny"</span></span>
+    <span class="token keyword">raise</span> ValueError<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Unknown tool: </span><span class="token interpolation"><span class="token punctuation">{</span>name<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+
+messages <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span> <span class="token string">"What should I wear in Austin today?"</span><span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+
+<span class="token comment"># The agent loop. Each iteration sends messages to Claude</span>
+<span class="token comment"># and switches on the response's stop reason.</span>
+<span class="token keyword">while</span> <span class="token boolean">True</span><span class="token punctuation">:</span>
+    response <span class="token operator">=</span> client<span class="token punctuation">.</span>messages<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+        model<span class="token operator">=</span><span class="token string">"claude-sonnet-5"</span><span class="token punctuation">,</span>
+        max_tokens<span class="token operator">=</span><span class="token number">1024</span><span class="token punctuation">,</span>
+        tools<span class="token operator">=</span>tools<span class="token punctuation">,</span>
+        messages<span class="token operator">=</span>messages<span class="token punctuation">,</span>
+    <span class="token punctuation">)</span>
+
+    <span class="token keyword">if</span> response<span class="token punctuation">.</span>stop_reason <span class="token operator">==</span> <span class="token string">"end_turn"</span><span class="token punctuation">:</span>
+        <span class="token comment"># Claude is done. Print the final text and break.</span>
+        <span class="token keyword">for</span> block <span class="token keyword">in</span> response<span class="token punctuation">.</span>content<span class="token punctuation">:</span>
+            <span class="token keyword">if</span> block<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"text"</span><span class="token punctuation">:</span>
+                <span class="token keyword">print</span><span class="token punctuation">(</span>block<span class="token punctuation">.</span>text<span class="token punctuation">)</span>
+        <span class="token keyword">break</span>
+
+    <span class="token keyword">if</span> response<span class="token punctuation">.</span>stop_reason <span class="token operator">==</span> <span class="token string">"tool_use"</span><span class="token punctuation">:</span>
+        <span class="token comment"># Find the tool use blocks in the response and run each one.</span>
+        tool_results <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+        <span class="token keyword">for</span> block <span class="token keyword">in</span> response<span class="token punctuation">.</span>content<span class="token punctuation">:</span>
+            <span class="token keyword">if</span> block<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"tool_use"</span><span class="token punctuation">:</span>
+                result <span class="token operator">=</span> run_tool<span class="token punctuation">(</span>block<span class="token punctuation">.</span>name<span class="token punctuation">,</span> block<span class="token punctuation">.</span><span class="token builtin">input</span><span class="token punctuation">)</span>
+                tool_results<span class="token punctuation">.</span>append<span class="token punctuation">(</span>
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"tool_result"</span><span class="token punctuation">,</span>
+                        <span class="token string">"tool_use_id"</span><span class="token punctuation">:</span> block<span class="token punctuation">.</span><span class="token builtin">id</span><span class="token punctuation">,</span>
+                        <span class="token string">"content"</span><span class="token punctuation">:</span> result<span class="token punctuation">,</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">)</span>
+
+        <span class="token comment"># Push the assistant's response and our tool results</span>
+        <span class="token comment"># back into messages, then loop again so Claude can answer.</span>
+        messages<span class="token punctuation">.</span>append<span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"assistant"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span> response<span class="token punctuation">.</span>content<span class="token punctuation">}</span><span class="token punctuation">)</span>
+        messages<span class="token punctuation">.</span>append<span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token string">"role"</span><span class="token punctuation">:</span> <span class="token string">"user"</span><span class="token punctuation">,</span> <span class="token string">"content"</span><span class="token punctuation">:</span> tool_results<span class="token punctuation">}</span><span class="token punctuation">)</span>
+</code></pre>
+<p>Three pieces to notice:</p>
+<ul>
+<li>The <strong>tools array</strong> tells Claude what's available: a name, a description, and a JSON schema for the inputs.</li>
+<li><strong><code>run_tool</code></strong> is just a hardcoded lookup. In a real app, this would hit your database, an API, whatever.</li>
+<li>The <strong>loop</strong> is the agent loop. Each iteration sends the messages to Claude and switches on the response's stop reason. On <code>end_turn</code>, Claude is done — print the final text and break. On <code>tool_use</code>, find the tool use blocks, run each one, push the assistant's response and your tool results back into <code>messages</code>, and loop again so Claude can answer.</li>
+</ul>
+<h2 id="running-it">Running it</h2>
+<p>When you run the script, you'll see two turns:</p>
+<ol>
+<li><strong>Turn one:</strong> the stop reason is <code>tool_use</code>. Claude requests <code>get_weather</code> for Austin, and your code returns the temperature and conditions.</li>
+<li><strong>Turn two:</strong> the stop reason is <code>end_turn</code>, and Claude tells you to wear something light and breathable.</li>
+</ol>
+<p><img alt="Terminal output of the agent loop: turn 1 stops with tool_use and calls get_weather for Austin, then turn 2 stops with end_turn and Claude prints its final clothing recommendations" loading="lazy" src="assets/1dde6d32a96f660239deb21494ecb642a61aab5b00043c2ca5c306716c310d80.png"/></p>
+<p>Two API calls, one tool execution, one final answer. That's the entire loop. Everything you build with the Claude API is going to be similar to this.</p>
+<h2 id="the-same-loop-in-production">The same loop in production</h2>
+<p>In a real environment, this same loop powers something like an auto-review endpoint: a compliance agent that reads a structural report, looks up the relevant building codes via a tool, and writes risk findings back to the database one by one as it works.</p>
+<p><img alt="A compliance review dashboard listing uploaded structural reports, each with a Run auto-review button that kicks off the agent" loading="lazy" src="assets/ec53ce30d18abff70f5ce7722eb3071b8a41b147fc1544cc49756b1bcc3d93df.png"/></p>
+<p>The shape of the loop is identical to what you just ran. The differences are:</p>
+<ul>
+<li>Real tools instead of a mock weather lookup.</li>
+<li>Results stream back to the UI as server-sent events.</li>
+<li>Findings get persisted to a risk-finding table.</li>
+</ul>
+<p><img alt="The review trace of a running compliance agent: dozens of tool calls searching the building-code library and looking up specific code sections as the loop iterates" loading="lazy" src="assets/df29fa081f1dd13a5f5c6882a4a04a2446fb2ac075227a350dac5002345805be.png"/></p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>An agent is <strong>Claude in a loop</strong>: observe, decide, act, repeat.</li>
+<li>The loop is simple: send messages with tools, run any tool Claude requests, feed the result back, and stop when the stop reason is <code>end_turn</code>.</li>
+<li><strong>You own the loop and the tools. Claude owns the reasoning.</strong></li>
+<li>The same loop shape scales from a mock weather demo to a production compliance agent — only the tools and plumbing change.</li>
+<li>When you don't want to own the loop, managed agents run this exact loop for you on Anthropic's infrastructure.</li>
+</ul>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

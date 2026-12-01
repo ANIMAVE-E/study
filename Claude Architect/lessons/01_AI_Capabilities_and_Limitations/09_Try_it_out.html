@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it out</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Try it out</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/ai-capabilities-and-limitations/457834">https://anthropic-partners.skilljar.com/path/claude-architect/ai-capabilities-and-limitations/457834</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Context Degradation — When More Is Less</title>
+<style>
+/* ============================================================
+   Text Your Friend Markov — Anthropic brand reskin
+   Sky→Clay palette, Anthropic Sans/Serif
+   ============================================================ */
+
+:root {
+  --cap: #6A9BCC;
+  --cap-soft: #CBCADB;
+  --mid: #F0EEE6;
+  --lim-soft: #E3DACC;
+  --lim: #D97757;
+
+  --ink:   #141413;
+  --ink-2: #3D3D3A;
+  --ink-3: #73726C;
+  --ink-4: #7A7870;
+  --paper: #FAF9F5;
+  --surface: #FFFFFF;
+  --border: rgba(20,20,19,0.12);
+  --border-soft: rgba(20,20,19,0.06);
+
+  --accent: #6A9BCC;
+  --accent-light: rgba(106,155,204,0.12);
+  --accent-dark: #4A7CAD;
+  --warm: #D97757;
+  --warm-light: rgba(217,119,87,0.1);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-ui, 'Anthropic Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-weight: 430;
+  font-size: 18px;
+  line-height: 1.7;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ========== Article layout ========== */
+.article {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+}
+
+.article-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-header h1 {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-weight: 400;
+  font-size: 48px;
+  font-variation-settings: 'opsz' 48;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.article-topic {
+  font-size: 20px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+.article-topic .suffix {
+  color: var(--ink-4);
+  font-size: 17px;
+}
+
+h2 {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-weight: 400;
+  font-size: 32px;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.01em;
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-weight: 400;
+  font-size: 24px;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+p { margin-bottom: 1.25rem; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+section { margin-bottom: 4rem; }
+
+.intro-personal {
+  font-style: italic;
+  color: var(--ink-3);
+  margin-bottom: 2rem;
+}
+
+/* ========== Divider ========== */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+  margin: 2rem 0;
+}
+.divider svg { width: 120px; height: 12px; opacity: 0.4; }
+
+/* ========== Phone frame ========== */
+.phone-frame {
+  background: #F2F2F7;
+  border-radius: 28px;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  max-width: 380px;
+  margin: 2rem auto;
+  position: relative;
+}
+.phone-notch {
+  width: 72px; height: 5px;
+  background: var(--ink);
+  border-radius: 3px;
+  margin: 0 auto 12px;
+  opacity: 0.25;
+}
+.phone-screen {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  min-height: 100px;
+  border: 1px solid rgba(199,199,204,0.6);
+}
+.message-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  min-height: 80px;
+  padding: 10px 0;
+}
+.message-bubble {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 18px 18px 4px 18px;
+  padding: 8px 16px;
+  display: inline-block;
+  max-width: 85%;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.message-bubble.incoming {
+  background: #F2F2F7;
+  color: var(--ink);
+  border-radius: 18px 18px 18px 4px;
+  align-self: flex-start;
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  opacity: 0.6;
+  font-weight: 300;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.prediction-row {
+  display: flex;
+  gap: 1px;
+  background: rgba(199,199,204,0.6);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: 12px 0;
+}
+.prediction-btn {
+  flex: 1;
+  background: #FCFCFE;
+  border: none;
+  padding: 10px 8px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  min-height: 40px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.prediction-btn:hover { background: #E8E8ED; }
+.prediction-btn:active,
+.prediction-btn.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+.reset-btn {
+  display: block;
+  margin: 10px auto 0;
+  background: none;
+  border: none;
+  color: var(--ink-3);
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.reset-btn:hover { color: var(--ink); }
+
+/* ========== Training area ========== */
+.training-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+}
+.sentence-row {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+.sentence-row.visible { opacity: 1; }
+.sentence-row.latest {
+  background: var(--accent-light);
+  border-radius: var(--radius-sm);
+  padding-left: 8px;
+  margin-left: -8px;
+}
+.sentence-num {
+  color: var(--ink-4);
+  font-family: var(--font-mono, 'SF Mono', ui-monospace, monospace);
+  font-size: 14px;
+  min-width: 2em;
+}
+.sentence-text { font-style: italic; }
+
+.add-btn {
+  display: inline-block;
+  margin-top: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.add-btn:hover { background: var(--accent-dark); }
+.add-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.add-btn.fill { background: var(--ink); }
+
+/* ========== Matrix ========== */
+.matrix-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+.matrix-title {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.matrix-subtitle {
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+.matrix-empty {
+  color: var(--ink-4);
+  font-size: 14px;
+  font-style: italic;
+  padding: 16px 0;
+}
+
+table.matrix {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: auto;
+}
+table.matrix th,
+table.matrix td {
+  padding: 5px 8px;
+  text-align: center;
+  border: 1px dashed rgba(20,20,19,0.1);
+  font-family: var(--font-mono, 'SF Mono', ui-monospace, monospace);
+  min-width: 2.8em;
+  transition: background 0.12s ease;
+}
+table.matrix th {
+  font-family: var(--font-ui, 'Anthropic Sans', sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  background: rgba(0,0,0,0.02);
+  border: none;
+}
+table.matrix th.corner { color: var(--ink-4); font-size: 12px; }
+table.matrix td.has-value {
+  background: var(--accent-light);
+  font-weight: 600;
+}
+table.matrix td.highlighted {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+table.matrix td.row-header {
+  text-align: right;
+  padding-right: 12px;
+  font-family: var(--font-ui, 'Anthropic Sans', sans-serif);
+  font-weight: 600;
+}
+table.matrix .active-context {
+  color: var(--accent);
+  font-weight: 700;
+}
+table.matrix th.active-col { color: var(--accent); }
+
+/* ========== Sampler ========== */
+.sampler-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+}
+.generated-so-far {
+  font-size: 20px;
+  margin-bottom: 12px;
+  line-height: 1.8;
+}
+.gen-word {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+.gen-word.current {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.gen-cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--accent);
+  font-weight: 700;
+}
+.candidate-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.candidate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  font: inherit;
+  transition: border-color 0.12s ease;
+  width: 100%;
+}
+.candidate:hover { border-color: var(--accent); }
+.candidate-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--accent-light);
+  border-radius: var(--radius-sm);
+  transition: width 0.3s ease;
+}
+.candidate-label {
+  position: relative;
+  font-weight: 600;
+  font-size: 16px;
+  min-width: 5em;
+}
+.candidate-prob {
+  position: relative;
+  font-family: var(--font-mono, 'SF Mono', ui-monospace, monospace);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ========== Scale section ========== */
+.scale-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+}
+.scale-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.stats-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stat-value {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 4px;
+}
+
+.preview-box {
+  background: rgba(0,0,0,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  margin-top: 20px;
+}
+.preview-label {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.context-select {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0 4px;
+}
+.preview-predictions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.preview-word {
+  position: relative;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.preview-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--accent-light);
+  border-radius: var(--radius-sm);
+  transition: width 0.3s ease;
+}
+.preview-text {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+}
+.preview-text em {
+  font-style: normal;
+  color: var(--ink-3);
+  font-family: var(--font-mono, 'SF Mono', ui-monospace, monospace);
+  font-size: 13px;
+}
+
+/* ========== Quiz / Knobs ========== */
+.quiz-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+}
+.approach-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.approach-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  font-size: 15px;
+}
+.approach-option:hover { border-color: var(--accent); }
+.approach-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+.approach-option input[type="radio"] { accent-color: var(--accent); flex-shrink: 0; }
+
+.commit-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.commit-btn:hover { background: var(--accent-dark); }
+.commit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ========== Comparison grid ========== */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  margin: 2rem 0;
+}
+.grid-cell {
+  padding: 14px 18px;
+}
+.grid-header {
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.grid-markov,
+.grid-llm {
+  background: var(--surface);
+  border-left: 1.5px solid var(--border);
+  border-right: 1.5px solid var(--border);
+  border-top: 1px dashed var(--border);
+}
+.grid-markov.first, .grid-llm.first { border-top: none; }
+.grid-markov.last, .grid-llm.last {
+  border-bottom: 1.5px solid var(--border);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.step-num {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.step-title {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+}
+.step-content {
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+.same-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #16a34a;
+  background: rgba(22,163,74,0.1);
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  margin-left: auto;
+}
+.method-mono {
+  font-family: var(--font-mono, 'SF Mono', ui-monospace, monospace);
+  background: rgba(0,0,0,0.04);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+.method-italic {
+  font-style: italic;
+  display: block;
+  font-size: 13px;
+}
+.mini-preds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.mini-pred {
+  background: rgba(0,0,0,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font-size: 14px;
+}
+.mini-pred em {
+  font-style: normal;
+  color: var(--ink-4);
+  font-family: var(--font-mono, 'SF Mono', ui-monospace, monospace);
+  font-size: 11px;
+}
+
+/* ========== Cookie / closing ========== */
+.cookie-section {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.cookie-prompt {
+  font-size: 18px;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+.cookie-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cookie-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.03);
+}
+.cookie-emoji { font-size: 1.5em; }
+
+@media (max-width: 640px) {
+  .article-header h1 { font-size: 36px; }
+  h2 { font-size: 26px; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .stats-row { gap: 1.5rem; }
+}
+
+
+/* ============================================================
+   Context Degradation — memory game + article
+   ============================================================ */
+
+/* Game widget container */
+.game-widget {
+  margin: 2.5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.game-inner {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Phases */
+.mg-phase { display: none; width: 100%; }
+.mg-phase.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: cdFadeIn 0.35s ease;
+}
+@keyframes cdFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Briefing */
+.mg-briefing { text-align: center; padding: 16px 0; }
+.mg-briefing-title {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-size: 24px; font-weight: 400;
+  font-variation-settings: 'opsz' 24;
+  color: var(--ink); margin-bottom: 10px;
+}
+.mg-briefing-desc {
+  font-size: 16px; color: var(--ink-3);
+  line-height: 1.6; max-width: 480px; margin: 0 auto 24px;
+}
+.mg-start-btn {
+  font-family: var(--font-ui, 'Anthropic Sans', -apple-system, sans-serif);
+  font-size: 16px; font-weight: 600;
+  color: #fff; background: var(--accent);
+  border: none; border-radius: var(--radius-pill);
+  padding: 14px 40px;
+  cursor: pointer; transition: opacity 0.15s;
+}
+.mg-start-btn:hover { opacity: 0.9; }
+
+/* Word display */
+.mg-word {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-size: 48px; font-weight: 400;
+  font-variation-settings: 'opsz' 48;
+  color: var(--ink);
+  text-transform: lowercase;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mg-word.visible { opacity: 1; }
+
+.mg-progress-dots {
+  display: flex; gap: 6px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.mg-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.mg-dot.seen { background: var(--accent); }
+.mg-dot.current {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(106,155,204,0.4);
+}
+
+.mg-timer {
+  font-size: 13px; color: var(--ink-4);
+  margin-top: 8px;
+}
+
+/* Recall */
+.mg-recall { width: 100%; max-width: 520px; }
+.mg-recall-prompt {
+  font-size: 16px; color: var(--ink-3);
+  text-align: center; margin-bottom: 14px;
+}
+.mg-recall-input {
+  width: 100%; min-height: 80px; padding: 14px 16px;
+  font-family: var(--font-ui, 'Anthropic Sans', -apple-system, sans-serif);
+  font-size: 16px; color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  resize: vertical; line-height: 1.6;
+}
+.mg-recall-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(106,155,204,0.15);
+}
+.mg-recall-input::placeholder { color: var(--ink-4); }
+
+.mg-submit-btn {
+  font-family: var(--font-ui, 'Anthropic Sans', -apple-system, sans-serif);
+  font-size: 16px; font-weight: 600;
+  color: #fff; background: var(--accent);
+  border: none; border-radius: var(--radius-pill);
+  padding: 12px 32px;
+  cursor: pointer; margin-top: 12px;
+  transition: opacity 0.15s;
+  width: 100%;
+}
+.mg-submit-btn:hover { opacity: 0.9; }
+
+/* Results */
+.mg-results { width: 100%; }
+.mg-results-header {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-size: 22px; font-weight: 400;
+  color: var(--ink);
+  text-align: center; margin-bottom: 16px;
+}
+.mg-results-header span { color: var(--accent); font-weight: 600; }
+
+.mg-word-strip {
+  display: flex; justify-content: center;
+  gap: 6px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.mg-word-chip {
+  font-size: 14px; font-weight: 500;
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  display: flex; align-items: center; gap: 4px;
+}
+.mg-word-chip .mg-chip-pos {
+  font-size: 10px; color: var(--ink-4);
+  margin-right: 2px;
+}
+.mg-word-chip.recalled {
+  color: #4a7a5a;
+  border-color: rgba(120,140,93,0.4);
+  background: rgba(120,140,93,0.08);
+}
+.mg-word-chip.forgotten {
+  color: var(--ink-4);
+  opacity: 0.4;
+}
+
+/* Hallucinated words */
+.mg-hallucinated-label {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--warm);
+  text-align: center; margin-bottom: 8px;
+}
+.mg-hallucinated-strip {
+  display: flex; justify-content: center;
+  gap: 6px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.mg-word-chip.hallucinated {
+  color: var(--warm);
+  border-color: rgba(217,119,87,0.4);
+  background: rgba(217,119,87,0.08);
+  opacity: 1;
+}
+
+/* Bar chart */
+.mg-curve-wrap {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.mg-curve-title {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-4); margin-bottom: 12px;
+}
+.mg-curve-bar-row {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px; height: 80px;
+}
+.mg-curve-bar {
+  width: 32px; border-radius: 4px 4px 0 0;
+  transition: height 0.4s ease, background 0.4s ease;
+}
+.mg-curve-bar.hit { background: var(--accent); }
+.mg-curve-bar.miss { background: var(--border); opacity: 0.5; }
+
+.mg-curve-labels {
+  display: inline-flex; gap: 4px; margin-top: 4px;
+}
+.mg-curve-label {
+  width: 32px; font-size: 10px;
+  color: var(--ink-4); text-align: center;
+}
+
+.mg-gradient-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mg-gradient-bar {
+  height: 8px; border-radius: 4px;
+  background: linear-gradient(90deg,
+    var(--accent) 0%, var(--accent) 15%,
+    rgba(106,155,204,0.2) 25%,
+    var(--border) 40%, var(--border) 60%,
+    rgba(106,155,204,0.2) 75%,
+    var(--accent) 85%, var(--accent) 100%
+  );
+  margin: 6px 0 4px;
+  opacity: 0.5;
+  width: 100%;
+}
+.mg-gradient-labels {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: var(--ink-4);
+  margin-bottom: 12px; width: 100%;
+}
+
+/* Lesson reveal box */
+.mg-lesson {
+  background: rgba(106,155,204,0.06);
+  border: 1px solid rgba(106,155,204,0.2);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  animation: cdFadeIn 0.5s ease;
+}
+.mg-lesson-main {
+  font-size: 16px; color: var(--ink);
+  line-height: 1.65; margin-bottom: 14px;
+}
+.mg-lesson-main strong { color: var(--accent); }
+.mg-lesson-pivot {
+  font-size: 16px; color: var(--warm);
+  line-height: 1.6; padding-top: 14px;
+  border-top: 1px solid rgba(217,119,87,0.2);
+}
+
+.mg-replay-link {
+  font-size: 12px; color: var(--ink-4);
+  opacity: 0.5; background: none; border: none;
+  cursor: pointer; text-decoration: underline;
+  margin-top: 12px; transition: opacity 0.2s;
+}
+.mg-replay-link:hover { opacity: 0.8; }
+
+/* U-shaped diagram */
+.u-diagram {
+  margin: 2rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  text-align: center;
+}
+.u-diagram svg { max-width: 100%; height: auto; }
+
+/* Context window diagram */
+.context-diagram {
+  margin: 2rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 640px) {
+  .context-diagram { grid-template-columns: 1fr; }
+}
+.context-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+.context-card-label {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.context-card-label.good { color: var(--accent); }
+.context-card-label.bad { color: var(--warm); }
+.context-card-blocks {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.ctx-block {
+  height: 28px; border-radius: 4px;
+  display: flex; align-items: center;
+  padding: 0 12px; font-size: 12px; font-weight: 500;
+}
+.ctx-block.system { background: rgba(106,155,204,0.12); color: var(--accent); border: 1px solid rgba(106,155,204,0.2); }
+.ctx-block.middle { background: rgba(0,0,0,0.03); color: var(--ink-4); border: 1px solid var(--border); }
+.ctx-block.middle.danger { background: rgba(217,119,87,0.06); border-color: rgba(217,119,87,0.15); color: var(--warm); }
+.ctx-block.user { background: rgba(120,140,93,0.1); color: #4a7a5a; border: 1px solid rgba(120,140,93,0.2); }
+.ctx-block.key { background: rgba(217,119,87,0.08); color: var(--warm); border: 1px solid rgba(217,119,87,0.2); font-weight: 600; }
+
+/* Takeaway box */
+.takeaway-box {
+  margin: 2rem 0;
+  background: rgba(217,119,87,0.05);
+  border: 1px solid rgba(217,119,87,0.15);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+}
+.takeaway-label {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--warm); margin-bottom: 10px;
+}
+.takeaway-text {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-size: 20px; font-weight: 400;
+  color: var(--ink); line-height: 1.5;
+}
+</style>
+<article class="article">
+<header class="article-header">
+<h1>Context Degradation</h1>
+<p style="font-size: 20px; color: var(--ink-3); margin-top: 6px; text-align: center;">When more context makes things worse</p>
+</header>
+<!-- SECTION 1: Introduction -->
+<section>
+<p>A natural instinct when using AI is to give it <strong>everything</strong>. Paste in the whole document. Include every message. Add all the context you can find. More information means better answers, right?</p>
+<p>Not always. There's a phenomenon that anyone who has crammed for an exam knows intuitively: <strong>there's a limit to how much you can hold in mind at once</strong>. And the things in the middle tend to disappear first.</p>
+<p>Before we talk about how this affects AI models, let's see how it affects <strong>you</strong>.</p>
+</section>
+<div class="divider"><svg viewbox="0 0 120 12"><circle cx="60" cy="6" fill="var(--accent)" opacity="0.5" r="2.5"></circle><line stroke="rgba(20,20,19,0.12)" stroke-width="1" x1="8" x2="52" y1="6" y2="6"></line><line stroke="rgba(20,20,19,0.12)" stroke-width="1" x1="68" x2="112" y1="6" y2="6"></line></svg></div>
+<!-- SECTION 2: The Memory Test -->
+<section>
+<h2>The Memory Test</h2>
+<div class="game-widget">
+<div class="game-inner" id="widget-context-degradation">
+<!-- Phase 1: Briefing -->
+<div class="mg-phase active" id="mg-briefing">
+<div class="mg-briefing">
+<div class="mg-briefing-title">Memory Test</div>
+<div class="mg-briefing-desc">You'll see 15 words, one at a time. Each appears for about 1.5 seconds. Try to remember as many as you can.</div>
+<button class="mg-start-btn" id="mg-start-btn">Show the Words</button>
+</div>
+</div>
+<!-- Phase 2: Word display -->
+<div class="mg-phase" id="mg-display">
+<div class="mg-word" id="mg-word"></div>
+<div class="mg-progress-dots" id="mg-dots"></div>
+<div class="mg-timer" id="mg-timer"></div>
+</div>
+<!-- Phase 3: Recall -->
+<div class="mg-phase" id="mg-recall">
+<div class="mg-recall">
+<div class="mg-recall-prompt">Type the words you remember, separated by commas or spaces.</div>
+<textarea class="mg-recall-input" id="mg-input" placeholder="Type the words you remember here..." rows="3"></textarea>
+<button class="mg-submit-btn" id="mg-submit-btn">Check My Memory</button>
+</div>
+</div>
+<!-- Phase 4: Results -->
+<div class="mg-phase" id="mg-results">
+<div class="mg-results">
+<div class="mg-results-header">You recalled <span id="mg-score">0</span> of 15</div>
+<div class="mg-word-strip" id="mg-strip"></div>
+<div id="mg-hallucinated-section" style="display:none;">
+<div class="mg-hallucinated-label">Hallucinated</div>
+<div class="mg-hallucinated-strip" id="mg-hallucinated"></div>
+</div>
+<div class="mg-curve-wrap">
+<div class="mg-curve-title">Serial position — your recall pattern</div>
+<div class="mg-curve-bar-row" id="mg-bars"></div>
+<div class="mg-curve-labels" id="mg-bar-labels"></div>
+<div class="mg-gradient-wrap" id="mg-gradient-wrap">
+<div class="mg-gradient-bar"></div>
+<div class="mg-gradient-labels">
+<span>Most likely</span>
+<span>Least likely</span>
+<span>Most likely</span>
+</div>
+</div>
+</div>
+<div class="mg-lesson" id="mg-lesson">
+<p class="mg-lesson-main">The words you remembered likely cluster at the <strong>beginning</strong> and <strong>end</strong> of the list. The middle gets lost. This is the <strong>primacy–recency effect</strong> — and LLMs show the same bias.</p>
+<p class="mg-lesson-pivot">Instructions at the start and end of a context window get followed. The middle gets buried. This is why more context ≠ better results — and why "Lost in the Middle" (Liu et al., 2023) found accuracy drops of 30%+ when key facts land in the center of long contexts.</p>
+</div>
+</div>
+<button class="mg-replay-link" id="mg-replay">Replay words (defeats the exercise)</button>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"><svg viewbox="0 0 120 12"><circle cx="60" cy="6" fill="var(--accent)" opacity="0.5" r="2.5"></circle><line stroke="rgba(20,20,19,0.12)" stroke-width="1" x1="8" x2="52" y1="6" y2="6"></line><line stroke="rgba(20,20,19,0.12)" stroke-width="1" x1="68" x2="112" y1="6" y2="6"></line></svg></div>
+<!-- SECTION 3: The Science -->
+<section>
+<h2>The U-Shaped Curve</h2>
+<p>What you just experienced has a name: the <strong>serial position effect</strong>. Psychologists have studied it for over a century. Items at the beginning of a list benefit from <strong>primacy</strong> (they get rehearsed more), and items at the end benefit from <strong>recency</strong> (they're still fresh). The middle gets neither advantage.</p>
+<div class="u-diagram">
+<svg fill="none" viewbox="0 0 600 200">
+<!-- Axes -->
+<line stroke="rgba(20,20,19,0.15)" stroke-width="1" x1="60" x2="560" y1="160" y2="160"></line>
+<line stroke="rgba(20,20,19,0.15)" stroke-width="1" x1="60" x2="60" y1="30" y2="160"></line>
+<!-- Axis labels -->
+<text fill="#73726C" font-family="var(--font-ui, sans-serif)" font-size="12" text-anchor="middle" x="310" y="190">Position in list →</text>
+<text fill="#73726C" font-family="var(--font-ui, sans-serif)" font-size="12" text-anchor="middle" transform="rotate(-90 18 95)" x="18" y="95">Recall probability →</text>
+<!-- Zone labels -->
+<text fill="#6A9BCC" font-family="var(--font-ui, sans-serif)" font-size="13" font-weight="600" text-anchor="middle" x="140" y="55">Primacy</text>
+<text fill="#D97757" font-family="var(--font-ui, sans-serif)" font-size="13" font-weight="600" text-anchor="middle" x="310" y="155">Lost in the middle</text>
+<text fill="#6A9BCC" font-family="var(--font-ui, sans-serif)" font-size="13" font-weight="600" text-anchor="middle" x="480" y="55">Recency</text>
+<!-- U-curve -->
+<path d="M 80 50 C 140 55, 180 130, 310 135 C 440 130, 480 55, 540 50" fill="none" stroke="#6A9BCC" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Danger zone shading -->
+<path d="M 180 130 C 230 138, 390 138, 440 130 L 440 160 L 180 160 Z" fill="rgba(217,119,87,0.06)"></path>
+<!-- Dots on curve -->
+<circle cx="80" cy="50" fill="#6A9BCC" r="4"></circle>
+<circle cx="130" cy="58" fill="#6A9BCC" r="4"></circle>
+<circle cx="180" cy="90" fill="#B0AEA5" r="3.5"></circle>
+<circle cx="230" cy="120" fill="#D97757" opacity="0.6" r="3.5"></circle>
+<circle cx="280" cy="132" fill="#D97757" opacity="0.6" r="3.5"></circle>
+<circle cx="310" cy="135" fill="#D97757" opacity="0.6" r="3.5"></circle>
+<circle cx="340" cy="132" fill="#D97757" opacity="0.6" r="3.5"></circle>
+<circle cx="390" cy="120" fill="#D97757" opacity="0.6" r="3.5"></circle>
+<circle cx="440" cy="90" fill="#B0AEA5" r="3.5"></circle>
+<circle cx="490" cy="58" fill="#6A9BCC" r="4"></circle>
+<circle cx="540" cy="50" fill="#6A9BCC" r="4"></circle>
+</svg>
+</div>
+<p>The fascinating part: <strong>large language models exhibit the same pattern</strong>. In 2023, researchers at Stanford tested what happens when you place a key fact at different positions within a long context window. Accuracy was highest when the fact appeared at the very beginning or very end — and dropped by more than 30% when it was buried in the middle.</p>
+<p>This isn't a quirk. It's structural. Transformer attention patterns naturally weight the edges of the context window more heavily.</p>
+</section>
+<div class="divider"><svg viewbox="0 0 120 12"><circle cx="60" cy="6" fill="var(--accent)" opacity="0.5" r="2.5"></circle><line stroke="rgba(20,20,19,0.12)" stroke-width="1" x1="8" x2="52" y1="6" y2="6"></line><line stroke="rgba(20,20,19,0.12)" stroke-width="1" x1="68" x2="112" y1="6" y2="6"></line></svg></div>
+<!-- SECTION 4: What This Means for You -->
+<section>
+<h2>What This Means for Prompting</h2>
+<p>If you paste a 20-page document into a prompt and ask a question about something on page 11, the model is more likely to miss it than something on page 1 or page 20. This has real implications for how you structure context.</p>
+<div class="context-diagram">
+<div class="context-card">
+<div class="context-card-label bad">❌ Dangerous pattern</div>
+<div class="context-card-blocks">
+<div class="ctx-block system">System prompt</div>
+<div class="ctx-block middle">Chat message 1</div>
+<div class="ctx-block middle">Chat message 2</div>
+<div class="ctx-block middle">...</div>
+<div class="ctx-block middle danger">⚠ Key instruction buried here</div>
+<div class="ctx-block middle">...</div>
+<div class="ctx-block middle">Chat message 18</div>
+<div class="ctx-block user">Latest user message</div>
+</div>
+</div>
+<div class="context-card">
+<div class="context-card-label good">✓ Safer pattern</div>
+<div class="context-card-blocks">
+<div class="ctx-block system">System prompt</div>
+<div class="ctx-block key">★ Key instruction (up front)</div>
+<div class="ctx-block middle">Chat message 1</div>
+<div class="ctx-block middle">Chat message 2</div>
+<div class="ctx-block middle">...</div>
+<div class="ctx-block middle">Chat message 18</div>
+<div class="ctx-block user">Latest user message</div>
+<div class="ctx-block key">★ Key instruction (repeated)</div>
+</div>
+</div>
+</div>
+<p>The practical advice is straightforward: <strong>put your most important instructions at the beginning and end of the context</strong>. If a constraint absolutely must be followed, state it early in the system prompt and restate it near the end. Don't rely on the model to give equal weight to everything in between.</p>
+<p>This is the starting point, not the ceiling. As you get more fluent you'll discover increasingly sophisticated ways to structure context so the model reliably understands what matters — leveraging where in the window information sits, what to include versus cut, and how to keep critical instructions from sliding into the dead zone. The goal is always the same: make it obvious to Claude what you actually need.</p>
+</section>
+<div class="divider"><svg viewbox="0 0 120 12"><circle cx="60" cy="6" fill="var(--accent)" opacity="0.5" r="2.5"></circle><line stroke="rgba(20,20,19,0.12)" stroke-width="1" x1="8" x2="52" y1="6" y2="6"></line><line stroke="rgba(20,20,19,0.12)" stroke-width="1" x1="68" x2="112" y1="6" y2="6"></line></svg></div>
+<!-- SECTION 5: Takeaway -->
+<section>
+<h2>The Bigger Picture</h2>
+<p>Context degradation is the reason that "just give it more context" is not always the answer. Every piece of context you add pushes other pieces further into the middle — the attention dead zone. This is the core tension of <strong>context engineering</strong>: not just what to include, but where to put it and what to leave out.</p>
+<div class="takeaway-box">
+<div class="takeaway-label">Key takeaway</div>
+<div class="takeaway-text">More context ≠ better results. The model's attention is finite. Curate ruthlessly, place strategically, and repeat what matters.</div>
+</div>
+<p>Your own memory test told you this already. The words in the middle vanished. The same thing happens inside every long conversation, every pasted document, every context window that's been filled to the brim. The fix isn't more — it's smarter.</p>
+</section>
+</article>
+<script>
+(function() {
+  'use strict';
+
+  var WORDS = ['bridge','candle','marble','forest','hammer','silver','pencil','garden','thunder','mirror','copper','blanket','village','rocket','feather'];
+  var WORD_MS = 1500;
+  var FADE_MS = 300;
+  var LS_KEY = 'mg-played-context-degradation';
+
+  var startBtn = document.getElementById('mg-start-btn');
+  if (!startBtn) return;
+
+  var phases = {
+    briefing: document.getElementById('mg-briefing'),
+    display: document.getElementById('mg-display'),
+    recall: document.getElementById('mg-recall'),
+    results: document.getElementById('mg-results')
+  };
+
+  var wordEl = document.getElementById('mg-word');
+  var dotsEl = document.getElementById('mg-dots');
+  var timerEl = document.getElementById('mg-timer');
+  var inputEl = document.getElementById('mg-input');
+  var submitBtn = document.getElementById('mg-submit-btn');
+  var scoreEl = document.getElementById('mg-score');
+  var stripEl = document.getElementById('mg-strip');
+  var barsEl = document.getElementById('mg-bars');
+  var barLabelsEl = document.getElementById('mg-bar-labels');
+  var replayBtn = document.getElementById('mg-replay');
+
+  function showPhase(name) {
+    Object.keys(phases).forEach(function(k) {
+      phases[k].classList.toggle('active', k === name);
+    });
+  }
+
+  function levenshtein(a, b) {
+    var m = a.length, n = b.length;
+    var dp = [];
+    for (var i = 0; i <= m; i++) {
+      dp[i] = [i];
+      for (var j = 1; j <= n; j++) dp[i][j] = i === 0 ? j : 0;
+    }
+    for (var i = 1; i <= m; i++) {
+      for (var j = 1; j <= n; j++) {
+        if (a[i-1] === b[j-1]) dp[i][j] = dp[i-1][j-1];
+        else dp[i][j] = 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+      }
+    }
+    return dp[m][n];
+  }
+
+  function fuzzyMatch(input, target) {
+    var a = input.toLowerCase().trim();
+    var b = target.toLowerCase();
+    if (a === b) return true;
+    if (a.length < 2) return false;
+    return levenshtein(a, b) <= (b.length >= 5 ? 2 : 1);
+  }
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    for (var i = 0; i < WORDS.length; i++) {
+      var dot = document.createElement('div');
+      dot.className = 'mg-dot';
+      dot.dataset.idx = i;
+      dotsEl.appendChild(dot);
+    }
+  }
+
+  function runDisplay() {
+    showPhase('display');
+    buildDots();
+    var idx = 0;
+    var dots = dotsEl.querySelectorAll('.mg-dot');
+
+    function showWord() {
+      if (idx >= WORDS.length) {
+        wordEl.classList.remove('visible');
+        timerEl.textContent = 'Done!';
+        setTimeout(function() { showPhase('recall'); inputEl.focus(); }, 600);
+        return;
+      }
+      dots.forEach(function(d, i) {
+        d.classList.toggle('current', i === idx);
+        d.classList.toggle('seen', i < idx);
+      });
+      timerEl.textContent = (idx + 1) + ' of ' + WORDS.length;
+      wordEl.textContent = WORDS[idx];
+      wordEl.classList.add('visible');
+
+      setTimeout(function() {
+        wordEl.classList.remove('visible');
+        setTimeout(function() {
+          idx++;
+          showWord();
+        }, FADE_MS);
+      }, WORD_MS);
+    }
+    showWord();
+  }
+
+  function scoreResults() {
+    var raw = inputEl.value;
+    var guesses = raw.split(/[\s,]+/).filter(function(s) { return s.length > 0; });
+    var recalled = new Array(WORDS.length).fill(false);
+    var hallucinated = [];
+
+    guesses.forEach(function(g) {
+      var matched = false;
+      for (var i = 0; i < WORDS.length; i++) {
+        if (!recalled[i] && fuzzyMatch(g, WORDS[i])) {
+          recalled[i] = true;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched && g.length >= 2) hallucinated.push(g);
+    });
+
+    var total = recalled.filter(Boolean).length;
+    scoreEl.textContent = total;
+
+    stripEl.innerHTML = '';
+    WORDS.forEach(function(w, i) {
+      var chip = document.createElement('span');
+      chip.className = 'mg-word-chip ' + (recalled[i] ? 'recalled' : 'forgotten');
+      chip.innerHTML = '<span class="mg-chip-pos">' + (i+1) + '</span>' + w;
+      stripEl.appendChild(chip);
+    });
+
+    barsEl.innerHTML = '';
+    barLabelsEl.innerHTML = '';
+    var maxH = 70;
+    WORDS.forEach(function(w, i) {
+      var bar = document.createElement('div');
+      bar.className = 'mg-curve-bar ' + (recalled[i] ? 'hit' : 'miss');
+      bar.style.height = (recalled[i] ? maxH : 12) + 'px';
+      barsEl.appendChild(bar);
+
+      var lbl = document.createElement('div');
+      lbl.className = 'mg-curve-label';
+      lbl.textContent = (i + 1);
+      barLabelsEl.appendChild(lbl);
+    });
+
+    var hallucinatedEl = document.getElementById('mg-hallucinated');
+    var hallucinatedSection = document.getElementById('mg-hallucinated-section');
+    hallucinatedEl.innerHTML = '';
+    if (hallucinated.length > 0) {
+      hallucinatedSection.style.display = 'block';
+      hallucinated.forEach(function(w) {
+        var chip = document.createElement('span');
+        chip.className = 'mg-word-chip hallucinated';
+        chip.textContent = w;
+        hallucinatedEl.appendChild(chip);
+      });
+    } else {
+      hallucinatedSection.style.display = 'none';
+    }
+
+    try { localStorage.setItem(LS_KEY, 'true'); } catch(e) {}
+    showPhase('results');
+
+    requestAnimationFrame(function() {
+      var gradWrap = document.getElementById('mg-gradient-wrap');
+      if (gradWrap) {
+        var barWidth = WORDS.length * 32 + (WORDS.length - 1) * 4;
+        gradWrap.style.width = barWidth + 'px';
+      }
+    });
+  }
+
+  startBtn.addEventListener('click', function() {
+    var played = false;
+    try { played = localStorage.getItem(LS_KEY) === 'true'; } catch(e) {}
+    if (played) {
+      if (!confirm('You\u2019ve already seen the words. Replaying defeats the exercise. Continue anyway?')) return;
+    }
+    runDisplay();
+  });
+
+  submitBtn.addEventListener('click', scoreResults);
+
+  inputEl.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      scoreResults();
+    }
+  });
+
+  replayBtn.addEventListener('click', function() {
+    if (!confirm('This will reset the exercise and show the words again. The primacy\u2013recency effect is strongest on first exposure. Continue?')) return;
+    inputEl.value = '';
+    try { localStorage.removeItem(LS_KEY); } catch(e) {}
+    showPhase('briefing');
+  });
+})();
+</script>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

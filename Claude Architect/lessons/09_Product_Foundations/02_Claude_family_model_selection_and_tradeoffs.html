@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude family model selection and tradeoffs</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Claude family model selection and tradeoffs</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/product-foundations/486588">https://anthropic-partners.skilljar.com/path/claude-architect/product-foundations/486588</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<div>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+.cs-lesson {
+  color-scheme: light !important;
+
+  --ink: #141413;
+  --cream: #faf9f5;
+  --warm: #f2efe8;
+  --sand: #e8e6dc;
+  --stone: #b0aea5;
+  --rust: #d97757;
+  --blue: #6a9bcc;
+  --sage: #788c5d;
+  --ink-80: rgba(20,20,19,0.80);
+  --ink-65: rgba(20,20,19,0.65);
+  --ink-55: rgba(20,20,19,0.55);
+  --ink-30: rgba(20,20,19,0.30);
+  --ink-10: rgba(20,20,19,0.10);
+  --on-dark: #faf9f5;
+  --on-dark-70: rgba(250,249,245,0.70);
+  --on-dark-40: rgba(250,249,245,0.40);
+  --on-dark-12: rgba(250,249,245,0.12);
+  --on-dark-06: rgba(250,249,245,0.06);
+  --rust-15: rgba(217,119,87,0.15);
+  --rust-30: rgba(217,119,87,0.30);
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-full: 9999px;
+  --border: 1.5px solid var(--sand);
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  font-family: 'Poppins', Arial, sans-serif !important;
+  color: #141413 !important;
+  background: #faf9f5 !important;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+}
+
+.cs-lesson *,
+.cs-lesson *::before,
+.cs-lesson *::after { box-sizing: border-box; }
+
+.cs-lesson p { margin: 0; }
+
+@keyframes csFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cs-lesson .cs-reveal { opacity: 0; }
+.cs-lesson .cs-reveal.cs-in { animation: csFadeUp 0.7s var(--ease-out) both; }
+.cs-lesson .cs-d-1 { animation-delay: 0.05s; }
+.cs-lesson .cs-d-2 { animation-delay: 0.15s; }
+.cs-lesson .cs-d-3 { animation-delay: 0.27s; }
+
+/* ─── HERO ─── */
+.cs-lesson .cs-hero { background: #141413 !important; color: #faf9f5 !important; padding: 72px 56px 80px; border-radius: var(--r-lg); margin-bottom: 56px; }
+.cs-lesson .cs-hero-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+.cs-lesson .cs-hero-eye::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-hero-h1 { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(32px, 4.6vw, 52px) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -1.5px; color: #faf9f5 !important; margin: 0 0 22px !important; }
+.cs-lesson .cs-hero-h1 em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-hero-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17.5px; line-height: 1.7; color: rgba(250,249,245,0.70) !important; max-width: 620px; margin-bottom: 36px; }
+
+/* ─── HERO MOTION ─── */
+.cs-lesson .cs-hero-eye::before { transition: width 0.7s var(--ease-out); }
+.cs-lesson .cs-hero.cs-lit .cs-hero-eye::before { animation: csLineDraw 0.8s var(--ease-out) 0.2s both; }
+@keyframes csLineDraw { from { width: 0; } to { width: 28px; } }
+
+/* ─── SECTION SHELL ─── */
+.cs-lesson .cs-section { margin-bottom: 64px; }
+.cs-lesson .cs-section:last-child { margin-bottom: 0; }
+.cs-lesson .cs-eyebrow { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.cs-lesson .cs-eyebrow::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-h2 { margin: 0 0 18px !important; }
+.cs-lesson .cs-h2 em { font-style: normal !important; font-family: inherit !important; font-weight: inherit !important; font-size: inherit !important; }
+.cs-lesson .cs-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17px; line-height: 1.7; color: rgba(20,20,19,0.65) !important; max-width: 700px; margin: 0 0 22px; }
+.cs-lesson .cs-body { font-family: 'Lora', Georgia, serif !important; font-size: 16px; line-height: 1.75; color: rgba(20,20,19,0.80) !important; max-width: 720px; margin: 0; }
+.cs-lesson .cs-body strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── PRINCIPLE CALLOUT ─── */
+.cs-lesson .cs-principle { background: #141413 !important; color: #faf9f5 !important; border-radius: 14px; padding: 30px 36px; margin-top: 8px; }
+.cs-lesson .cs-principle-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-principle-q { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: italic; line-height: 1.6; color: #faf9f5 !important; }
+.cs-lesson .cs-principle-q strong { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: italic; line-height: 1.6; color: #d97757 !important; }
+
+/* ─── PILLARS ─── */
+.cs-lesson .cs-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: var(--border); border-radius: var(--r-md); overflow: hidden; background: #f2efe8 !important; margin-top: 8px; }
+.cs-lesson .cs-pillar { padding: 28px 26px; border-right: var(--border); background: transparent; cursor: pointer; transition: background 0.25s var(--ease-out); position: relative; }
+.cs-lesson .cs-pillar:last-child { border-right: none; }
+.cs-lesson .cs-pillar.cs-pillar-open { background: #faf9f5; }
+.cs-lesson .cs-pillar-num { font-family: 'Lora', Georgia, serif !important; font-size: 30px; font-weight: 600; color: #d97757 !important; line-height: 1; margin-bottom: 14px; }
+.cs-lesson .cs-pillar-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 14px; font-weight: 700; color: #141413 !important; margin-bottom: 4px; line-height: 1.3; }
+.cs-lesson .cs-pillar-price { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: var(--ink-55) !important; margin-bottom: 14px; }
+.cs-lesson .cs-pillar-b { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.6; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-bars { margin-bottom: 16px; display: flex; flex-direction: column; gap: 9px; }
+.cs-lesson .cs-bar-row { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: center; }
+.cs-lesson .cs-bar-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 8.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink-55) !important; }
+.cs-lesson .cs-bar-track { height: 6px; border-radius: var(--r-full); background: var(--sand); overflow: hidden; }
+.cs-lesson .cs-bar-fill { height: 100%; width: 0; border-radius: var(--r-full); transition: width 0.7s var(--ease-out); }
+.cs-lesson .cs-bars.cs-bars-in .cs-bar-fill { width: var(--w, 0); }
+.cs-lesson .cs-bar-fill.cs-cost { background: var(--rust); }
+.cs-lesson .cs-bar-fill.cs-speed { background: var(--blue); }
+.cs-lesson .cs-bar-fill.cs-depth { background: var(--sage); }
+.cs-lesson .cs-bars-note { font-family: 'Poppins', Arial, sans-serif !important; font-size: 8.5px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink-30) !important; margin: 2px 0 18px; }
+.cs-lesson .cs-pillar-detail { font-family: 'Lora', Georgia, serif !important; font-size: 13px; line-height: 1.55; color: var(--ink-55) !important; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s var(--ease-out), opacity 0.3s, margin-top 0.35s; }
+.cs-lesson .cs-pillar.cs-pillar-open .cs-pillar-detail { max-height: 200px; opacity: 1; margin-top: 12px; }
+.cs-lesson .cs-pillar-detail strong { color: var(--ink) !important; font-weight: 600; }
+.cs-lesson .cs-pillar-hint { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: var(--rust) !important; margin-top: 10px; display: flex; align-items: center; gap: 5px; }
+.cs-lesson .cs-pillar.cs-pillar-open .cs-pillar-hint { display: none; }
+
+/* ─── FIT CARDS ─── */
+.cs-lesson .cs-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+.cs-lesson .cs-fit-card { border: var(--border); border-radius: var(--r-md); padding: 26px 24px; background: #f2efe8 !important; color: #141413 !important; }
+.cs-lesson .cs-fit-card.cs-accent { background: #141413 !important; color: #faf9f5 !important; border-color: #141413; }
+.cs-lesson .cs-fit-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(20,20,19,0.55) !important; margin-bottom: 14px; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-lbl { color: #d97757 !important; }
+.cs-lesson .cs-fit-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 17px; font-weight: 700; color: #141413 !important; margin-bottom: 10px; line-height: 1.3; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-h { color: #faf9f5 !important; }
+.cs-lesson .cs-fit-b { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-b { color: rgba(250,249,245,0.70) !important; }
+
+/* ─── DECISION / SCENARIO ─── */
+.cs-lesson .cs-decision { background: #141413 !important; color: #faf9f5 !important; border-radius: 14px; padding: 22px 26px; margin: 6px 0 22px; }
+.cs-lesson .cs-decision-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-decision-q { font-family: 'Lora', Georgia, serif !important; font-size: 16.5px; line-height: 1.6; color: #faf9f5 !important; }
+.cs-lesson .cs-decision-q strong { color: #d97757 !important; font-weight: 600 !important; font-style: normal !important; font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.cs-lesson .cs-choice { background: #f2efe8 !important; border: 1.5px solid #e8e6dc; border-radius: 14px; padding: 18px 20px; cursor: pointer; text-align: left; width: 100%; transition: all 0.25s cubic-bezier(0.25,0.46,0.45,0.94); }
+.cs-lesson .cs-choice:hover:not(.cs-locked) { border-color: rgba(20,20,19,0.30); }
+.cs-lesson .cs-choice .cs-c-label { font-family: 'Poppins', Arial, sans-serif !important; font-size: 13px; font-weight: 700; color: #141413 !important; margin-bottom: 6px; }
+.cs-lesson .cs-choice .cs-c-body { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.55; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-choice.cs-correct .cs-c-label { color: #d97757 !important; }
+.cs-lesson .cs-choice.cs-correct .cs-c-body { color: rgba(250,249,245,0.70) !important; }
+.cs-lesson .cs-choice.cs-locked { cursor: default; }
+.cs-lesson .cs-choice.cs-locked:not(.cs-correct):not(.cs-wrong) { opacity: 0.55; }
+.cs-lesson .cs-feedback { margin-top: 0; padding: 18px 22px; border-radius: 14px; background: #f2efe8 !important; border-left: 3px solid #d97757; font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; color: rgba(20,20,19,0.80) !important; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.35s, max-height 0.35s, padding 0.35s, margin-top 0.35s; }
+.cs-lesson .cs-feedback.cs-visible { opacity: 1; max-height: 480px; margin-top: 14px; }
+.cs-lesson .cs-feedback strong { color: #141413 !important; font-weight: 600; font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+
+/* ─── PRACTICE SUGGESTION ─── */
+.cs-lesson .cs-practice { background: rgba(120,140,93,0.10) !important; border: 1.5px solid rgba(120,140,93,0.35); border-radius: 14px; padding: 18px 22px; display: flex; gap: 14px; align-items: flex-start; margin: 6px 0 22px; }
+.cs-lesson .cs-practice-icon-wrap { width: 32px; height: 32px; border-radius: 8px; background: rgba(120,140,93,0.20) !important; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.cs-lesson .cs-practice-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #788c5d !important; margin-bottom: 4px; }
+.cs-lesson .cs-practice-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.65; color: rgba(20,20,19,0.75) !important; margin: 0; }
+.cs-lesson .cs-practice-body strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── CLOSE BLOCK ─── */
+.cs-lesson .cs-close { background: #141413 !important; color: #faf9f5 !important; padding: 64px 56px; border-radius: 24px; margin-top: 48px; }
+.cs-lesson .cs-close-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(26px, 3.6vw, 40px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -1px; color: #faf9f5 !important; margin: 0 !important; }
+.cs-lesson .cs-close-h em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-close-rule { width: 40px; height: 3px; background: #d97757; border-radius: 2px; margin: 18px 0 26px; }
+.cs-lesson .cs-close-pull { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: normal; line-height: 1.65; color: rgba(250,249,245,0.70) !important; max-width: 640px; margin: 0 0 32px !important; }
+.cs-lesson .cs-close-pull strong { font-style: italic; color: #faf9f5 !important; font-weight: 600; }
+.cs-lesson .cs-close-next { background: rgba(250,249,245,0.06) !important; border: 1.5px solid rgba(250,249,245,0.12); border-radius: var(--r-lg); padding: 22px 26px; max-width: 620px; }
+.cs-lesson .cs-close-next-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-next-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #faf9f5 !important; line-height: 1.35; margin-bottom: 8px; }
+.cs-lesson .cs-close-next-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.6; color: rgba(250,249,245,0.70) !important; margin: 0; }
+
+/* ─── EFFORT LEVER ─── */
+.cs-lesson .cs-effort { background: #f2efe8 !important; border: var(--border); border-radius: 14px; padding: 26px 28px; margin-top: 8px; }
+.cs-lesson .cs-effort-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--rust) !important; margin-bottom: 16px; }
+.cs-lesson .cs-effort-steps { display: flex; gap: 8px; margin-bottom: 20px; }
+.cs-lesson .cs-effort-step { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; border: 1.5px solid var(--sand); background: #faf9f5 !important; cursor: pointer; font-family: 'Poppins', Arial, sans-serif !important; font-size: 12px; font-weight: 600; color: var(--ink-55) !important; transition: all 0.25s var(--ease-out); }
+.cs-lesson .cs-effort-step.cs-effort-on { background: #141413 !important; border-color: #141413; color: #faf9f5 !important; }
+.cs-lesson .cs-effort-meter-wrap { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
+.cs-lesson .cs-effort-meter-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-55) !important; }
+.cs-lesson .cs-effort-track { height: 8px; border-radius: var(--r-full); background: var(--sand); overflow: hidden; }
+.cs-lesson .cs-effort-fill { height: 100%; width: 25%; border-radius: var(--r-full); background: var(--sage); transition: width 0.5s var(--ease-out); }
+.cs-lesson .cs-effort-track.cs-cost-track .cs-effort-fill { background: var(--rust); }
+.cs-lesson .cs-effort-desc { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.6; color: var(--ink-65) !important; margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed var(--sand); min-height: 44px; }
+.cs-lesson .cs-effort-desc strong { color: var(--ink) !important; font-weight: 600; }
+
+/* ─── QUIZ POLISH ─── */
+.cs-lesson .cs-choice.cs-just-correct { animation: csPop 0.45s var(--ease-out); }
+@keyframes csPop { 0% { transform: scale(1); } 45% { transform: scale(1.02); } 100% { transform: scale(1); } }
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+  .cs-lesson .cs-reveal { opacity: 1 !important; }
+  .cs-lesson .cs-reveal.cs-in { animation: none !important; }
+  .cs-lesson *, .cs-lesson *::before, .cs-lesson *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .cs-lesson .cs-hero { padding: 48px 28px 56px; border-radius: var(--r-md); margin-bottom: 40px; }
+  .cs-lesson .cs-section { margin-bottom: 48px; }
+  .cs-lesson .cs-pillars { grid-template-columns: 1fr; }
+  .cs-lesson .cs-pillar { border-right: none; border-bottom: var(--border); }
+  .cs-lesson .cs-pillar:last-child { border-bottom: none; }
+  .cs-lesson .cs-fit { grid-template-columns: 1fr; gap: 14px; }
+  .cs-lesson .cs-effort-steps { flex-wrap: wrap; }
+  .cs-lesson .cs-effort-step { flex: 1 1 40%; }
+  .cs-lesson .cs-close { padding: 48px 28px; border-radius: var(--r-md); }
+}
+@media (max-width: 480px) {
+  .cs-lesson .cs-hero { padding: 36px 20px 44px; }
+  .cs-lesson .cs-hero-lede, .cs-lesson .cs-lede, .cs-lesson .cs-body { font-size: 15.5px; }
+  .cs-lesson .cs-close { padding: 36px 22px; }
+}
+
+/* ─── STATIC OVERRIDES ─── */
+.cs-lesson .cs-hero-eye.cs-reveal       { opacity: 1 !important; }
+.cs-lesson .cs-hero-eye.cs-reveal.cs-in { animation: none !important; opacity: 1 !important; }
+.cs-lesson .cs-hero-eye::before         { transition: none !important; animation: none !important; width: 28px !important; }
+.cs-lesson .cs-hero.cs-lit .cs-hero-eye::before { animation: none !important; }
+
+</style>
+</div>
+<article class="cs-lesson"><!-- ═══ HERO ═══ --><header class="cs-hero">
+<div class="cs-hero-eye cs-reveal cs-d-1">LESSON 2 OF 3 · PRODUCT FOUNDATIONS</div>
+<h1 class="cs-hero-h1 cs-reveal cs-d-2">Three models, one recommendation, <em>and when to deviate</em></h1>
+<p class="cs-hero-lede cs-reveal cs-d-3">By the end of this lesson, you can recommend a model for a new Claude Code deployment and defend that choice against cost, speed, and capability objections.</p>
+</header><!-- ═══ SECTION 1: The model family ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">The model family</div>
+<h2 class="cs-h2 cs-reveal">Haiku is cheapest, Opus is sharpest, and <em>Sonnet is where most production work lands.</em></h2>
+<div class="cs-pillars cs-reveal" id="csPillars">
+<div class="cs-pillar" data-pillar="haiku" role="button" tabindex="0">
+<div class="cs-pillar-num">01</div>
+<div class="cs-pillar-h">Claude Haiku 4.5</div>
+<div class="cs-pillar-price">Lowest cost tier · 200k context</div>
+<div class="cs-bars" data-bars="">
+<div class="cs-bar-row"><span class="cs-bar-lbl">Cost</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-cost" style="--w: 20%;"> </div>
+</div>
+</div>
+<div class="cs-bar-row"><span class="cs-bar-lbl">Speed</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-speed" style="--w: 100%;"> </div>
+</div>
+</div>
+<div class="cs-bar-row"><span class="cs-bar-lbl">Depth</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-depth" style="--w: 45%;"> </div>
+</div>
+</div>
+</div>
+<div class="cs-pillar-b">Fastest and cheapest. Use when volume and speed matter more than reasoning depth.</div>
+<div class="cs-pillar-detail"><strong>Best for:</strong> real-time apps, sub-agents, CI/CD pipelines, inline completions, and high-volume scripted tasks where latency and cost dominate.</div>
+<div class="cs-pillar-hint">Tap to expand →</div>
+</div>
+<div class="cs-pillar" data-pillar="sonnet" role="button" tabindex="0">
+<div class="cs-pillar-num">02</div>
+<div class="cs-pillar-h">Claude Sonnet 4.6</div>
+<div class="cs-pillar-price">Mid-range cost · 1M context</div>
+<div class="cs-bars" data-bars="">
+<div class="cs-bar-row"><span class="cs-bar-lbl">Cost</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-cost" style="--w: 55%;"> </div>
+</div>
+</div>
+<div class="cs-bar-row"><span class="cs-bar-lbl">Speed</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-speed" style="--w: 75%;"> </div>
+</div>
+</div>
+<div class="cs-bar-row"><span class="cs-bar-lbl">Depth</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-depth" style="--w: 80%;"> </div>
+</div>
+</div>
+</div>
+<div class="cs-pillar-b">The production default for most Claude Code work. Best balance of speed and intelligence.</div>
+<div class="cs-pillar-detail"><strong>Best for:</strong> day-to-day developer workflows, function writing, test generation, documentation, and most feature work. Where most pilots start.</div>
+<div class="cs-pillar-hint">Tap to expand →</div>
+</div>
+<div class="cs-pillar" data-pillar="opus" role="button" tabindex="0">
+<div class="cs-pillar-num">03</div>
+<div class="cs-pillar-h">Claude Opus 4.8</div>
+<div class="cs-pillar-price">Highest cost tier · 1M context</div>
+<div class="cs-bars" data-bars="">
+<div class="cs-bar-row"><span class="cs-bar-lbl">Cost</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-cost" style="--w: 100%;"> </div>
+</div>
+</div>
+<div class="cs-bar-row"><span class="cs-bar-lbl">Speed</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-speed" style="--w: 45%;"> </div>
+</div>
+</div>
+<div class="cs-bar-row"><span class="cs-bar-lbl">Depth</span>
+<div class="cs-bar-track">
+<div class="cs-bar-fill cs-depth" style="--w: 100%;"> </div>
+</div>
+</div>
+</div>
+<div class="cs-pillar-b">Sharpest reasoning. Use for complex, long-horizon, high-autonomy work where accuracy outweighs cost.</div>
+<div class="cs-pillar-detail"><strong>Best for:</strong> autonomous refactoring runs, multi-hour tasks, architectural review, and any work where getting it right the first time justifies the premium.</div>
+<div class="cs-pillar-hint">Tap to expand →</div>
+</div>
+</div>
+<div class="cs-bars-note cs-reveal">Bars show relative position across the family, not exact figures. Verify current rates at anthropic.com/pricing before any client conversation.</div>
+</section>
+<!-- ═══ SECTION 2: The decision ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">The decision</div>
+<h2 class="cs-h2 cs-reveal">Start with Sonnet, move to Opus for <em>sustained reasoning</em> tasks, and reach for Haiku when volume and cost dominate.</h2>
+<p class="cs-lede cs-reveal">Most pilots start with Sonnet and expand from there. High-volume or high-autonomy use cases are where the model mix gets more deliberate.</p>
+<div class="cs-fit cs-reveal">
+<div class="cs-fit-card">
+<div class="cs-fit-lbl">Start fast (Haiku path)</div>
+<div class="cs-fit-h">High-volume or time-sensitive</div>
+<div class="cs-fit-b">Sub-agent pipelines, CI/CD scripting, rapid prototyping, cost-sensitive deployments. When throughput and latency matter more than reasoning depth.</div>
+</div>
+<div class="cs-fit-card cs-accent">
+<div class="cs-fit-lbl">Start capable (Opus path)</div>
+<div class="cs-fit-h">Complex or long-horizon tasks</div>
+<div class="cs-fit-b">Autonomous refactoring runs, multi-hour tasks, work where getting it right the first time outweighs cost. Sonnet handles everything in between.</div>
+</div>
+</div>
+</section>
+<!-- ═══ SECTION 3: The effort lever ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">The effort lever</div>
+<h2 class="cs-h2 cs-reveal">Before you switch models, <em>try adjusting effort first</em>. It's a cheaper move.</h2>
+<p class="cs-body cs-reveal">The effort parameter tunes reasoning depth within a tier without switching models. On Opus 4.8, <strong>xhigh</strong> is available and is the recommended setting for coding and agentic work, often a better first lever than paying for a higher tier. On Sonnet 4.6, the parameter goes up to <strong>high</strong>, a useful lever before committing to Opus pricing. Writing unit tests for a 20-line utility function produces the same result at default effort as at extended thinking; a multi-file refactor with cross-module dependency analysis is where higher effort produces materially better output.</p>
+<div class="cs-principle cs-reveal">
+<div class="cs-principle-h">To remember</div>
+<p class="cs-principle-q">Model selection is an architecture decision; <strong>effort tuning is a performance lever.</strong> Know which you're reaching for before making a recommendation.</p>
+</div>
+<div class="cs-effort cs-reveal" id="csEffort">
+<div class="cs-effort-lbl">Try the lever · effort on Opus 4.8</div>
+<div aria-label="Effort level" class="cs-effort-steps" role="group">
+<div class="cs-effort-step" data-effort="0" role="button" tabindex="0">Default</div>
+<div class="cs-effort-step" data-effort="1" role="button" tabindex="0">High</div>
+<div class="cs-effort-step cs-effort-on" data-effort="2" role="button" tabindex="0">xhigh</div>
+</div>
+<div class="cs-effort-meter-wrap"><span class="cs-effort-meter-lbl">Reasoning depth</span>
+<div class="cs-effort-track">
+<div class="cs-effort-fill" id="csEffortDepth" style="width: 100%;"></div>
+</div>
+</div>
+<div class="cs-effort-meter-wrap"><span class="cs-effort-meter-lbl">Relative cost</span>
+<div class="cs-effort-track cs-cost-track">
+<div class="cs-effort-fill" id="csEffortCost" style="width: 60%;"></div>
+</div>
+</div>
+<p class="cs-effort-desc" id="csEffortDesc"><strong>xhigh effort:</strong> the recommended setting for coding and agentic work on Opus 4.8. You get the deepest reasoning the tier offers, often a better first move than paying for a higher model.</p>
+</div>
+</section>
+<!-- ═══ DECISION / SCENARIO INTERACTION ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Decision · Scenario</div>
+<h2 class="cs-h2 cs-reveal">Put the framework to work.</h2>
+<div class="cs-decision cs-reveal">
+<div class="cs-decision-lbl">Decision · Scenario</div>
+<p class="cs-decision-q">Your client is rolling out Claude Code for <strong>50 developers doing routine feature work</strong> (writing functions, generating tests, updating documentation). A small group will also run <strong>overnight autonomous refactoring tasks</strong> across legacy modules. What's your model recommendation?</p>
+</div>
+<div class="cs-choices cs-reveal" data-group="model-select">
+<div class="cs-choice" data-choice-id="A" data-correct="false" role="button" style="display: block !important; background: #f2efe8 !important; border: 1.5px solid #e8e6dc !important; border-radius: 14px !important; padding: 18px 20px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-label">A · Haiku 4.5 for all tasks</div>
+<div class="cs-c-body">Cost-efficient at scale, keeping the bill low across 50 developers.</div>
+</div>
+<div class="cs-choice" data-choice-id="B" data-correct="false" role="button" style="display: block !important; background: #f2efe8 !important; border: 1.5px solid #e8e6dc !important; border-radius: 14px !important; padding: 18px 20px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-label">B · Opus 4.8 for all tasks</div>
+<div class="cs-c-body">Ensures the best output quality across every type of work.</div>
+</div>
+<div class="cs-choice" data-choice-id="C" data-correct="true" role="button" style="display: block !important; background: #f2efe8 !important; border: 1.5px solid #e8e6dc !important; border-radius: 14px !important; padding: 18px 20px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-label">C · Sonnet 4.6 default; Opus 4.8 for overnight runs</div>
+<div class="cs-c-body">Match the model to the task type.</div>
+</div>
+<div class="cs-choice" data-choice-id="D" data-correct="false" role="button" style="display: block !important; background: #f2efe8 !important; border: 1.5px solid #e8e6dc !important; border-radius: 14px !important; padding: 18px 20px !important; cursor: pointer !important; width: 100% !important; text-align: left !important; color: #141413 !important; margin: 0 !important;" tabindex="0">
+<div class="cs-c-label">D · Sonnet 4.6 for all tasks</div>
+<div class="cs-c-body">One model across the entire team keeps configuration simple.</div>
+</div>
+</div>
+<div class="cs-feedback" data-choice="A" data-feedback="model-select"><strong>Haiku works for simple, high-volume tasks, but complex refactoring, architectural review, and multi-step agentic tasks all require Sonnet or Opus.</strong> Using Haiku for everything degrades quality on the tasks that matter most to the client. The overnight autonomous runs in this scenario specifically need reasoning depth that Haiku cannot deliver reliably.</div>
+<div class="cs-feedback" data-choice="B" data-feedback="model-select"><strong>Opus is the right call for the overnight autonomous runs, but running 50 developers on Opus for routine feature work adds roughly 65% cost for no meaningful quality gain.</strong> Sonnet handles function writing, test generation, and documentation updates at a comparable quality level and at a fraction of the cost. Match the model to the work, not to a single ceiling.</div>
+<div class="cs-feedback" data-choice="C" data-feedback="model-select"><strong>Correct.</strong> Sonnet 4.6 handles routine feature work well at a reasonable cost. Opus covers the overnight autonomous runs where task complexity and duration justify the premium. This tiered approach gives the client cost efficiency on high-volume daily work while preserving reasoning depth for the tasks that need it.</div>
+<div class="cs-feedback" data-choice="D" data-feedback="model-select"><strong>Sonnet for all tasks is a safe default, but you're overpaying for high-volume scripted tasks that Haiku handles just as well.</strong> Haiku handles simple, high-volume tasks like docstring generation or inline completions at lower cost and lower latency, with no meaningful quality penalty for those use cases. Most enterprise teams do better with a tiered model than one model for everything.</div>
+</section>
+<!-- ═══ PRACTICE SUGGESTION ═══ -->
+<section class="cs-section"></section>
+<!-- ═══ LESSON CLOSE ═══ --><footer class="cs-close">
+<div class="cs-close-eye cs-reveal">Lesson 2 of 3 complete</div>
+<h2 class="cs-close-h cs-reveal">You have a model recommendation. Now <em>choose where to run it</em>.</h2>
+<div class="cs-close-rule cs-reveal"> </div>
+<p class="cs-close-pull cs-reveal">You can now map a client's workload profile to a <strong>model recommendation</strong> and explain the tradeoffs between <strong>cost, latency, and reasoning depth</strong>.</p>
+<div class="cs-close-next cs-reveal">
+<div class="cs-close-next-lbl">Up next · Lesson 3</div>
+<div class="cs-close-next-h">Platform options at a glance</div>
+<p class="cs-close-next-body">Seven deployment paths: how to match the right one to a client's cloud posture, seat type, and governance requirements.</p>
+</div>
+</footer></article>
+<p>
+<script>
+(function () {
+  var root = document.querySelector('.cs-lesson');
+  if (!root) return;
+
+  // Reveal animation
+  var els = root.querySelectorAll('.cs-reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('cs-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('cs-in'); });
+  }
+
+  // Hero accent-line
+  var hero = root.querySelector('.cs-hero');
+  if (hero) { requestAnimationFrame(function () { hero.classList.add('cs-lit'); }); }
+
+  // PILLARS: animate bars + expand on click or keyboard
+  var pillars = root.querySelector('#csPillars');
+  if (pillars) {
+    if ('IntersectionObserver' in window) {
+      var barIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            pillars.querySelectorAll('[data-bars]').forEach(function (b) { b.classList.add('cs-bars-in'); });
+            barIo.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      barIo.observe(pillars);
+    } else {
+      pillars.querySelectorAll('[data-bars]').forEach(function (b) { b.classList.add('cs-bars-in'); });
+    }
+
+    function togglePillar(card) {
+      card.classList.toggle('cs-pillar-open');
+    }
+
+    pillars.addEventListener('click', function (e) {
+      var card = e.target.closest('.cs-pillar');
+      if (!card) return;
+      togglePillar(card);
+    });
+
+    pillars.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('.cs-pillar');
+      if (!card) return;
+      e.preventDefault();
+      togglePillar(card);
+    });
+  }
+
+  // EFFORT LEVER
+  var effort = root.querySelector('#csEffort');
+  if (effort) {
+    var depthBar = root.querySelector('#csEffortDepth');
+    var costBar = root.querySelector('#csEffortCost');
+    var desc = root.querySelector('#csEffortDesc');
+    var levels = [
+      { depth: 55, cost: 35, html: '<strong>Default effort:</strong> fine for bounded, low-ambiguity work. Writing unit tests for a 20-line utility produces the same result here as at higher effort, so don\u2019t pay for depth you won\u2019t use.' },
+      { depth: 78, cost: 48, html: '<strong>High effort:</strong> more reasoning per step for tasks with moderate complexity. A reasonable middle setting before committing to the maximum.' },
+      { depth: 100, cost: 60, html: '<strong>xhigh effort:</strong> the recommended setting for coding and agentic work on Opus 4.8. You get the deepest reasoning the tier offers, often a better first move than paying for a higher model.' }
+    ];
+    function setEffort(i) {
+      var lv = levels[i];
+      if (depthBar) depthBar.style.width = lv.depth + '%';
+      if (costBar) costBar.style.width = lv.cost + '%';
+      if (desc) desc.innerHTML = lv.html;
+      effort.querySelectorAll('.cs-effort-step').forEach(function (s) {
+        s.classList.toggle('cs-effort-on', +s.dataset.effort === i);
+      });
+    }
+    effort.addEventListener('click', function (e) {
+      var step = e.target.closest('.cs-effort-step');
+      if (!step) return;
+      setEffort(+step.dataset.effort);
+    });
+    effort.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var step = e.target.closest('.cs-effort-step');
+      if (!step) return;
+      e.preventDefault();
+      setEffort(+step.dataset.effort);
+    });
+  }
+
+  // DECISION / SCENARIO
+  var decisionState = {};
+
+  function applyChoiceState(el, state) {
+    if (state === 'correct') {
+      el.style.setProperty('background', '#141413', 'important');
+      el.style.setProperty('border-color', '#141413', 'important');
+    } else if (state === 'wrong') {
+      el.style.setProperty('background', '#faf9f5', 'important');
+      el.style.setProperty('border-color', 'rgba(217,119,87,0.40)', 'important');
+    }
+  }
+
+  function handleChoice(group, choice) {
+    var groupName = group.dataset.group;
+    if (decisionState[groupName] !== null) return;
+    var correct = choice.dataset.correct === 'true';
+    var choiceId = choice.dataset.choiceId;
+    decisionState[groupName] = correct ? 'correct' : 'wrong';
+    choice.classList.add(correct ? 'cs-correct' : 'cs-wrong');
+    applyChoiceState(choice, correct ? 'correct' : 'wrong');
+    if (correct) {
+      choice.classList.add('cs-just-correct');
+      choice.addEventListener('animationend', function () { choice.classList.remove('cs-just-correct'); }, { once: true });
+    }
+    group.querySelectorAll('.cs-choice').forEach(function (b) {
+      b.classList.add('cs-locked');
+      if (!correct && b !== choice && b.dataset.correct === 'true') {
+        b.classList.add('cs-correct');
+        applyChoiceState(b, 'correct');
+      }
+    });
+    var fb = root.querySelector('[data-feedback="' + groupName + '"][data-choice="' + choiceId + '"]');
+    if (fb) fb.classList.add('cs-visible');
+  }
+
+  root.querySelectorAll('.cs-choices').forEach(function (group) {
+    var groupName = group.dataset.group;
+    decisionState[groupName] = null;
+    group.addEventListener('click', function (e) {
+      var choice = e.target.closest('.cs-choice');
+      if (!choice) return;
+      handleChoice(group, choice);
+    });
+    group.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var choice = e.target.closest('.cs-choice');
+      if (!choice) return;
+      e.preventDefault();
+      handleChoice(group, choice);
+    });
+  });
+
+})();
+</script>
+</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

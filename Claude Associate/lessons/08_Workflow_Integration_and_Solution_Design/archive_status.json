@@ -1,0 +1,67 @@
+{
+  "screens": 10,
+  "source": "https://anthropic-partners.skilljar.com/content/wp/4hdejjwplbrm/2ms4xgdj4097a/Associate_M4_vF2.html",
+  "interactive_module": "MODULE_OFFLINE.html",
+  "items": [
+    {
+      "index": 1,
+      "title": "Workflow Integration & Solution Design",
+      "status": "saved",
+      "textLength": 2931
+    },
+    {
+      "index": 2,
+      "title": "Analyzing Requirements and Use Cases with Claude",
+      "status": "saved",
+      "textLength": 2964
+    },
+    {
+      "index": 3,
+      "title": "Research, Planning & Process Optimization",
+      "status": "saved",
+      "textLength": 2739
+    },
+    {
+      "index": 4,
+      "title": "Solution Design, Development & Iteration",
+      "status": "saved",
+      "textLength": 1669
+    },
+    {
+      "index": 5,
+      "title": "Delegation Mapping: Redesigning Workflows with Claude Inside",
+      "status": "saved",
+      "textLength": 4449
+    },
+    {
+      "index": 6,
+      "title": "Communicating Value and Limitations to Stakeholders",
+      "status": "saved",
+      "textLength": 3379
+    },
+    {
+      "index": 7,
+      "title": "Exercise: Redesign a Workflow with Delegation Criteria",
+      "status": "interactive",
+      "textLength": 2122
+    },
+    {
+      "index": 8,
+      "title": "Module 4 Quiz: Workflow Integration & Solution Design",
+      "status": "interactive",
+      "textLength": 2254
+    },
+    {
+      "index": 9,
+      "title": "Key Takeaways",
+      "status": "saved",
+      "textLength": 1292
+    },
+    {
+      "index": 10,
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "status": "saved",
+      "textLength": 1722
+    }
+  ]
+}

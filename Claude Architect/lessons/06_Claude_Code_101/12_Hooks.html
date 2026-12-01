@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooks</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Hooks</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469798">https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469798</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video">
+<p><p><a href="https://www.youtube-nocookie.com/embed/IkaPHiMDazM">Online video: Hooks</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Hooks">
+<p>Hooks let you run commands at specific points in Claude Code's lifecycle.
+The key difference between hooks and everything else covered in this course
+is that hooks are <strong>deterministic</strong> — they always run.</p>
+<h2 id="why-use-hooks">Why Use Hooks</h2>
+<p>You can tell Claude in your CLAUDE.md to run Prettier after every file edit. Most of the time it will. But sometimes it won't. A hook makes it happen every single time, no exceptions.</p>
+<p>Common use cases include:</p>
+<ul>
+<li>Auto-formatting after file edits</li>
+<li>Logging all executed commands for compliance</li>
+<li>Blocking dangerous operations like modifying production files</li>
+<li>Sending yourself notifications when Claude finishes a task</li>
+</ul>
+<h2 id="how-they-work">How They Work</h2>
+<p>Hooks are configured in your <code>settings.json</code>. You pick an event, optionally set a matcher for which tools it applies to, and provide a command to run. Some of the most common events are:</p>
+<ul>
+<li><strong>PreToolUse</strong> — runs before a tool call</li>
+<li><strong>PostToolUse</strong> — runs after a tool call completes</li>
+<li><strong>UserPromptSubmit</strong> — runs when you submit a prompt, before Claude processes it</li>
+<li><strong>Stop</strong> — runs when Claude finishes responding</li>
+<li><strong>Notification</strong> — runs when Claude sends a notification</li>
+</ul>
+<p>These are just a few of the events you can hook into — Claude Code supports many more. See the <a href="https://code.claude.com/docs/en/hooks">hooks reference</a> for the full list.</p>
+<p>You configure them by editing <code>settings.json</code> directly. The <code>/hooks</code> command inside Claude Code opens a read-only list of your configured hooks, so you can check that a new one shows up.</p>
+<p><img alt="The settings.json file inside the .claude directory with hooks configuration" loading="lazy" src="assets/de2ac2dab9f24bb445af53ec3f2dbb17f4399fb472247165532f814f350126d5.jpg"/></p>
+<h2 id="a-practical-example">A Practical Example</h2>
+<p>The most common hook: auto-formatting after edits. Set a <strong>PostToolUse</strong> hook with a matcher of <code>"Edit|Write"</code> so it fires after Claude uses the Edit or Write tool. The command checks the file extension and runs the appropriate formatter: Prettier for TypeScript, gofmt for Go, whatever your project uses.</p>
+<h2 id="blocking-with-pretooluse">Blocking with PreToolUse</h2>
+<p>PreToolUse hooks can <strong>block tool calls</strong> before they execute. Your hook receives the tool name and input as JSON on stdin. The exit code determines the behavior:</p>
+<ul>
+<li><strong>Exit code 0</strong> — proceed normally.</li>
+<li><strong>Exit code 2</strong> — block the action. The stderr message gets fed back to Claude as feedback so it knows why it was blocked and can adjust.</li>
+<li><strong>Any other exit code</strong> — a non-blocking error that gets shown to you but doesn't stop anything.</li>
+</ul>
+<p>This is how you enforce hard rules. Block writes to a production config directory. Block bash commands that contain <code>rm -rf</code>. Block commits to main. Whatever your team needs to be <em>guaranteed</em>, not suggested.</p>
+<p><img alt="A settings.json file showing PreToolUse and PostToolUse hooks with matchers and commands" loading="lazy" src="assets/6749d1e1eb639dbc9d9532162c45f182aa63b60e4c6fc633e1d32f7780324234.jpg"/></p>
+<h2 id="sharing-hooks-with-your-team">Sharing Hooks with Your Team</h2>
+<p>Hooks configured in <code>.claude/settings.json</code> are project-level and can be checked into your repo. This means your entire team gets the same hooks automatically. Use the <code>CLAUDE_PROJECT_DIR</code> environment variable in your commands to reference scripts stored in your project, so they work regardless of Claude's current working directory.</p>
+<h2 id="recap">Recap</h2>
+<p>Hooks give you deterministic control over Claude Code's behavior. Use PostToolUse for auto-formatting and logging. Use PreToolUse to block dangerous operations. Configure them in <code>settings.json</code> and view them with <code>/hooks</code>. And check them into your repo so your team gets them too.</p>
+<p>If something needs to happen every time without fail, don't put it in a prompt. Put it in a hook.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

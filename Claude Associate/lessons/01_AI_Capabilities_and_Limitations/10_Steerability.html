@@ -1,0 +1,915 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Steerability</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>Steerability</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/ai-capabilities-and-limitations/456457">https://anthropic-partners.skilljar.com/path/claude-associate/ai-capabilities-and-limitations/456457</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 30 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Explain why steerability works (fine-tuning taught the model instruction-following) and why it has limits (instructions are followed via pattern-matching, not understanding)</li>
+<li>Predict where control is tightest (short, concrete, verifiable instructions) versus loosest (long reasoning chains, abstract asks, native precision tasks)</li>
+<li>Identify reasoning drift, letter-over-spirit, and brittle arithmetic as characteristic steerability failures</li>
+<li>Recognize system prompts, code execution, visible reasoning, and structured outputs as product features addressing this limitation</li>
+</ul>
+<h2>How steerability affects generative AI outputs</h2>
+<p><em>(5 minutes)</em></p>
+<p><a href="https://www.youtube.com/embed/M_RwSRmp220">Watch video online</a></p>
+<p>The model follows your instructions the same way it does everything else: by continuing a pattern. That makes it remarkably steerable. It also means there's always a gap between what you intended and what landed, and most of the interesting failures live in that gap.</p>
+<h2>How much are you actually in control?</h2>
+<script>window.__resources = {"pictoInference":"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6rh0oaxpxl8bv3641a1ejj76o%2Fpublic%2F1774568560%2FpictoInference.1774568559957.png","pictoGlobe":"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6rh0oaxpxl8bv3641a1ejj76o%2Fpublic%2F1774568560%2FpictoGlobe.1774568560630.png","pictoChip":"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6rh0oaxpxl8bv3641a1ejj76o%2Fpublic%2F1774568561%2FpictoChip.1774568561218.png","pictoKnobs":"https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6rh0oaxpxl8bv3641a1ejj76o%2Fpublic%2F1774568561%2FpictoKnobs.1774568561703.png"};</script>
+<style>
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-ui-serif: Georgia, 'Times New Roman', Times, serif;
+}
+/* ============================================================
+     CONTINUUM WIDGET ΓÇö Pictogram variant, polished
+     Anthropic brand: SkyΓåÆClay, Sans/Serif, pictogram per property
+     ============================================================ */
+
+  :root {
+    --cap-strong: #6A9BCC;
+    --cap-soft:   #CBCADB;
+    --mid:        #F0EEE6;
+    --lim-soft:   #E3DACC;
+    --lim-strong: #D97757;
+
+    --ink:         #141413;
+    --ink-2:       #3D3D3A;
+    --ink-3:       #73726C;
+    --ink-4:       #B0AEA5;
+    --paper:       #FAF9F5;
+    --surface:     #FFFFFF;
+    --border:      rgba(20, 20, 19, 0.15);
+    --border-soft: rgba(20, 20, 19, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .widget {
+    font-family: var(--font-ui, 'Anthropic Sans', -apple-system, sans-serif);
+    font-weight: 430;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 2rem 1.25rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .widget { max-width: 840px; margin: 0 auto; }
+
+  /* ========== Selector ========== */
+  .selector {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 1.75rem; justify-content: center;
+  }
+  .selector button {
+    font: inherit; font-size: 14px; font-weight: 430;
+    padding: 7px 16px;
+    border: 0.5px solid var(--border);
+    background: var(--surface); color: var(--ink-2);
+    border-radius: 999px; cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .selector button:hover { background: rgba(0,0,0,0.04); }
+  .selector button.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ========== Header with pictogram ========== */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 1rem;
+    min-height: 80px;
+  }
+  .picto {
+    width: 72px; height: 72px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .picto img {
+    width: 100%; height: 100%;
+    display: block;
+    position: absolute;
+    top: 0; left: 0;
+    transition: opacity 0.35s ease;
+  }
+  .picto img.out { opacity: 0; }
+  .header-text { text-align: left; }
+  .prop-name {
+    font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+    font-weight: 400; font-size: 28px;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 28;
+    margin-bottom: 2px;
+  }
+  .prop-q {
+    font-size: 14px; color: var(--ink-3);
+    font-style: italic;
+  }
+
+  /* Fade wrapper for smooth content transitions */
+  .content-fade {
+    transition: opacity 0.22s ease;
+  }
+  .content-fade.fading { opacity: 0; }
+
+  @media (max-width: 640px) {
+    .header { flex-direction: column; gap: 10px; text-align: center; }
+    .header-text { text-align: center; }
+    .picto { width: 56px; height: 56px; }
+    .prop-name { font-size: 24px; }
+    .grid { grid-template-columns: 1fr !important; }
+  }
+
+  /* ========== Track ========== */
+  .track-wrap {
+    position: relative;
+    padding: 2.5rem 0 3.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .end-cap {
+    position: absolute; top: 0;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .end-cap.left  { left: 0;  color: var(--cap-strong); }
+  .end-cap.right { right: 0; color: var(--lim-strong); }
+
+  .track {
+    height: 12px; border-radius: 6px;
+    background: linear-gradient(
+      to right,
+      var(--cap-strong) 0%,
+      var(--cap-soft)   28%,
+      var(--mid)        50%,
+      var(--lim-soft)   72%,
+      var(--lim-strong) 100%
+    );
+    position: relative;
+  }
+
+  /* Subtle inset */
+  .track::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 2px rgba(20,20,19,0.08);
+    pointer-events: none;
+  }
+
+  .zone-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 48px;
+    font-size: 12px; color: var(--ink-3);
+    gap: 2.5rem;
+    height: 0; visibility: hidden; opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .track-wrap.revealed .zone-labels { height: auto; visibility: visible; opacity: 1; }
+  .zone-labels span { max-width: 42%; text-wrap: pretty; }
+  .zone-labels span:last-child { text-align: right; }
+
+  /* ========== Five stops ========== */
+  .stops {
+    position: absolute;
+    top: 2.5rem; left: 0; right: 0;
+    height: 12px;
+  }
+  .stop {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: none; border: none; padding: 0;
+    cursor: pointer; font: inherit;
+    outline-offset: 4px;
+    z-index: 5;
+  }
+  .stop-dot {
+    width: 16px; height: 16px;
+    background: var(--surface);
+    border: 2px solid var(--ink-3);
+    border-radius: 50%;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .stop:hover .stop-dot,
+  .stop:focus-visible .stop-dot {
+    border-color: var(--ink);
+    transform: scale(1.1);
+  }
+  .stop-label {
+    position: absolute;
+    top: 24px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px; line-height: 1.25;
+    color: var(--ink-3);
+    text-align: center;
+    width: 76px;
+    text-wrap: pretty;
+  }
+  .stop.selected .stop-dot { opacity: 0; }
+  .stop.selected .stop-label { color: var(--ink); font-weight: 600; }
+  @media (max-width: 640px) {
+    .stop-label { width: 56px; font-size: 10px; }
+  }
+
+  /* ========== Marker ========== */
+  .marker {
+    position: absolute;
+    top: calc(2.5rem - 8px);
+    width: 40px; height: 40px;
+    margin-left: -20px;
+    transition: left 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.2s ease;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .marker.placed { opacity: 1; }
+  .marker-pip {
+    width: 28px; height: 28px;
+    background: var(--surface);
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+    margin: 6px auto 0;
+    box-shadow: 0 1px 6px rgba(20,20,19,0.15);
+  }
+  .marker-tag {
+    position: absolute; top: -18px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px; font-weight: 500;
+    white-space: nowrap; color: var(--ink);
+    background: var(--surface);
+    padding: 1px 8px; border-radius: 4px;
+    border: 0.5px solid var(--border);
+    pointer-events: none;
+  }
+
+  /* ========== Typical marker (revealed on lock) ========== */
+  .typical-marker {
+    position: absolute;
+    top: calc(2.5rem - 4px);
+    width: 28px; height: 28px;
+    margin-left: -14px;
+    z-index: 8;
+    opacity: 0;
+    transition: opacity 0.35s ease 0.15s;
+    pointer-events: none;
+  }
+  .typical-marker.shown { opacity: 1; }
+  .typical-pip {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    margin: 0 auto;
+    box-shadow: 0 1px 4px rgba(20,20,19,0.2);
+  }
+  .typical-marker.cap .typical-pip { background: var(--cap-strong); }
+  .typical-marker.lim .typical-pip { background: var(--lim-strong); }
+  .typical-tag {
+    position: absolute; top: -18px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px; font-weight: 600;
+    white-space: nowrap;
+    background: var(--surface);
+    padding: 1px 8px; border-radius: 4px;
+    border: 0.5px solid var(--border);
+  }
+  .typical-marker.cap .typical-tag { color: var(--cap-strong); }
+  .typical-marker.lim .typical-tag { color: var(--lim-strong); }
+
+  /* ========== Locked-reveal wrapper ========== */
+  .locked-reveal {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease 0.1s;
+  }
+  .locked-reveal.open {
+    max-height: 1600px;
+    opacity: 1;
+  }
+
+  /* ========== Panels ========== */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .panel {
+    border: 0.5px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: var(--surface);
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+  .panel.cap.em {
+    background: rgba(106, 155, 204, 0.06);
+    border-color: rgba(106, 155, 204, 0.3);
+  }
+  .panel.lim.em {
+    background: rgba(217, 119, 87, 0.06);
+    border-color: rgba(217, 119, 87, 0.3);
+  }
+  .panel.products { grid-column: 1 / -1; }
+
+  .panel-head {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 10px; color: var(--ink-3);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .panel-icon {
+    width: 14px; height: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .panel.cap .panel-icon svg { color: var(--cap-strong); }
+  .panel.lim .panel-icon svg { color: var(--lim-strong); }
+  .panel.products .panel-icon svg { color: var(--ink-3); }
+
+  .panel ul { list-style: none; font-size: 14px; line-height: 1.55; }
+  .panel li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+    text-wrap: pretty;
+  }
+  .panel li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 9px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  .panel.cap li::before { background: var(--cap-strong); }
+  .panel.lim li::before { background: var(--lim-strong); }
+  .panel.products li::before { background: var(--ink-3); }
+  .panel li strong { font-weight: 600; }
+  .panel li em { font-style: italic; }
+
+  .hint {
+    text-align: center;
+    font-size: 13px; color: var(--ink-3);
+    margin-top: 1.5rem; font-style: italic;
+  }
+
+  /* ========== Edit mode ========== */
+  .edit-panel {
+    display: none;
+    position: fixed; bottom: 20px; right: 20px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    width: 240px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    z-index: 100;
+    font-size: 13px;
+  }
+  .edit-panel.visible { display: block; }
+  .edit-panel h4 {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 12px;
+  }
+  .edit-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .edit-row label { color: var(--ink-2); font-size: 13px; }
+  .edit-row select, .edit-row input[type="range"] {
+    font: inherit; font-size: 12px;
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 6px;
+    background: var(--paper);
+    accent-color: var(--lim-strong);
+  }
+  .edit-row input[type="range"] { width: 90px; }
+
+.selector { display: none !important; }
+.predict-box { background: #F5F3EE; border: 1px solid #E1DED6; border-left: 4px solid #6A9BCC; border-radius: 8px; padding: 16px 20px; margin: 1.5rem 0; }
+.predict-box .predict-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #73726C; font-weight: 600; margin: 0 0 6px; }
+.predict-box .predict-q { font-size: 15px; margin: 0; line-height: 1.5; }
+.predict-box .predict-q strong { color: #141413; }
+.lock-guess-btn { display: block; margin: 12px auto 0; padding: 10px 18px; background: #6A9BCC; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.lock-guess-btn:hover { background: #4A7CAD; }
+.lock-guess-btn:disabled { background: #B0AEA5; cursor: not-allowed; }
+.lock-guess-btn.locked { background: #73726C; }
+.reveal-box { background: #F5F3EE; border: 1px solid #E1DED6; border-radius: 8px; padding: 18px 20px; margin: 1.5rem 0; }
+.reveal-box.hidden { display: none; }
+.reveal-box .reveal-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #73726C; font-weight: 600; margin: 0 0 10px; }
+.reveal-box .reveal-row { margin: 8px 0; font-size: 15px; }
+.reveal-box .reveal-zone { display: inline-block; padding: 3px 10px; background: #6A9BCC; color: white; border-radius: 12px; font-size: 13px; font-weight: 600; }
+.reveal-box .reveal-readon { margin-top: 10px; font-weight: 600; color: #3D3D3A; font-size: 14px; }
+.reveal-box .reveal-feedback { margin-top: 12px; font-style: italic; color: #3D3D3A; }
+.reveal-box .reveal-why { margin-top: 12px; font-size: 14px; color: #3D3D3A; line-height: 1.5; }
+
+</style>
+<div class="predict-box">
+<p class="predict-label">Before you read</p>
+<p class="predict-q">You ask AI to <strong>write exactly 100 words, no more</strong>. How closely do you need to check the result? Pick a spot on the continuum, then lock in your guess.</p>
+</div>
+<div class="widget" data-screen-label="Continuum Widget">
+<nav aria-label="Select property" class="selector" role="tablist">
+<button aria-selected="false" data-prop="pattern" role="tab">Next Token Prediction</button>
+<button aria-selected="false" data-prop="knowledge" role="tab">Knowledge</button>
+<button aria-selected="false" data-prop="memory" role="tab">Working Memory</button>
+<button aria-selected="true" class="active" data-prop="steerability" role="tab">Steerability</button>
+</nav>
+<div class="content-fade" id="content-fade">
+<header class="header">
+<div class="picto" id="picto">
+
+<img alt="" class="out" id="picto-next" src="assets/456457.bin"/>
+</div>
+<div class="header-text">
+<h2 class="prop-name" id="prop-name"></h2>
+<p class="prop-q" id="prop-q"></p>
+</div>
+</header>
+<div class="track-wrap" id="track-wrap">
+<span class="end-cap left">Capability</span>
+<span class="end-cap right">Limitation</span>
+<div class="track" id="track"></div>
+<div aria-label="How closely should you check the result?" class="stops" id="stops" role="radiogroup">
+<button aria-checked="false" class="stop" data-stop="0" role="radio" style="left:10%" type="button"><span class="stop-dot"></span><span class="stop-label">Trust it</span></button>
+<button aria-checked="false" class="stop" data-stop="1" role="radio" style="left:30%" type="button"><span class="stop-dot"></span><span class="stop-label">Spot-check</span></button>
+<button aria-checked="false" class="stop" data-stop="2" role="radio" style="left:50%" type="button"><span class="stop-dot"></span><span class="stop-label">Check details</span></button>
+<button aria-checked="false" class="stop" data-stop="3" role="radio" style="left:70%" type="button"><span class="stop-dot"></span><span class="stop-label">Verify carefully</span></button>
+<button aria-checked="false" class="stop" data-stop="4" role="radio" style="left:90%" type="button"><span class="stop-dot"></span><span class="stop-label">High risk</span></button>
+</div>
+<div aria-label="Your guess on the continuum" aria-valuemax="4" aria-valuemin="0" aria-valuenow="2" class="marker" id="marker" role="slider" tabindex="0">
+<div class="marker-tag">Your guess</div>
+<div class="marker-pip"></div>
+</div>
+<div class="typical-marker" id="typical-marker">
+<div class="typical-tag">Typical</div>
+<div class="typical-pip"></div>
+</div>
+<div class="zone-labels" id="zone-labels">
+<span id="cap-zone"></span>
+<span id="lim-zone"></span>
+</div>
+</div>
+<div class="locked-reveal" id="locked-reveal">
+<div class="grid" id="panels-grid">
+<section class="panel cap em" id="cap-panel">
+<div class="panel-head">
+<span class="panel-icon"><svg fill="none" height="14" viewbox="0 0 14 14" width="14"><path d="M5.25 7L6.5 8.25L8.75 5.75" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1"></circle></svg></span>
+        What this enables
+      </div>
+<ul id="enables"></ul>
+</section>
+<section class="panel lim" id="lim-panel">
+<div class="panel-head">
+<span class="panel-icon"><svg fill="none" height="14" viewbox="0 0 14 14" width="14"><path d="M7 4.5V7.5M7 9.5H7.005" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path><path d="M2.5 10.5L6.13 3.87C6.52 3.13 7.48 3.13 7.87 3.87L11.5 10.5C11.87 11.2 11.42 12 10.63 12H3.37C2.58 12 2.13 11.2 2.5 10.5Z" stroke="currentColor" stroke-width="1"></path></svg></span>
+        Where it characteristically fails
+      </div>
+<ul id="fails"></ul>
+</section>
+<section class="panel products" id="products-panel">
+<div class="panel-head">
+<span class="panel-icon"><svg fill="none" height="14" viewbox="0 0 14 14" width="14"><path d="M7 2V12M7 2L4 5M7 2L10 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></span>
+        Product features that push the edge out
+      </div>
+<ul id="products"></ul>
+</section>
+</div>
+</div><!-- .locked-reveal -->
+<p class="hint" id="hint">Pick a stop, then lock in your guess. The lesson opens up once you do.</p>
+<button class="lock-guess-btn" disabled="" id="lock-guess-btn">Lock in my guess</button>
+<div class="reveal-box hidden" data-typical="leans capability" data-why="Format and length instructions are exactly what fine-tuning optimized for. The model follows them closely, though exact counts can drift by a word or two." id="predict-reveal">
+<p class="reveal-label">Check your intuition</p>
+<p>Lock in your guess above to compare against the typical placement.</p>
+</div>
+</div><!-- .content-fade -->
+</div>
+<!-- Edit mode panel -->
+<div class="edit-panel" id="edit-panel">
+<h4>Customize</h4>
+<div class="edit-row">
+<label>Bar height</label>
+<input id="edit-bar-height" max="24" min="4" type="range" value="12"/>
+</div>
+<div class="edit-row">
+<label>Pictogram size</label>
+<input id="edit-picto-size" max="96" min="40" type="range" value="72"/>
+</div>
+<div class="edit-row">
+<label>Palette</label>
+<select id="edit-palette">
+<option selected="" value="sky-clay">Sky ΓåÆ Clay</option>
+<option value="olive-clay">Olive ΓåÆ Clay</option>
+<option value="cactus-fig">Cactus ΓåÆ Fig</option>
+<option value="slate-clay">Slate ΓåÆ Clay</option>
+</select>
+</div>
+</div>
+<script>
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "barHeight": 12,
+  "pictoSize": 72,
+  "palette": "sky-clay"
+}/*EDITMODE-END*/;
+
+(function () {
+  'use strict';
+
+  /* ============ DATA ============ */
+  const DATA = {
+    pattern: {
+      name: 'Next Token Prediction',
+      question: 'Where do AI answers come from?',
+      pictogram: (window.__resources && window.__resources.pictoInference) || 'assets/pictograms/Node-Inference.svg',
+      capZone: 'Well-worn paths: summarize, reformat, explain common concepts',
+      limZone: 'Novel territory, sparse patterns, \u201ctrue vs. sounds true\u201d',
+      enables: [
+        'Fluent, natural-sounding text in virtually any style or format',
+        'Rapid synthesis of ideas across distant fields',
+        'Strong performance on tasks resembling what the model has seen before',
+        'Coherent continuation of any thread (a story, an argument, a block of code)'
+      ],
+      fails: [
+        '<strong>Hallucination</strong>: the plausible continuation isn\u2019t always the true one',
+        '<strong>Confabulation</strong>: fills gaps with plausible material rather than flagging them',
+        '<strong>Inconsistency</strong>: sampling means the same prompt can yield different outputs',
+        '<strong>Misplaced confidence</strong>: smooth prose can wrap a guess'
+      ],
+      products: [
+        '<strong>Citations &amp; source grounding</strong>: trace what\u2019s backed vs. generated',
+        '<strong>Uncertainty signaling</strong>: the model flags its own shakiness',
+        '<strong>Constrained generation / skills</strong>: narrow the space where fabrication sneaks in'
+      ]
+    },
+    knowledge: {
+      name: 'Knowledge',
+      question: 'What does AI actually know?',
+      pictogram: (window.__resources && window.__resources.pictoGlobe) || 'assets/pictograms/Node-Globe.svg',
+      capZone: 'Frequent, recent-in-training, consistent: mainstream topics, popular languages',
+      limZone: 'Rare, post-cutoff, niche, local, or contested topics',
+      enables: [
+        'Extraordinarily broad general knowledge',
+        'Deep competence in well-represented domains',
+        'Connections across fields (embeddings: related concepts cluster together)'
+      ],
+      fails: [
+        '<strong>Knowledge cutoff</strong>: nothing after training ended is there',
+        '<strong>Staleness</strong>: true-at-training-time isn\u2019t true-now',
+        '<strong>Uneven coverage</strong>: niche domains and local knowledge suffer',
+        '<strong>Inherited bias</strong>: defaults reflect the training data\u2019s blind spots',
+        '<strong>Source amnesia</strong>: \u201cI read this somewhere\u201d isn\u2019t a citation'
+      ],
+      products: [
+        '<strong>Web search</strong>: works around the cutoff for time-sensitive questions',
+        '<strong>Retrieval (RAG) / MCPs</strong>: draw on material never trained on',
+        '<strong>Tool use</strong>: call out to real calculators, databases, APIs',
+        '<strong>Explicit cutoff disclosure</strong>: you know what to double-check'
+      ]
+    },
+    memory: {
+      name: 'Working Memory',
+      question: 'What is the AI paying attention to right now?',
+      pictogram: (window.__resources && window.__resources.pictoChip) || 'assets/pictograms/Object-Chip.svg',
+      capZone: 'Material fits comfortably, session is current, you supply relevant context',
+      limZone: 'Very long docs/conversations, expecting cross-session continuity (the cliff)',
+      enables: [
+        'Rapid in-session adaptation (style guides, samples apply immediately)',
+        'Works with <em>your</em> material: your docs, your constraints',
+        'Precision through specificity. Context is leverage.'
+      ],
+      fails: [
+        '<strong>Hard length limits</strong>: silent truncation when exceeded',
+        '<strong>Lost in the middle</strong>: attention isn\u2019t uniform across the window',
+        '<strong>No persistent memory by default</strong>: each session starts from zero',
+        '<strong>No learning from you</strong>: corrections don\u2019t change the model, only the context'
+      ],
+      products: [
+        '<strong>Memory</strong>: persists facts across sessions',
+        '<strong>Compaction / summarization</strong>: condenses old turns to free room',
+        '<strong>Projects / workspaces</strong>: standing docs reliably in context',
+        '<strong>Skills</strong>: minimize context use until needed',
+        '<strong>Larger context windows</strong>: push the cliff further out'
+      ]
+    },
+    steerability: {
+      name: 'Steerability',
+      question: 'How much am I in control?',
+      pictogram: (window.__resources && window.__resources.pictoKnobs) || 'assets/pictograms/Hand-Knobs.svg',
+      capZone: 'Short, concrete, verifiable instructions (\u201crespond as a table,\u201d \u201cunder 100 words\u201d)',
+      limZone: 'Long reasoning chains, abstract asks, native precision',
+      enables: [
+        'Precise control over format, style, length, and tone',
+        'Role-setting: adopt a persona or expertise framing and hold it',
+        'Multi-step task execution following a clear process',
+        'Iterative refinement (\u201cmake it shorter,\u201d \u201cmore specific here\u201d)'
+      ],
+      fails: [
+        '<strong>Reasoning drift</strong>: small errors compound over long chains',
+        '<strong>Letter over spirit</strong>: instruction satisfied literally, intent missed',
+        '<strong>Prompt injection</strong>: unwanted/unsafe instructions in documents can be followed too'
+      ],
+      products: [
+        '<strong>System prompts / custom instructions</strong>: standing directions that don\u2019t dilute',
+        '<strong>Code execution</strong>: offload math to an actual interpreter',
+        '<strong>Visible reasoning</strong>: catch drift at step two, not the final answer',
+        '<strong>Structured output modes</strong>: cut down on letter-over-spirit wandering'
+      ]
+    }
+  };
+
+  /* ============ PALETTE CONFIG ============ */
+  const PALETTES = {
+    'sky-clay':    { cap: '#6A9BCC', capSoft: '#CBCADB', lim: '#D97757', limSoft: '#E3DACC' },
+    'olive-clay':  { cap: '#788C5D', capSoft: '#BCD1CA', lim: '#D97757', limSoft: '#E3DACC' },
+    'cactus-fig':  { cap: '#788C5D', capSoft: '#BCD1CA', lim: '#C46686', limSoft: '#EBCECE' },
+    'slate-clay':  { cap: '#4D4C48', capSoft: '#B0AEA5', lim: '#D97757', limSoft: '#E3DACC' }
+  };
+
+  /* ============ DOM ============ */
+  const $ = id => document.getElementById(id);
+  const buttons = document.querySelectorAll('.selector button');
+  const track = $('track');
+  const marker = $('marker');
+  const pictoCur = $('picto-cur');
+  const pictoNext = $('picto-next');
+
+  let currentProp = null;
+  let markerPct = 25;
+  let renderTimer = null;
+  const contentFade = $('content-fade');
+
+  // Preload all pictograms to avoid flash on first switch
+  Object.values(DATA).forEach(d => {
+    const img = new Image();
+    img.src = d.pictogram;
+  });
+
+  /* ============ RENDER ============ */
+  function renderList(ul, items) {
+    ul.innerHTML = items.map(s => '<li>' + s + '</li>').join('');
+  }
+
+  function swapContent(d) {
+    $('prop-name').textContent = d.name;
+    $('prop-q').textContent = d.question;
+    $('cap-zone').textContent = d.capZone;
+    $('lim-zone').textContent = d.limZone;
+    renderList($('enables'),  d.enables);
+    renderList($('fails'),    d.fails);
+    renderList($('products'), d.products);
+
+    // Swap pictogram instantly (already preloaded)
+    pictoCur.src = d.pictogram;
+  }
+
+  function render(key, instant) {
+    const d = DATA[key]; if (!d) return;
+    if (key === currentProp) return;
+    currentProp = key;
+
+    // Clear any pending swap from a previous fast click
+    if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
+
+    if (instant) {
+      // No transition on initial load
+      swapContent(d);
+      return;
+    }
+
+    // Fade out ΓåÆ swap ΓåÆ fade in (single wrapper, no per-element flicker)
+    contentFade.classList.add('fading');
+    renderTimer = setTimeout(() => {
+      swapContent(d);
+      contentFade.classList.remove('fading');
+      renderTimer = null;
+    }, 220); // matches the CSS transition duration
+  }
+
+  /* ============ SELECTOR ============ */
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+    btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+    render(btn.dataset.prop);
+  }));
+
+  /* ============ FIVE-STOP CONTINUUM ============ */
+  var STOP_PCT = [10, 30, 50, 70, 90];
+  var STOP_LABELS = ['Trust it', 'Spot-check', 'Check details', 'Verify carefully', 'High risk'];
+  var TYPICAL_TO_STOP = {
+    'strongly capability-side': 0,
+    'leans capability': 1,
+    'middle ground': 2,
+    'leans limitation': 3,
+    'strongly limitation-side': 4
+  };
+  var stopButtons = document.querySelectorAll('.stop');
+  var lockBtn = $('lock-guess-btn');
+  var stopIdx = null;
+  var locked = false;
+
+  function setStop(i) {
+    if (locked) return;
+    stopIdx = Math.max(0, Math.min(4, i));
+    markerPct = STOP_PCT[stopIdx];
+    marker.style.left = markerPct + '%';
+    marker.classList.add('placed');
+    marker.setAttribute('aria-valuenow', String(stopIdx));
+    stopButtons.forEach(function(b, j){
+      b.classList.toggle('selected', j === stopIdx);
+      b.setAttribute('aria-checked', j === stopIdx ? 'true' : 'false');
+    });
+    if (lockBtn) lockBtn.disabled = false;
+  }
+
+  stopButtons.forEach(function(b){
+    b.addEventListener('click', function(){ setStop(parseInt(b.dataset.stop, 10)); });
+  });
+
+  marker.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft')  { setStop((stopIdx == null ? 2 : stopIdx) - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setStop((stopIdx == null ? 2 : stopIdx) + 1); e.preventDefault(); }
+    if (e.key === 'Home')       { setStop(0); e.preventDefault(); }
+    if (e.key === 'End')        { setStop(4); e.preventDefault(); }
+  });
+
+  /* ============ URL PARAMS ============ */
+  const params = new URLSearchParams(window.location.search);
+  const initialProp = params.get('property');
+  const hideSelector = params.get('hideSelector') === 'true';
+
+  if (hideSelector) document.querySelector('.selector').style.display = 'none';
+
+  const start = "steerability";
+  buttons.forEach(b => {
+    const on = b.dataset.prop === start;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  render(start, true);
+
+  /* ============ PALETTE APPLY ============ */
+  function applyPalette(key) {
+    const p = PALETTES[key]; if (!p) return;
+    const r = document.documentElement.style;
+    r.setProperty('--cap-strong', p.cap);
+    r.setProperty('--cap-soft',   p.capSoft);
+    r.setProperty('--lim-strong', p.lim);
+    r.setProperty('--lim-soft',   p.limSoft);
+  }
+
+  /* ============ EDIT MODE ============ */
+  const editPanel = $('edit-panel');
+
+  $('edit-bar-height').addEventListener('input', e => {
+    const v = parseInt(e.target.value);
+    track.style.height = v + 'px';
+    track.style.borderRadius = (v / 2) + 'px';
+    postEdits({ barHeight: v });
+  });
+
+  $('edit-picto-size').addEventListener('input', e => {
+    const v = parseInt(e.target.value);
+    $('picto').style.width = v + 'px';
+    $('picto').style.height = v + 'px';
+    postEdits({ pictoSize: v });
+  });
+
+  $('edit-palette').addEventListener('change', e => {
+    applyPalette(e.target.value);
+    postEdits({ palette: e.target.value });
+  });
+
+  function postEdits(edits) {
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+  }
+
+  // Apply tweaks on load
+  const t = TWEAK_DEFAULTS;
+  if (t.barHeight !== 12) {
+    track.style.height = t.barHeight + 'px';
+    track.style.borderRadius = (t.barHeight / 2) + 'px';
+    $('edit-bar-height').value = t.barHeight;
+  }
+  if (t.pictoSize !== 72) {
+    $('picto').style.width = t.pictoSize + 'px';
+    $('picto').style.height = t.pictoSize + 'px';
+    $('edit-picto-size').value = t.pictoSize;
+  }
+  if (t.palette && t.palette !== 'sky-clay') {
+    applyPalette(t.palette);
+    $('edit-palette').value = t.palette;
+  }
+
+  // Apply resource src for bundled mode
+  if (window.__resources && window.__resources.pictoInference) {
+    pictoCur.src = window.__resources.pictoInference;
+  }
+
+  // Edit mode listener
+  window.addEventListener('message', e => {
+    if (e.data?.type === '__activate_edit_mode')   editPanel.classList.add('visible');
+    if (e.data?.type === '__deactivate_edit_mode') editPanel.classList.remove('visible');
+  });
+  window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+
+
+  if (lockBtn) lockBtn.addEventListener("click", function(){
+    if (stopIdx == null) return;
+    locked = true;
+    var revealBox = $('predict-reveal');
+    var trackWrap = $('track-wrap');
+    var lockedReveal = $('locked-reveal');
+    var typMarker = $('typical-marker');
+    var hint = $('hint');
+
+    var yourLabel = STOP_LABELS[stopIdx];
+    lockBtn.textContent = "Guess locked: " + yourLabel;
+    lockBtn.classList.add("locked");
+    lockBtn.disabled = true;
+
+    // Reveal zone labels and panels
+    if (trackWrap) trackWrap.classList.add('revealed');
+    if (lockedReveal) lockedReveal.classList.add('open');
+    $('cap-panel').classList.toggle('em', stopIdx < 2);
+    $('lim-panel').classList.toggle('em', stopIdx > 2);
+    if (hint) hint.style.display = 'none';
+
+    // Typical marker
+    var typIdx = TYPICAL_TO_STOP[revealBox && revealBox.dataset.typical] ?? 2;
+    var typLabel = STOP_LABELS[typIdx];
+    if (typMarker) {
+      typMarker.style.left = STOP_PCT[typIdx] + '%';
+      typMarker.classList.add(typIdx < 2 ? 'cap' : 'lim', 'shown');
+    }
+
+    // Reveal box
+    if (revealBox) {
+      var fb = stopIdx === typIdx
+        ? "Spot on. Your intuition matches where most learners place this."
+        : "You picked <em>" + yourLabel + "</em>; most learners pick <em>" + typLabel + "</em>. Worth re-reading the capability and limitation zones above with this gap in mind.";
+      var why = revealBox.dataset.why || '';
+      revealBox.innerHTML = '<p class="reveal-label">Check your intuition</p>'+
+        '<div class="reveal-row">You picked: <span class="reveal-zone">'+yourLabel+'</span></div>'+
+        '<div class="reveal-row">Most learners pick: <span class="reveal-zone">'+typLabel+'</span></div>'+
+        '<p class="reveal-why">'+why+'</p>'+
+        '<p class="reveal-feedback">'+fb+'</p>'+
+        '<p class="reveal-readon">Read on to learn more.</p>';
+      revealBox.classList.remove("hidden");
+    }
+  });
+
+})();
+</script>
+<style>
+  /* Kill Skilljar's default list bullets ΓÇö widget draws its own colored ::before dots */
+  .widget .panel ul { list-style: none !important; padding-left: 0 !important; margin-left: 0 !important; }
+  .widget .panel li { list-style: none !important; }
+  .widget .panel li::marker { content: none; }
+</style>
+<h4>Key takeaways</h4>
+<ul>
+<li><strong>Steerability</strong> means the model follows instructions via Next Token Prediction.
+<ul>
+<li><strong>Capability zone:</strong> short, concrete, verifiable instructions. Format specs, length limits, explicit roles.</li>
+<li><strong>Limitation zone:</strong> long chains of reasoning, abstract or ambiguous instructions, anything requiring native numerical or logical precision.</li>
+<li><strong>Characteristic failures:</strong> reasoning drift (small errors compound) and letter-over-spirit (the instruction was honored but the intent wasn't).</li>
+<li><strong>System prompts, code execution, visible reasoning, and structured output modes</strong> exist to keep your intent from diluting.</li>
+<li><strong>When an instruction is followed literally but uselessly, restate the goal.</strong> Repeating the instruction with more force won't close the gap.</li>
+</ul>
+</li>
+<li><strong>4D connection:</strong> Steerability is what makes Description powerful and what bounds it. Understanding the gap between words and intent changes how you write prompts and where you insert checkpoints.</li>
+</ul>
+<h2>Exercises</h2>
+<p><strong>Exercise: The Goal Rewrite</strong></p>
+<p><em>Why? The gap between what you say and what you mean is where most steerability failures live. This exercise teaches you to prompt from intent, not just from instruction.</em></p>
+<p>Pick a task from your Lesson 1 list that involves multiple steps or a specific output format. Write down the goal in one sentence: what you're actually trying to accomplish, not just what the output should look like. ("Convince my team this timeline is realistic" is a goal. "Three bullet points" is a format.)</p>
+<p>Now run three probes:</p>
+<ol>
+<li><strong>Probe 1: Tight control.</strong> Give a short, concrete, verifiable instruction related to your task: "respond as a three-column table," "exactly five bullet points," "second person throughout." Check whether it held precisely. This is the capability zone: the instruction is simple enough to pattern-match perfectly.</li>
+<li><strong>Probe 2: Reasoning drift.</strong> Ask for a version of your task that requires 4ΓÇô5 dependent steps. Review the output step by step. Did a small error early on carry through to the end? Now try again, but ask the AI to stop and show you the result of step 2 before continuing. Compare what you get when you insert a checkpoint versus when you let it run.</li>
+<li><strong>Probe 3: Letter vs. spirit.</strong> Give an instruction that could be satisfied literally but uselessly. "Make this shorter" on a draft where the real problem is structure. "Make this more professional" on an email where the real problem is that it's burying the ask. See what you get. Then re-prompt with the goal stated explicitly alongside the instruction: "Make this shorter. My goal is to keep the executive's attention through the key finding on page two." Compare.</li>
+</ol>
+<p>Go back to your task list. For any multi-step tasks, note where you'd insert a checkpoint. For any tasks where you've been prompting with format alone, draft the goal statement you'll add next time.</p>
+<h2>Lesson reflection</h2>
+<ul>
+<li>How often have you been stating format but not goal? What changes when you include both?</li>
+<li>What's one recurring task where you'll add a mid-process checkpoint starting this week?</li>
+</ul>
+<h2>What's next</h2>
+<p>You've now met all four properties individually. In the next lesson we look at how they interact, because most real-world failures are two properties meeting.</p>
+<h4>Feedback</h4>
+<p>As you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform">here</a>.</p>
+<h4>Acknowledgments and license</h4>
+<p><em>Copyright 2026 Anthropic. Original work building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.</em></p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

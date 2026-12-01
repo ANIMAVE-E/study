@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP review</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>MCP review</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296691">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296691</a>. Videos and external links need internet access.</p>
+
+<p>Now that we've built our MCP server, let's review the three core server primitives and understand when to use each one. The key insight is that each primitive is controlled by a different part of your application stack.</p>
+<img src="assets/09_011_MCP_Review_00_1749849326738.png"/>
+<h2>Tools: Model-Controlled</h2>
+<p>Tools are controlled entirely by Claude. The AI model decides when to call these functions, and the results are used directly by Claude to accomplish tasks.</p>
+<p>Tools are perfect for giving Claude additional capabilities it can use autonomously. When you ask Claude to "calculate the square root of 3 using JavaScript," it's Claude that decides to use a JavaScript execution tool to run the calculation.</p>
+<h2>Resources: App-Controlled</h2>
+<p>Resources are controlled by your application code. Your app decides when to fetch resource data and how to use it - typically for UI elements or to add context to conversations.</p>
+<p>In our project, we used resources in two ways:</p>
+<ul>
+<li>Fetching data to populate autocomplete options in the UI</li>
+<li>Retrieving content to augment prompts with additional context</li>
+</ul>
+<p>Think of the "Add from Google Drive" feature in Claude's interface - the application code determines which documents to show and handles injecting their content into the chat context.</p>
+<h2>Prompts: User-Controlled</h2>
+<p>Prompts are triggered by user actions. Users decide when to run these predefined workflows through UI interactions like button clicks, menu selections, or slash commands.</p>
+<p>Prompts are ideal for implementing workflows that users can trigger on demand. In Claude's interface, those workflow buttons below the chat input are examples of prompts - predefined, optimized workflows that users can start with a single click.</p>
+<h2>Choosing the Right Primitive</h2>
+<p>Here's a quick decision guide:</p>
+<ul>
+<li><strong>Need to give Claude new capabilities?</strong> Use tools</li>
+<li><strong>Need to get data into your app for UI or context?</strong> Use resources</li>
+<li><strong>Want to create predefined workflows for users?</strong> Use prompts</li>
+</ul>
+<p>You can see all three primitives in action in Claude's official interface. The workflow buttons demonstrate prompts, the Google Drive integration shows resources in action, and when Claude executes code or performs calculations, it's using tools behind the scenes.</p>
+<p>These are high-level guidelines to help you choose the right primitive for your specific use case. Each serves a different part of your application stack - tools serve the model, resources serve your app, and prompts serve your users.</p>
+</body></html>

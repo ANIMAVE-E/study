@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discernment for user experience</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Discernment for user experience</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/ai-fluency-for-builders/486162">https://anthropic-partners.skilljar.com/path/claude-architect/ai-fluency-for-builders/486162</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 45 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li><em>Apply hierarchy, user flows, accessibility, and feedback patterns when specifying what AI should build</em></li>
+<li><em>Critique AI-generated designs using feedback specific enough to act on</em></li>
+<li><em>Make intentional tradeoff decisions between speed, polish, and user needs</em></li>
+</ul>
+<h2>Discernment for user experience</h2>
+<p><em>(2 minutes)</em></p>
+<p>As AI speeds up implementation, design becomes the differentiator. This lesson covers the UX principles that matter most when working with AI, why “make it look good” produces nothing useful, and how to close the gap between a critique you’d give a colleague and a description AI can execute.</p>
+<p><p><a href="https://www.youtube.com/embed/jgcF2d0kW7U">Online video: YouTube video player</a></p></p>
+<style>
+.sb-ux4{--olive:#788C5D;--olive-deep:#5E7049;--forest:#3D4A33;--ink:#141413;--ink-2:#3D3D3A;--ink-3:#73726C;--paper:#FAF9F5;--oat:#F0EEE6;--border:rgba(20,20,19,.10);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;box-sizing:border-box;width:100%;padding:32px 28px 28px;margin:24px 0 32px;border-radius:12px}
+.sb-ux4 *{box-sizing:border-box;margin:0;padding:0}
+.sb-ux4 input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+/* Header */
+.sb-ux4 .ux-tt{font-family:var(--font-claude-response,"Anthropic Serif",Georgia,serif)!important;font-weight:400!important;font-size:26px!important;letter-spacing:-.02em;line-height:1.1!important;color:var(--ink)!important;margin-bottom:4px!important}
+.sb-ux4 .ux-sub{font-size:14px!important;color:var(--ink-3)!important;margin-bottom:18px!important;line-height:1.5!important}
+/* Tabs */
+.sb-ux4 .ux-tabs{display:flex;gap:4px;margin-bottom:0}
+.sb-ux4 .ux-tab{flex:1;text-align:center;padding:9px 4px 8px;border-radius:8px 8px 0 0;font-size:11px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1px solid var(--border);border-bottom:none;background:var(--oat);color:var(--ink-3)!important;transition:all .15s;display:block;line-height:1.3!important}
+#ux4s0:checked~.ux4i .ux-t0{background:var(--olive);color:#fff!important;border-color:var(--olive)}
+#ux4s1:checked~.ux4i .ux-t1{background:var(--olive);color:#fff!important;border-color:var(--olive)}
+#ux4s2:checked~.ux4i .ux-t2{background:var(--olive);color:#fff!important;border-color:var(--olive)}
+#ux4s3:checked~.ux4i .ux-t3{background:var(--olive);color:#fff!important;border-color:var(--olive)}
+/* Card panel */
+.sb-ux4 .ux-panels{background:#fff;border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:20px 20px 18px}
+/* Step panels */
+.sb-ux4 .ux-p{display:none}
+#ux4s0:checked~.ux4i .ux-p0{display:block}
+#ux4s1:checked~.ux4i .ux-p1{display:block}
+#ux4s2:checked~.ux4i .ux-p2{display:block}
+#ux4s3:checked~.ux4i .ux-p3{display:block}
+/* Principle label */
+.sb-ux4 .ux-pnum{font-size:12px!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)!important;margin-bottom:4px!important}
+.sb-ux4 .ux-pname{font-family:var(--font-claude-response,"Anthropic Serif",Georgia,serif)!important;font-size:22px!important;font-weight:500!important;color:var(--ink)!important;margin-bottom:6px!important}
+.sb-ux4 .ux-pdesc{font-size:14px!important;color:var(--ink-2)!important;line-height:1.55!important;margin-bottom:14px!important}
+/* Action row: state label + apply button on same line */
+.sb-ux4 .ux-arow{display:flex;align-items:center;justify-content:flex-start;margin-bottom:10px;gap:12px}
+.sb-ux4 .ux-state{font-size:11px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.sb-ux4 .ux-sb{color:#B71C1C!important}
+.sb-ux4 .ux-sa{display:none;color:#2E7D32!important}
+#ux4t0:checked~.ux4i .ux-p0 .ux-sb{display:none}
+#ux4t0:checked~.ux4i .ux-p0 .ux-sa{display:inline}
+#ux4t1:checked~.ux4i .ux-p1 .ux-sb{display:none}
+#ux4t1:checked~.ux4i .ux-p1 .ux-sa{display:inline}
+#ux4t2:checked~.ux4i .ux-p2 .ux-sb{display:none}
+#ux4t2:checked~.ux4i .ux-p2 .ux-sa{display:inline}
+#ux4t3:checked~.ux4i .ux-p3 .ux-sb{display:none}
+#ux4t3:checked~.ux4i .ux-p3 .ux-sa{display:inline}
+/* Apply / Reset button */
+.sb-ux4 .ux-fix{display:inline-flex;align-items:center;gap:6px;background:var(--forest);color:#fff!important;border:none;border-radius:8px;padding:8px 16px;font-size:12px!important;font-weight:600!important;cursor:pointer;transition:background .15s;text-decoration:none!important;white-space:nowrap}
+.sb-ux4 .ux-fix:hover{background:var(--olive-deep)}
+.sb-ux4 .ux-fix-a{display:none}
+#ux4t0:checked~.ux4i .ux-p0 .ux-fix-b{display:none}
+#ux4t0:checked~.ux4i .ux-p0 .ux-fix-a{display:inline}
+#ux4t0:checked~.ux4i .ux-p0 .ux-fix{background:var(--ink-3)}
+#ux4t1:checked~.ux4i .ux-p1 .ux-fix-b{display:none}
+#ux4t1:checked~.ux4i .ux-p1 .ux-fix-a{display:inline}
+#ux4t1:checked~.ux4i .ux-p1 .ux-fix{background:var(--ink-3)}
+#ux4t2:checked~.ux4i .ux-p2 .ux-fix-b{display:none}
+#ux4t2:checked~.ux4i .ux-p2 .ux-fix-a{display:inline}
+#ux4t2:checked~.ux4i .ux-p2 .ux-fix{background:var(--ink-3)}
+#ux4t3:checked~.ux4i .ux-p3 .ux-fix-b{display:none}
+#ux4t3:checked~.ux4i .ux-p3 .ux-fix-a{display:inline}
+#ux4t3:checked~.ux4i .ux-p3 .ux-fix{background:var(--ink-3)}
+/* Mockup container — overflow:visible so tooltips can escape */
+.sb-ux4 .ux-mock{border:1px solid var(--border);border-radius:10px;overflow:visible;margin-bottom:14px;position:relative;background:#fff}
+/* Before / after toggle */
+.sb-ux4 .ux-bad{display:block}
+.sb-ux4 .ux-good{display:none}
+#ux4t0:checked~.ux4i .ux-p0 .ux-bad{display:none}
+#ux4t0:checked~.ux4i .ux-p0 .ux-good{display:block}
+#ux4t1:checked~.ux4i .ux-p1 .ux-bad{display:none}
+#ux4t1:checked~.ux4i .ux-p1 .ux-good{display:block}
+#ux4t2:checked~.ux4i .ux-p2 .ux-bad{display:none}
+#ux4t2:checked~.ux4i .ux-p2 .ux-good{display:block}
+#ux4t3:checked~.ux4i .ux-p3 .ux-bad{display:none}
+#ux4t3:checked~.ux4i .ux-p3 .ux-good{display:block}
+/* App chrome */
+.sb-ux4 .ux-appbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:12px!important}
+.sb-ux4 .ux-appbar-bad{background:#f0f0f0;color:#999;border-radius:9px 9px 0 0}
+.sb-ux4 .ux-appbar-good{background:var(--forest);color:#fff;border-radius:9px 9px 0 0}
+.sb-ux4 .ux-icon{font-size:16px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.sb-ux4 .ux-icon-bad{background:rgba(0,0,0,.08);color:#aaa}
+.sb-ux4 .ux-icon-good{background:rgba(255,255,255,.2);color:#fff;font-size:12px!important;padding:0 8px;width:auto;border-radius:4px}
+.sb-ux4 .ux-body{padding:14px}
+.sb-ux4 .ux-row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--border)}
+.sb-ux4 .ux-row:last-child{border-bottom:none}
+.sb-ux4 .ux-btn{display:block;width:100%;padding:10px;border:none;border-radius:6px;font-size:13px!important;font-weight:600!important;cursor:default;text-align:center;margin-top:10px;position:relative}
+.sb-ux4 .ux-btn-bad{background:#ccc;color:#888;font-size:12px!important;font-weight:400!important;padding:8px}
+.sb-ux4 .ux-btn-good{background:var(--forest);color:#fff}
+/* Hover callout tooltips */
+.sb-ux4 .ux-ht{position:relative;cursor:help}
+.sb-ux4 .ux-ht .ux-tip{display:none;position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);z-index:99;width:180px;padding:8px 10px;border-radius:7px;font-size:11px!important;font-weight:400!important;line-height:1.45!important;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.22);background:#7f1d1d;color:#fef2f2!important;letter-spacing:0;text-transform:none}
+.sb-ux4 .ux-ht:hover .ux-tip{display:block}
+.sb-ux4 .ux-tip-l{left:0!important;transform:none!important}
+.sb-ux4 .ux-tip-r{right:0!important;left:auto!important;transform:none!important}
+.sb-ux4 .ux-tip-dn{bottom:auto!important;top:calc(100% + 7px)!important}
+/* Insight */
+.sb-ux4 .ux-insight{display:none;background:rgba(120,140,93,.08);border-radius:8px;border-left:3px solid var(--olive);padding:12px 14px;animation:ux4in .2s ease}
+@keyframes ux4in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#ux4t0:checked~.ux4i .ux-p0 .ux-insight{display:block}
+#ux4t1:checked~.ux4i .ux-p1 .ux-insight{display:block}
+#ux4t2:checked~.ux4i .ux-p2 .ux-insight{display:block}
+#ux4t3:checked~.ux4i .ux-p3 .ux-insight{display:block}
+.sb-ux4 .ux-insight-lbl{font-size:9px!important;font-weight:700!important;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)!important;margin-bottom:4px!important}
+.sb-ux4 .ux-insight-txt{font-size:12px!important;line-height:1.55!important;color:var(--ink-2)!important}
+/* Hierarchy-specific */
+.sb-ux4 .ux-total-bad{font-size:13px!important;color:var(--ink)!important;padding:14px;border-radius:9px}
+.sb-ux4 .ux-hrow{padding:3px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.sb-ux4 .ux-hrow:last-child{border-bottom:none}
+.sb-ux4 .ux-total-good{padding:14px;text-align:center;border-radius:9px}
+.sb-ux4 .ux-amt{font-size:36px!important;font-weight:700!important;color:var(--forest)!important;line-height:1}
+.sb-ux4 .ux-arrival{font-size:14px!important;color:var(--olive-deep)!important;font-weight:500!important;margin-top:6px!important}
+.sb-ux4 .ux-detail{font-size:11px!important;color:var(--ink-3)!important;margin-top:4px!important}
+/* Accessibility-specific */
+.sb-ux4 .ux-a11y-bad{padding:0;background:#f8f8f8;border-radius:9px;overflow:hidden}
+.sb-ux4 .ux-a11y-good{padding:0;background:#fff;border-radius:9px;overflow:hidden}
+.sb-ux4 .ux-a11y-srow{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border)}
+.sb-ux4 .ux-a11y-srow-bad{background:#ececec;border-radius:9px 9px 0 0}
+.sb-ux4 .ux-a11y-srow-good{background:#e8f5e9;border-radius:9px 9px 0 0}
+.sb-ux4 .ux-a11y-oid{font-size:11px!important}
+.sb-ux4 .ux-a11y-bad .ux-a11y-oid{color:#888!important}
+.sb-ux4 .ux-a11y-good .ux-a11y-oid{color:var(--ink-2)!important}
+.sb-ux4 .ux-a11y-dot{width:10px;height:10px;border-radius:50%;background:#c0392b;display:inline-block}
+.sb-ux4 .ux-a11y-ok{font-size:12px!important;font-weight:600!important;color:#2E7D32!important}
+.sb-ux4 .ux-a11y-body{padding:10px 14px}
+.sb-ux4 .ux-a11y-hdr{display:flex;justify-content:space-between;padding-bottom:5px;border-bottom:1px solid var(--border);margin-bottom:2px}
+.sb-ux4 .ux-a11y-bad .ux-a11y-hdr span{font-size:9px!important;color:#bbb!important;letter-spacing:.04em}
+.sb-ux4 .ux-a11y-good .ux-a11y-hdr span{font-size:11px!important;color:var(--ink-3)!important;letter-spacing:.04em}
+.sb-ux4 .ux-a11y-item{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)}
+.sb-ux4 .ux-a11y-item:last-child{border-bottom:none;font-weight:600}
+.sb-ux4 .ux-a11y-bad .ux-a11y-item span{font-size:12px!important;color:#666!important}
+.sb-ux4 .ux-a11y-good .ux-a11y-item span{font-size:13px!important;color:var(--ink)!important}
+.sb-ux4 .ux-a11y-cols{display:flex;gap:20px}
+.sb-ux4 .ux-a11y-col{min-width:22px;text-align:center}
+.sb-ux4 .ux-a11y-foot{padding:6px 14px 10px;line-height:1.5;border-top:1px solid var(--border)}
+.sb-ux4 .ux-a11y-bad .ux-a11y-foot{font-size:9px!important;color:#bbb!important}
+.sb-ux4 .ux-a11y-good .ux-a11y-foot{font-size:12px!important;color:var(--ink-3)!important}
+/* Feedback-specific */
+.sb-ux4 .ux-fb-bad{padding:0;border-radius:9px;overflow:hidden}
+.sb-ux4 .ux-fb-good{padding:0;border-radius:9px;overflow:hidden}
+.sb-ux4 .ux-fb-err-body{padding:24px 14px;text-align:center;background:#f8f8f8;border-radius:0 0 9px 9px}
+.sb-ux4 .ux-fb-ok-body{padding:20px 14px;text-align:center;background:#fff;border-radius:0 0 9px 9px}
+.sb-ux4 .ux-fb-icon{font-size:28px;margin-bottom:8px}
+.sb-ux4 .ux-fb-title{font-size:16px!important;font-weight:700!important;color:var(--ink)!important;margin-bottom:4px!important}
+.sb-ux4 .ux-fb-msg{font-size:12px!important;color:var(--ink-2)!important;line-height:1.5!important}
+.sb-ux4 .ux-fb-link{display:inline-block;margin-top:4px!important;font-size:12px!important;color:var(--olive-deep)!important;text-decoration:underline!important;cursor:pointer}
+.sb-ux4 .ux-fb-support{border-top:1px solid var(--border);padding-top:12px;margin-top:4px}
+.sb-ux4 .ux-fb-support-lbl{font-size:11px!important;color:var(--ink-3)!important;margin-bottom:4px!important}
+</style>
+<div class="sb-ux4">
+<input checked="" id="ux4s0" name="ux4s" type="radio"/>
+<input id="ux4s1" name="ux4s" type="radio"/>
+<input id="ux4s2" name="ux4s" type="radio"/>
+<input id="ux4s3" name="ux4s" type="radio"/>
+<input class="hidden-field" id="ux4t0" type="checkbox"/><span class="custom checkbox"></span>
+<input class="hidden-field" id="ux4t1" type="checkbox"/><span class="custom checkbox"></span>
+<input class="hidden-field" id="ux4t2" type="checkbox"/><span class="custom checkbox"></span>
+<input class="hidden-field" id="ux4t3" type="checkbox"/><span class="custom checkbox"></span>
+<div class="ux4i">
+<div class="ux-tt">UX Lab: Apply the four principles</div>
+<div class="ux-sub">Each tab shows a food delivery screen with common UX problems AI generates by default. Hover over any element to discover what’s wrong — then click Show Fix to see how it should be built.</div>
+<div class="ux-tabs">
+<label class="ux-tab ux-t0" for="ux4s0">Clarity</label>
+<label class="ux-tab ux-t1" for="ux4s1">Hierarchy</label>
+<label class="ux-tab ux-t2" for="ux4s2">Accessibility</label>
+<label class="ux-tab ux-t3" for="ux4s3">Feedback</label>
+</div>
+<div class="ux-panels">
+<!-- STEP 0: CLARITY -->
+<div class="ux-p ux-p0">
+<div class="ux-pnum">Principle 1 of 4</div>
+<div class="ux-pname">Clarity</div>
+<div class="ux-pdesc">Every element should instantly communicate its purpose. Users shouldn’t have to guess what a button does or what a field means.</div>
+<div class="ux-arow">
+<label class="ux-fix" for="ux4t0"><span class="ux-fix-b">Show Fix</span><span class="ux-fix-a">↻ Reset</span></label>
+</div>
+<div class="ux-mock">
+<div class="ux-bad">
+<div class="ux-screen">
+<div class="ux-appbar ux-appbar-bad">
+<span class="ux-icon ux-icon-bad ux-ht">←<span class="ux-tip ux-tip-l">No destination label — users can’t tell where “back” goes</span></span>
+<span class="ux-ht" style="font-size:13px;font-weight:600;color:#bbb">App<span class="ux-tip">Generic title — what screen is this?</span></span>
+<span class="ux-icon ux-icon-bad ux-ht">⋮<span class="ux-tip ux-tip-r">Unexplained icon — what does this open?</span></span>
+</div>
+<div class="ux-body">
+<div class="ux-row"><span>Burger</span><span class="ux-ht" style="position:relative">12.00<span class="ux-tip">No currency symbol — is this dollars?</span></span></div>
+<div class="ux-row"><span>Fries</span><span>4.50</span></div>
+<div class="ux-row" style="font-weight:600"><span>Total</span><span>16.50</span></div>
+<button class="ux-btn ux-btn-bad ux-ht">Submit<span class="ux-tip">Vague action — submit what? For how much?</span></button>
+</div>
+</div>
+</div>
+<div class="ux-good">
+<div class="ux-screen">
+<div class="ux-appbar ux-appbar-good">
+<span class="ux-icon ux-icon-good">← Back to menu</span>
+<span style="font-size:13px;font-weight:600">Order review</span>
+<span class="ux-icon ux-icon-good">Help</span>
+</div>
+<div class="ux-body">
+<div class="ux-row"><span>Burger</span><span>$12.00</span></div>
+<div class="ux-row"><span>Fries</span><span>$4.50</span></div>
+<div class="ux-row" style="font-weight:600"><span>Order total</span><span>$16.50</span></div>
+<button class="ux-btn ux-btn-good">Place Order — $16.50</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 1: HIERARCHY -->
+<div class="ux-p ux-p1">
+<div class="ux-pnum">Principle 2 of 4</div>
+<div class="ux-pname">Hierarchy</div>
+<div class="ux-pdesc">Visual weight should match information priority. The most important thing should look the most important.</div>
+<div class="ux-arow">
+<label class="ux-fix" for="ux4t1"><span class="ux-fix-b">Show Fix</span><span class="ux-fix-a">↻ Reset</span></label>
+</div>
+<div class="ux-mock">
+<div class="ux-bad">
+<div class="ux-total-bad">
+<div class="ux-hrow ux-ht"><span>Order total: $16.50</span><span class="ux-tip ux-tip-r">Most critical info buried in a flat list — nothing stands out</span></div>
+<div class="ux-hrow ux-ht"><span>Arriving by 1:10 PM</span><span class="ux-tip ux-tip-r">Same size as the order number — hard to find fast</span></div>
+<div class="ux-hrow"><span>Order #1284</span></div>
+<div class="ux-hrow"><span>123 Main St, Apt 4B</span></div>
+<div class="ux-hrow"><span>Subtotal $14.00 + Delivery $2.50</span></div>
+</div>
+</div>
+<div class="ux-good">
+<div class="ux-total-good">
+<div class="ux-amt">$16.50</div>
+<div class="ux-arrival">Arriving by 1:10 PM</div>
+<div class="ux-detail">Order #1284 · 123 Main St, Apt 4B</div>
+<div class="ux-detail" style="margin-top:2px">Subtotal $14.00 + Delivery $2.50</div>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 2: ACCESSIBILITY -->
+<div class="ux-p ux-p2">
+<div class="ux-pnum">Principle 3 of 4</div>
+<div class="ux-pname">Accessibility</div>
+<div class="ux-pdesc">About 1 in 5 people has a disability — visual, cognitive, or neurological. AI generates for the median user. Small text, color-only signals, and jargon quietly exclude everyone else.</div>
+<div class="ux-arow">
+<label class="ux-fix" for="ux4t2"><span class="ux-fix-b">Show Fix</span><span class="ux-fix-a">↻ Reset</span></label>
+</div>
+<div class="ux-mock">
+<div class="ux-bad">
+<div class="ux-a11y-bad">
+<div class="ux-a11y-srow ux-a11y-srow-bad">
+<span class="ux-a11y-oid">Order #1284</span>
+<span class="ux-ht" style="position:relative"><span class="ux-a11y-dot"></span><span class="ux-tip ux-tip-r ux-tip-dn">Color only — no text label. Colorblind users cannot tell if this means confirmed or failed.</span></span>
+</div>
+<div class="ux-a11y-body">
+<div class="ux-a11y-hdr">
+<span class="ux-ht" style="position:relative">Item<span class="ux-tip ux-tip-l">9px header text — unreadable for low vision users without screen magnification.</span></span>
+<span class="ux-a11y-cols">
+<span class="ux-a11y-col ux-ht" style="position:relative">qty<span class="ux-tip">“qty” is an abbreviation — creates friction for users with cognitive disabilities or limited literacy.</span></span>
+<span class="ux-a11y-col">Price</span>
+</span>
+</div>
+<div class="ux-a11y-item"><span>Burger</span><span class="ux-a11y-cols"><span class="ux-a11y-col">1</span><span>$12.00</span></span></div>
+<div class="ux-a11y-item"><span>Fries</span><span class="ux-a11y-cols"><span class="ux-a11y-col">1</span><span>$4.50</span></span></div>
+<div class="ux-a11y-item"><span>Total</span><span>$16.50</span></div>
+</div>
+<div class="ux-a11y-foot ux-ht" style="position:relative">ETA: 35 min · Cancellation per T&amp;C<span class="ux-tip ux-tip-l">9px text. “ETA” and “T&amp;C” are jargon — neurodivergent users often need plain language to process confidently.</span></div>
+</div>
+</div>
+<div class="ux-good">
+<div class="ux-a11y-good">
+<div class="ux-a11y-srow ux-a11y-srow-good">
+<span class="ux-a11y-oid">Order #1284</span>
+<span class="ux-a11y-ok">✓ Order confirmed</span>
+</div>
+<div class="ux-a11y-body">
+<div class="ux-a11y-hdr">
+<span>Item</span>
+<span class="ux-a11y-cols"><span class="ux-a11y-col">Quantity</span><span>Price</span></span>
+</div>
+<div class="ux-a11y-item"><span>Burger</span><span class="ux-a11y-cols"><span class="ux-a11y-col">1</span><span>$12.00</span></span></div>
+<div class="ux-a11y-item"><span>Fries</span><span class="ux-a11y-cols"><span class="ux-a11y-col">1</span><span>$4.50</span></span></div>
+<div class="ux-a11y-item"><span>Order total</span><span>$16.50</span></div>
+</div>
+<div class="ux-a11y-foot">Arrives in approximately 35 minutes · <span style="color:var(--olive-deep);text-decoration:underline">Free cancellation — see details</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 3: FEEDBACK -->
+<div class="ux-p ux-p3">
+<div class="ux-pnum">Principle 4 of 4</div>
+<div class="ux-pname">Feedback</div>
+<div class="ux-pdesc">When something breaks, users need to know what happened, what to do next, and how to get help. A raw error code answers none of those questions.</div>
+<div class="ux-arow">
+<label class="ux-fix" for="ux4t3"><span class="ux-fix-b">Show Fix</span><span class="ux-fix-a">↻ Reset</span></label>
+</div>
+<div class="ux-mock">
+<div class="ux-bad">
+<div class="ux-fb-bad">
+<div class="ux-appbar ux-appbar-bad" style="border-radius:9px 9px 0 0">
+<span class="ux-icon ux-icon-bad">←</span>
+<span style="font-size:13px;font-weight:600;color:#bbb">Order Review</span>
+<span class="ux-icon ux-icon-bad">⋮</span>
+</div>
+<div class="ux-fb-err-body">
+<div class="ux-ht" style="position:relative;display:inline-block;margin-bottom:8px">
+<div style="font-size:26px;color:#ccc">⚠</div>
+<span class="ux-tip">No explanation — users don’t know if their order went through, failed, or is still pending.</span>
+</div>
+<div class="ux-ht" style="font-size:18px;font-weight:700;color:#aaa;margin-bottom:16px;position:relative">Error 503<span class="ux-tip">“503 Service Unavailable” is a server code. It means nothing to a user trying to order lunch.</span></div>
+</div>
+</div>
+</div>
+<div class="ux-good">
+<div class="ux-fb-good">
+<div class="ux-appbar ux-appbar-good" style="border-radius:9px 9px 0 0">
+<span class="ux-icon ux-icon-good">← Back</span>
+<span style="font-size:13px;font-weight:600">Order Review</span>
+<span class="ux-icon ux-icon-good">Help</span>
+</div>
+<div class="ux-fb-ok-body">
+<div class="ux-fb-icon" style="color:#B71C1C">✕</div>
+<div class="ux-fb-title">We couldn’t place your order</div>
+<div class="ux-fb-msg" style="margin-bottom:14px">Our payment system hit a snag. Your cart is saved — try again in a moment.</div>
+<button class="ux-btn ux-btn-good" style="margin-bottom:14px">Try again →</button>
+<div class="ux-fb-support">
+<div class="ux-fb-support-lbl">Still having trouble?</div>
+<span class="ux-fb-link">Chat with support →</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<h4>Key takeaways</h4>
+<ul>
+<li><strong>When implementation is fast, experience is the differentiator.</strong> Design literacy is a core builder skill.</li>
+<li><strong>“Make it look good” is a wish, not a spec.</strong> Describe experience with the same precision as a function.</li>
+<li><strong>AI does not get accessibility right by default.</strong> Specify it, then audit what you get back.</li>
+<li>A good <strong>critique</strong> and an actionable <strong>AI description</strong> are different artifacts. Learn to translate between them.</li>
+</ul>
+<h2>Exercise</h2>
+<h3 style="font-size: 27px !important; line-height: 1.25; margin-top: 0; margin-bottom: 6px;">The Clinic Wait Time Project, Part 3</h3>
+<p>Write a design spec for your clinic app — user flows, information hierarchy, interaction patterns — then rebuild it with AI against that spec. Critique the result: where did AI nail it, and where is it technically correct but experientially flat? Run a quick accessibility audit and document what AI missed.</p>
+<ul>
+<li><strong>Clarity &amp; Mental Model</strong> — Does the output use language and patterns a clinic admin would recognize?</li>
+<li><strong>Information Hierarchy</strong> — Is the most important information the first thing users see?</li>
+<li><strong>Accessibility</strong> — Does it pass color contrast, screen reader, and keyboard navigation checks?</li>
+<li><strong>Feedback &amp; Error Handling</strong> — Does the interface acknowledge user actions and explain what to do when something goes wrong?</li>
+</ul>
+<h2 style="font-size: 27px !important; line-height: 1.25; margin-bottom: 6px;">Lesson reflection</h2>
+<ul>
+<li>How much of your design spec describes what the interface does versus how it should feel to use?</li>
+<li>After running the accessibility check, did you build with accessibility in mind from the start, or add it at the end?</li>
+</ul>
+<h2 style="font-size: 27px !important; line-height: 1.25; margin-bottom: 6px;">What's next</h2>
+<p>You’ve looked at your Clinic Wait Time Checker through both a code lens and a UX lens. In the next lesson, you’ll tackle the hardest question: what does it mean to actually stand behind what you build?</p>
+<h4>Feedback</h4>
+<p>As you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform?usp=header">here</a>.</p>
+<h4>Acknowledgments and license</h4>
+<p><em>Copyright 2026 Anthropic. This course was developed in partnership with CodePath, building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.</em></p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

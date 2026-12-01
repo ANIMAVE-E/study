@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delegation & the builder's toolkit</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Delegation & the builder's toolkit</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/ai-fluency-for-builders/486159">https://anthropic-partners.skilljar.com/path/claude-architect/ai-fluency-for-builders/486159</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 45 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li><em>Introduce the builder's toolkit and where AI adds value at each stage<br/></em></li>
+<li><em>Explain why delegating implementation is safe and delegating judgment is not</em></li>
+<li><em>Write acceptance tests that define done before a single line of code exists</em></li>
+</ul>
+<h2>Delegation &amp; the builder's toolkit</h2>
+<p><em>(5 minutes)</em></p>
+<p>Before you write a single line of code, you make a dozen decisions that shape whether what you build will matter. This lesson reframes delegation: it’s not “should I use AI here?” but “I have a customer problem — how do I break it down, and what role does AI play?”</p>
+<p><p><a href="https://www.youtube.com/embed/AWSZoy3w_nE">Online video: YouTube video player</a></p></p>
+<div>
+<style>
+.sb-tk3{--olive:#788C5D;--olive-deep:#5E7049;--forest:#3D4A33;--ink:#141413;--ink-2:#3D3D3A;--ink-3:#73726C;--paper:#FAF9F5;--oat:#F0EEE6;--border:rgba(20,20,19,.10);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;box-sizing:border-box;width:100%;padding:36px 28px 32px;margin:24px 0 32px;border-radius:12px}
+.sb-tk3 *{box-sizing:border-box;margin:0;padding:0}
+.sb-tk3 input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.sb-tk3 .tk-tt{font-family:var(--font-claude-response,"Anthropic Serif",Georgia,serif)!important;font-weight:400!important;font-size:28px!important;letter-spacing:-.02em;line-height:1.1!important;color:var(--ink)!important}
+.sb-tk3 .tk-sub{margin-top:8px!important;font-size:14px!important;line-height:1.5!important;color:var(--ink-3)!important}
+.sb-tk3 .tr-area{margin-top:28px;padding:0 8px}
+/* Annotation row ABOVE the track */
+.sb-tk3 .ann{position:relative;height:20px;margin-bottom:8px}
+.sb-tk3 .ann-l{position:absolute;left:0;font-size:12px!important;color:var(--ink-3)!important;font-style:italic;line-height:1}
+.sb-tk3 .ann-c{position:absolute;left:60%;transform:translateX(-5px);font-size:12px!important;color:var(--olive)!important;font-weight:600!important;white-space:nowrap;line-height:1}
+.sb-tk3 .ann-r{position:absolute;right:0;font-size:12px!important;color:var(--ink-3)!important;font-style:italic;line-height:1}
+/* Track */
+.sb-tk3 .tr{position:relative;height:10px;border-radius:999px;overflow:visible;background:linear-gradient(to right,#C5D1AE 0%,#A3B588 20%,#788C5D 40%,#3D4A33 60%,#788C5D 80%,#C5D1AE 100%)}
+/* Thumb */
+.sb-tk3 .tm{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--forest);border:3px solid var(--paper);box-shadow:0 1px 6px rgba(0,0,0,.25);transform:translate(-50%,-50%);transition:left .22s cubic-bezier(.25,.46,.45,.94);pointer-events:none;z-index:2;left:0%}
+/* Snap circles — visible dots and click targets */
+.sb-tk3 .hit{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.75);transform:translate(-50%,-50%);cursor:pointer;z-index:3;display:block;transition:background .15s,border-color .15s}
+.sb-tk3 .hit:hover{background:rgba(255,255,255,.55);border-color:#fff}
+.sb-tk3 .h0{left:7px}.sb-tk3 .h1{left:20%}.sb-tk3 .h2{left:40%}.sb-tk3 .h3{left:60%}.sb-tk3 .h4{left:80%}.sb-tk3 .h5{left:calc(100% - 7px)}
+/* Step name labels — absolutely positioned below track */
+.sb-tk3 .tls{position:relative;height:36px;margin-top:12px}
+.sb-tk3 .tl{position:absolute;top:0;font-size:12px!important;color:var(--ink-3)!important;cursor:pointer;line-height:1.3!important;transition:color .15s,font-weight .15s;display:block}
+.sb-tk3 .tl0{left:0%;transform:none;text-align:left}
+.sb-tk3 .tl1{left:20%;transform:translateX(-50%);text-align:center}
+.sb-tk3 .tl2{left:40%;transform:translateX(-50%);text-align:center}
+.sb-tk3 .tl3{left:60%;transform:translateX(-50%);text-align:center}
+.sb-tk3 .tl4{left:80%;transform:translateX(-50%);text-align:center}
+.sb-tk3 .tl5{left:100%;transform:translateX(-100%);text-align:right}
+/* Thumb positions */
+#sb3r0:checked~.sb3i .tm{left:7px}
+#sb3r1:checked~.sb3i .tm{left:20%}
+#sb3r2:checked~.sb3i .tm{left:40%}
+#sb3r3:checked~.sb3i .tm{left:60%}
+#sb3r4:checked~.sb3i .tm{left:80%}
+#sb3r5:checked~.sb3i .tm{left:calc(100% - 7px)}
+/* Active step label */
+#sb3r0:checked~.sb3i .tl0{color:var(--forest)!important;font-weight:700!important}
+#sb3r1:checked~.sb3i .tl1{color:var(--forest)!important;font-weight:700!important}
+#sb3r2:checked~.sb3i .tl2{color:var(--forest)!important;font-weight:700!important}
+#sb3r3:checked~.sb3i .tl3{color:var(--forest)!important;font-weight:700!important}
+#sb3r4:checked~.sb3i .tl4{color:var(--forest)!important;font-weight:700!important}
+#sb3r5:checked~.sb3i .tl5{color:var(--forest)!important;font-weight:700!important}
+/* Cards */
+.sb-tk3 .card{display:none;background:#fff;border-radius:12px;padding:22px 22px 20px;border:1px solid var(--border);margin-top:20px;animation:tk3in .18s ease}
+@keyframes tk3in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#sb3r0:checked~.sb3i .c0{display:block}
+#sb3r1:checked~.sb3i .c1{display:block}
+#sb3r2:checked~.sb3i .c2{display:block}
+#sb3r3:checked~.sb3i .c3{display:block}
+#sb3r4:checked~.sb3i .c4{display:block}
+#sb3r5:checked~.sb3i .c5{display:block}
+.sb-tk3 .c-step{font-size:12px!important;font-weight:700!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)!important;margin-bottom:6px!important}
+.sb-tk3 .c-name{font-family:var(--font-claude-response,"Anthropic Serif",Georgia,serif)!important;font-size:24px!important;font-weight:500!important;color:var(--ink)!important;line-height:1.1!important}
+.sb-tk3 .c-badge{display:inline-block;margin-top:8px!important;padding:3px 10px;border-radius:99px;font-size:11px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase}
+.sb-tk3 .c-badge.l{background:rgba(197,209,174,.35);color:#5a6d42}
+.sb-tk3 .c-badge.m{background:rgba(120,140,93,.2);color:var(--olive-deep)}
+.sb-tk3 .c-badge.h{background:rgba(61,74,51,.15);color:var(--forest)}
+.sb-tk3 .c-desc{margin-top:12px!important;font-size:14px!important;line-height:1.6!important;color:var(--ink-2)!important}
+/* Navigation */
+.sb-tk3 .nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;min-height:38px}
+.sb-tk3 .pv-slot,.sb-tk3 .nx-slot{position:relative;width:72px;height:38px}
+.sb-tk3 .nb{position:absolute;top:0;display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:17px;color:var(--ink-3);cursor:pointer;line-height:1;transition:border-color .15s,color .15s;white-space:nowrap}
+.sb-tk3 .pv-slot .nb{left:0}.sb-tk3 .nx-slot .nb{right:0}
+.sb-tk3 .nb:hover{border-color:var(--olive);color:var(--forest)}
+#sb3r1:checked~.sb3i .pv1{display:block}
+#sb3r2:checked~.sb3i .pv2{display:block}
+#sb3r3:checked~.sb3i .pv3{display:block}
+#sb3r4:checked~.sb3i .pv4{display:block}
+#sb3r5:checked~.sb3i .pv5{display:block}
+#sb3r0:checked~.sb3i .nx0{display:block}
+#sb3r1:checked~.sb3i .nx1{display:block}
+#sb3r2:checked~.sb3i .nx2{display:block}
+#sb3r3:checked~.sb3i .nx3{display:block}
+#sb3r4:checked~.sb3i .nx4{display:block}
+.sb-tk3 .sb3-ct{font-size:13px!important;color:var(--ink-3)!important;font-weight:500!important;text-align:center}
+#sb3r0:checked~.sb3i .sb3-ct::before{content:"1 / 6"}
+#sb3r1:checked~.sb3i .sb3-ct::before{content:"2 / 6"}
+#sb3r2:checked~.sb3i .sb3-ct::before{content:"3 / 6"}
+#sb3r3:checked~.sb3i .sb3-ct::before{content:"4 / 6"}
+#sb3r4:checked~.sb3i .sb3-ct::before{content:"5 / 6"}
+#sb3r5:checked~.sb3i .sb3-ct::before{content:"6 / 6"}
+</style>
+</div>
+<div class="sb-tk3"><input checked="checked" id="sb3r0" name="sb3tk" type="radio"/> <input id="sb3r1" name="sb3tk" type="radio"/> <input id="sb3r2" name="sb3tk" type="radio"/> <input id="sb3r3" name="sb3tk" type="radio"/> <input id="sb3r4" name="sb3tk" type="radio"/> <input id="sb3r5" name="sb3tk" type="radio"/>
+<div class="sb3i">
+<div class="tk-tt">The Builder’s Toolkit</div>
+<div class="tk-sub">Click any capability to see where AI fits in your build process.</div>
+<div class="tr-area">
+<div class="ann"><span class="ann-c">▼ AI is strongest here</span></div>
+<div class="tr">
+<div class="tm"> </div>
+<label class="hit h0" for="sb3r0"></label> <label class="hit h1" for="sb3r1"></label> <label class="hit h2" for="sb3r2"></label> <label class="hit h3" for="sb3r3"></label> <label class="hit h4" for="sb3r4"></label> <label class="hit h5" for="sb3r5"></label></div>
+<div class="tls"><label class="tl tl0" for="sb3r0">Empathy</label> <label class="tl tl1" for="sb3r1">Design</label> <label class="tl tl2" for="sb3r2">Architecture</label> <label class="tl tl3" for="sb3r3">Implementation</label> <label class="tl tl4" for="sb3r4">Judgment</label> <label class="tl tl5" for="sb3r5">Shipping</label></div>
+</div>
+<div class="card c0">
+<div class="c-step">Step 1 of 6</div>
+<div class="c-name">Empathy</div>
+<span class="c-badge l">AI weak</span>
+<div class="c-desc">Understanding who you’re building for. AI can surface data and personas — it can’t feel the gap.</div>
+</div>
+<div class="card c1">
+<div class="c-step">Step 2 of 6</div>
+<div class="c-name">Design</div>
+<span class="c-badge m">AI moderate</span>
+<div class="c-desc">Translating user needs into an experience worth having. AI generates patterns quickly; you bring taste and context.</div>
+</div>
+<div class="card c2">
+<div class="c-step">Step 3 of 6</div>
+<div class="c-name">Architecture</div>
+<span class="c-badge m">AI moderate</span>
+<div class="c-desc">Structuring a system that holds up under real conditions. AI knows common patterns; your constraints are yours to specify.</div>
+</div>
+<div class="card c3">
+<div class="c-step">Step 4 of 6</div>
+<div class="c-name">Implementation</div>
+<span class="c-badge h">AI strong</span>
+<div class="c-desc">Write, debug, and iterate on code. This is where AI genuinely excels — delegate freely here.</div>
+</div>
+<div class="card c4">
+<div class="c-step">Step 5 of 6</div>
+<div class="c-name">Judgment</div>
+<span class="c-badge l">AI weak</span>
+<div class="c-desc">Deciding what’s right, good enough, and worth shipping. AI can list options; it can’t own the call.</div>
+</div>
+<div class="card c5">
+<div class="c-step">Step 6 of 6</div>
+<div class="c-name">Shipping</div>
+<span class="c-badge m">AI moderate</span>
+<div class="c-desc">Getting it in front of users and iterating. AI automates steps; responsibility is yours.</div>
+</div>
+<div class="nav">
+<div class="pv-slot"><label class="nb pv1" for="sb3r0">←</label> <label class="nb pv2" for="sb3r1">←</label> <label class="nb pv3" for="sb3r2">←</label> <label class="nb pv4" for="sb3r3">←</label> <label class="nb pv5" for="sb3r4">←</label></div>
+<div class="nx-slot"><label class="nb nx0" for="sb3r1">→</label> <label class="nb nx1" for="sb3r2">→</label> <label class="nb nx2" for="sb3r3">→</label> <label class="nb nx3" for="sb3r4">→</label> <label class="nb nx4" for="sb3r5">→</label></div>
+</div>
+</div>
+</div>
+<h4>Key takeaways</h4>
+<ul>
+<li><strong>Delegation</strong> means decomposing the problem first, then deciding what AI handles at each step.</li>
+<li><strong>Write acceptance tests</strong> before code. They give you and AI a shared definition of done.</li>
+<li>As AI accelerates implementation, your value shifts to <strong>framing problems</strong> and <strong>raising the bar</strong>.</li>
+</ul>
+<h2>Exercise</h2>
+<h3 style="font-size: 27px !important; line-height: 1.25; margin-top: 0; margin-bottom: 6px;">The Clinic Wait Time Project, Part 1</h3>
+<p>This project threads through the entire course. You’ll return to it in every lesson, and by the end you’ll have built something real. But in this lesson, you write zero code. That’s intentional.</p>
+<p><strong>The scenario:</strong> A community health clinic needs a way for patients to check wait times before coming in. That’s all you’ve been told.</p>
+<p>Your job this session is to do the work that comes before building. You’ll produce three deliverables.</p>
+<h3>Deliverable 1: A Problem Brief (one page max)</h3>
+<p>Answer these questions in plain language:</p>
+<ul>
+<li>Who are the users? Be specific. Patients, yes — but which patients? What about staff? Who else touches this?</li>
+<li>What do they actually need? Not “a wait time checker.” What outcome are they hoping for?</li>
+<li>What does a great solution feel like to use? Describe the experience, not the features.</li>
+<li>What are the real constraints? Think budget, technical skill at the clinic, patient access to devices, privacy requirements.</li>
+</ul>
+<h3>Deliverable 2: A Delegation Plan</h3>
+<p>Map the build to the six toolkit capabilities. For each one, decide which AI collaboration mode fits best: <strong>Automation</strong> (AI does it, you check), <strong>Augmentation</strong> (you and AI work it together), or <strong>Agency</strong> (AI operates with latitude inside boundaries you set). Make a simple table — six rows, one per capability.</p>
+<h3>Deliverable 3: Acceptance Tests</h3>
+<p>Write five to seven statements that define “done.” Each must be concrete enough that a stranger could tell you whether the finished product passes or fails.</p>
+<p><strong>Good:</strong> “A patient with a basic smartphone can find the current wait time in under 30 seconds without creating an account.”<br/><strong>Bad:</strong> “The system is easy to use.”</p>
+<h2 style="font-size: 27px !important; line-height: 1.25; margin-bottom: 6px;">Lesson reflection</h2>
+<ul>
+<li>Where did you spend most of your time across the six capabilities on a past project? Where should you have spent more?</li>
+<li>If implementation became effectively free tomorrow, where would your value as a builder come from?</li>
+</ul>
+<h2 style="font-size: 27px !important; line-height: 1.25; margin-bottom: 6px;">What's next</h2>
+<p>In the next lesson, we move from delegation to description. You’ve decided what to build and who’s doing what — now you need to communicate that clearly enough that AI can actually execute it.</p>
+<h4>Feedback</h4>
+<p>As you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform?usp=header">here</a>.</p>
+<h4>Acknowledgments and license</h4>
+<p><em>Copyright 2026 Anthropic. This course was developed in partnership with CodePath, building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.</em></p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

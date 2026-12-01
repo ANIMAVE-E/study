@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts in the client</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Prompts in the client</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296692">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296692</a>. Videos and external links need internet access.</p>
+
+<p>The final step in building our MCP client is implementing prompt functionality. This allows us to list all available prompts from the server and retrieve specific prompts with variables filled in.</p>
+<h2>Implementing List Prompts</h2>
+<p>The <code>list_prompts</code> method is straightforward. It calls the session's list prompts function and returns the prompts:</p>
+<pre><code>async def list_prompts(self) -&gt; list[types.Prompt]:
+    result = await self.session().list_prompts()
+    return result.prompts</code></pre>
+<h2>Getting Individual Prompts</h2>
+<p>The <code>get_prompt</code> method is more interesting because it handles variable interpolation. When you request a prompt, you provide arguments that get passed to the prompt function as keyword arguments:</p>
+<pre><code>async def get_prompt(self, prompt_name, args: dict[str, str]):
+    result = await self.session().get_prompt(prompt_name, args)
+    return result.messages</code></pre>
+<p>For example, if your server has a <code>format_document</code> prompt that expects a <code>doc_id</code> parameter, the arguments dictionary would contain <code>{"doc_id": "plan.md"}</code>. This value gets interpolated into the prompt template.</p>
+<h2>Testing Prompts in Action</h2>
+<p>Once implemented, you can test prompts through the CLI. When you type a slash (<code>/</code>), available prompts appear as commands. Selecting a prompt like "format" will prompt you to choose from available documents.</p>
+<p><img src="assets/011_Prompts_in_the_Client_11_1751999840520.png"/></p>
+<p>After selecting a document, the system sends the complete prompt to Claude. The AI receives both the formatting instructions and the document ID, then uses available tools to fetch and process the content.</p>
+<h2>How Prompts Work</h2>
+<p><img src="assets/011_Prompts_in_the_Client_17_1751999841663.png"/></p>
+<p>Prompts define a set of user and assistant messages that clients can use. They should be high-quality, well-tested, and relevant to your MCP server's purpose. The workflow is:</p>
+<ul>
+<li>Write and evaluate a prompt relevant to your server's functionality</li>
+<li>Define the prompt in your MCP server using the <code>@mcp.prompt</code> decorator</li>
+<li>Clients can request the prompt at any time</li>
+<li>Arguments provided by the client become keyword arguments in your prompt function</li>
+<li>The function returns formatted messages ready for the AI model</li>
+</ul>
+<p>This system creates reusable, parameterized prompts that maintain consistency while allowing customization through variables. It's particularly useful for complex workflows where you want to ensure the AI receives properly structured instructions every time.</p>
+</body></html>

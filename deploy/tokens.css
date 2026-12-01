@@ -1,0 +1,171 @@
+/* Study Lab — design tokens.
+   Palette, type and shadow language measured from designed-to-scale.vercel.app
+   (warm cream paper, all-monospace, hard offset "pop" shadow, green/violet/orange
+   tiles with rust as the hot accent). Loaded BEFORE styles.css. */
+
+:root{
+  color-scheme: light;
+
+  /* surfaces */
+  --page:#f4ebe0;
+  --paper:#f4ebe0;
+  --paper-raised:#f8f0e6;
+  --paper-sunk:#ece1d2;
+  --paper-sunk-strong:#e3d7c6;
+  --sheet:#f9f2e8;
+
+  /* lines + drawn edge */
+  --line-soft:#e6ddd0;
+  --line:#ddd3c5;
+  --line-strong:#c6bbac;
+  --edge:#46413b;
+
+  /* ink */
+  --ink:#1d1b18;
+  --ink-2:#34302b;
+  --ink-3:#6f6961;
+  --ink-4:#8b847a;
+
+  /* the hot accent = rust ("this is active / now") */
+  --coral:#d0683a;
+  --coral-deep:#b8602f;
+  --coral-300:#ebbcb3;
+  --coral-200:#f6cfc7;
+  --coral-100:#f8d5cf;
+  --coral-50:#fbebe7;
+  --coral-ink:#7d241d;
+  --on-coral:#fff;
+  --rust:#d0683a;
+  --rust-2:#d97a4f;
+
+  /* category tiles */
+  --green:#cfe3b2;
+  --green-2:#b2d491;
+  --green-3:#7fc278;
+  --green-tile:#e8efd9;
+  --green-tile-line:#c9d6b3;
+  --green-ink:#24521c;
+  --violet:#e7ddf5;
+  --violet-tile:#ebe3f1;
+  --violet-tile-line:#d5c8e2;
+  --violet-ink:#5a43a6;
+  --orange:#fcdcbd;
+  --orange-tile:#fbe5bd;
+  --orange-tile-line:#e8cfa6;
+  --orange-ink:#6d4a0c;
+  --mint:#dff0de;
+  --mint-tile:#e7efd9;
+  --mint-tile-line:#c9d6b3;
+  --mint-ink:#1d7066;
+
+  /* code slab */
+  --code-bg:#272320;
+  --code-fg:#efe6d6;
+  --code-dim:#a39a8b;
+  --code-gutter:#7d746a;
+  --code-kw:#e8834d;
+  --code-str:#e3ae3c;
+  --code-type:#7fc278;
+
+  /* wash + veil */
+  --hover:#503c2314;
+  --veil:#faf5eeb3;
+  --grid-line:#ddd3c5;
+
+  /* type: one family, everywhere */
+  --font:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans:var(--font);
+  --font-mono:var(--font);
+
+  /* shape */
+  --radius:12px;
+  --r-card:12px;
+  --r-ctl:9px;
+  --r-chip:4px;
+
+  /* shadows — soft for sheets, HARD OFFSET for anything you can poke */
+  --drop:var(--ink);
+  --pop-shadow:1.5px 2.5px 0 var(--drop);
+  --pop-shadow-lg:2.5px 4px 0 var(--drop);
+  --shadow-card:inset 0 1px 0 #ffffffa6, 0 1px 0 #503c230f, 0 10px 22px -16px #503c2359;
+  --shadow-ctl:var(--pop-shadow);
+  --shadow-coral:var(--pop-shadow);
+  --shadow-pop:inset 0 1px 0 #ffffffa6, 0 24px 50px -20px #503c2380;
+
+  /* motion */
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-pop:cubic-bezier(.34,1.56,.64,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --t-instant:.15s; --t-quick:.25s; --t-normal:.3s; --t-watch:.4s;
+
+  /* paper grain (lighter: cream + hard shadows already read as print) */
+  --grain:.34; --grain-blend:multiply;
+
+  /* layout */
+  --rail-w:300px; --reader-max:780px; --topbar-h:56px;
+}
+
+[data-theme="dark"]{
+  color-scheme: dark;
+
+  --page:#211e1a;
+  --paper:#211e1a;
+  --paper-raised:#26231e;
+  --paper-sunk:#2b2721;
+  --paper-sunk-strong:#332e27;
+  --sheet:#28241f;
+
+  --line-soft:#29251f;
+  --line:#342f28;
+  --line-strong:#4f473d;
+  --edge:#c6bfb7;
+
+  --ink:#efe6d6;
+  --ink-2:#ddd3c2;
+  --ink-3:#a3998b;
+  --ink-4:#8d7f6c;
+
+  --coral:#d97a4f;
+  --coral-deep:#e8834d;
+  --coral-300:#8f2a22;
+  --coral-200:#7d241d;
+  --coral-100:#55271d;
+  --coral-50:#35201a;
+  --coral-ink:#ebbcb3;
+  --rust:#d97a4f;
+  --rust-2:#e8834d;
+
+  --green:#3f4c2b;
+  --green-2:#2e3b22;
+  --green-3:#5fae57;
+  --green-tile:#505c38;
+  --green-tile-line:#3b422e;
+  --green-ink:#bde1b7;
+  --violet:#493563;
+  --violet-tile:#4f3e5c;
+  --violet-tile-line:#41354e;
+  --violet-ink:#d5c8e2;
+  --orange:#5a4531;
+  --orange-tile:#5a4531;
+  --orange-tile-line:#463524;
+  --orange-ink:#fbe5bd;
+  --mint:#3c5c3a;
+  --mint-tile:#3c5c3a;
+  --mint-tile-line:#2e4a2d;
+  --mint-ink:#aeeae3;
+
+  --code-bg:#1a1714;
+  --code-fg:#efe6d6;
+  --code-dim:#9d9488;
+  --code-gutter:#6c655c;
+
+  --hover:#ffffff10;
+  --veil:#050403a8;
+  --grid-line:#342f28;
+
+  --drop:#050403;
+  --shadow-card:inset 0 1px 0 #ffffff0d, 0 1px 0 #0005, 0 10px 22px -16px #000000b3;
+  --shadow-pop:inset 0 1px 0 #ffffff0d, 0 0 0 1px #00000080, 0 26px 56px -20px #000000d9;
+
+  --grain:.18; --grain-blend:soft-light;
+}

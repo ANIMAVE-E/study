@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Champion enablement and internal documentation</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Champion enablement and internal documentation</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/delivery-methodology/486629">https://anthropic-partners.skilljar.com/path/claude-architect/delivery-methodology/486629</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<div>
+<style>
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+.cs-lesson {
+  color-scheme: light !important;
+  --ink: #141413;
+  --cream: #faf9f5;
+  --warm: #f2efe8;
+  --sand: #e8e6dc;
+  --stone: #b0aea5;
+  --rust: #d97757;
+  --blue: #6a9bcc;
+  --sage: #788c5d;
+  --ink-80: rgba(20,20,19,0.80);
+  --ink-65: rgba(20,20,19,0.65);
+  --ink-55: rgba(20,20,19,0.55);
+  --ink-30: rgba(20,20,19,0.30);
+  --ink-10: rgba(20,20,19,0.10);
+  --on-dark: #faf9f5;
+  --on-dark-70: rgba(250,249,245,0.70);
+  --on-dark-40: rgba(250,249,245,0.40);
+  --on-dark-12: rgba(250,249,245,0.12);
+  --on-dark-06: rgba(250,249,245,0.06);
+  --rust-15: rgba(217,119,87,0.15);
+  --rust-30: rgba(217,119,87,0.30);
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-full: 9999px;
+  --border: 1.5px solid var(--sand);
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: 'Poppins', Arial, sans-serif !important;
+  color: #141413 !important;
+  background: #faf9f5 !important;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+}
+
+.cs-lesson *, .cs-lesson *::before, .cs-lesson *::after { box-sizing: border-box; }
+.cs-lesson p { margin: 0; }
+
+@keyframes csFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cs-lesson .cs-reveal { opacity: 0; }
+.cs-lesson .cs-reveal.cs-in { animation: csFadeUp 0.7s var(--ease-out) both; }
+.cs-lesson .cs-d-1 { animation-delay: 0.05s; }
+.cs-lesson .cs-d-2 { animation-delay: 0.15s; }
+.cs-lesson .cs-d-3 { animation-delay: 0.27s; }
+
+
+/* ─── HERO ─── */
+.cs-lesson .cs-hero { background: #141413 !important; color: #faf9f5 !important; padding: 72px 56px 80px; border-radius: var(--r-lg); margin-bottom: 56px; }
+.cs-lesson .cs-hero-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+.cs-lesson .cs-hero-eye::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-hero-h1 { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(32px, 4.6vw, 52px) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -1.5px; color: #faf9f5 !important; margin: 0 0 22px !important; }
+.cs-lesson .cs-hero-h1 em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-hero-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17.5px; line-height: 1.7; color: rgba(250,249,245,0.70) !important; max-width: 620px; margin-bottom: 36px; }
+
+
+
+
+/* ─── SECTION SHELL ─── */
+.cs-lesson .cs-section { margin-bottom: 64px; }
+.cs-lesson .cs-section:last-child { margin-bottom: 0; }
+.cs-lesson .cs-eyebrow { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.cs-lesson .cs-eyebrow::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-h2 { margin: 0 0 18px !important; }
+.cs-lesson .cs-h2 em { font-style: normal !important; font-family: inherit !important; font-weight: inherit !important; font-size: inherit !important; color: inherit !important; }
+.cs-lesson .cs-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17px; line-height: 1.7; color: rgba(20,20,19,0.65) !important; max-width: 700px; margin: 0 0 22px; }
+.cs-lesson .cs-body { font-family: 'Lora', Georgia, serif !important; font-size: 16px; line-height: 1.75; color: rgba(20,20,19,0.80) !important; max-width: 720px; margin: 0; }
+.cs-lesson .cs-body strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── INFO GRID ─── */
+.cs-lesson .cs-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 10px; border: 1.5px solid #e8e6dc; border-radius: 14px; overflow: hidden; background: #f2efe8; }
+.cs-lesson .cs-info-cell { padding: 22px 24px; border-right: 1.5px solid #e8e6dc; background: transparent; }
+.cs-lesson .cs-info-cell:nth-child(2n) { border-right: none; }
+.cs-lesson .cs-info-cell:nth-child(-n+2) { border-bottom: 1.5px solid #e8e6dc; }
+.cs-lesson .cs-info-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-info-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 14.5px; font-weight: 700; color: #141413 !important; margin-bottom: 6px; line-height: 1.3; }
+.cs-lesson .cs-info-b { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.55; color: rgba(20,20,19,0.65) !important; }
+
+/* ─── PRINCIPLE CALLOUT ─── */
+.cs-lesson .cs-principle { background: #141413 !important; color: #faf9f5 !important; border-radius: 14px; padding: 30px 36px; margin-top: 8px; }
+.cs-lesson .cs-principle-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-principle-q { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: italic; line-height: 1.6; color: #faf9f5 !important; }
+.cs-lesson .cs-principle-q strong { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: italic; line-height: 1.6; color: #d97757 !important; }
+
+/* ─── SORT / TRUE-FALSE ─── */
+.cs-lesson .cs-sort-prompt { background: #f2efe8 !important; border: var(--border); border-radius: var(--r-md); padding: 18px 22px; margin-bottom: 18px; font-family: 'Poppins', Arial, sans-serif !important; font-size: 13.5px; font-weight: 600; color: #141413 !important; }
+.cs-lesson .cs-sort-prompt span { color: #d97757 !important; font-weight: 700; letter-spacing: 0.5px; }
+.cs-lesson .cs-sort-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.cs-lesson .cs-sort-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; background: #f2efe8 !important; border: var(--border); border-radius: var(--r-md); padding: 14px 18px; align-items: center; transition: background 0.25s, border-color 0.25s; }
+.cs-lesson .cs-sort-row.cs-answered { background: #faf9f5 !important; }
+.cs-lesson .cs-sort-statement { font-family: 'Poppins', Arial, sans-serif !important; font-size: 13.5px; line-height: 1.55; color: #141413 !important; font-weight: 500; }
+.cs-lesson .cs-sort-btn { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.5px; padding: 7px 14px !important; border-radius: var(--r-full) !important; cursor: pointer; border: 1.5px solid rgba(20,20,19,0.30) !important; background: transparent !important; color: rgba(20,20,19,0.65) !important; text-transform: none; line-height: 1.2; width: auto; min-width: 0; appearance: none; -webkit-appearance: none; transition: all 0.2s var(--ease-out); }
+.cs-lesson .cs-sort-btn:hover:not(:disabled) { border-color: #141413 !important; color: #141413 !important; }
+.cs-lesson .cs-sort-btn.cs-correct { background: #788c5d !important; border-color: #788c5d !important; color: #faf9f5 !important; }
+.cs-lesson .cs-sort-btn.cs-wrong { background: rgba(217,119,87,0.15) !important; border-color: #d97757 !important; color: #d97757 !important; }
+.cs-lesson .cs-sort-btn:disabled { cursor: default; }
+.cs-lesson .cs-sort-feedback { margin-top: 6px; font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.55; color: rgba(20,20,19,0.65) !important; padding: 0 2px; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.3s, max-height 0.3s; grid-column: 1 / -1; }
+.cs-lesson .cs-sort-feedback.cs-visible { opacity: 1; max-height: 160px; margin-top: 8px; }
+.cs-lesson .cs-sort-summary { margin-top: 0; padding: 0 26px; border-radius: var(--r-md); background: #141413 !important; color: #faf9f5 !important; font-family: 'Lora', Georgia, serif !important; font-size: 15px; line-height: 1.65; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.4s, max-height 0.4s, padding 0.4s, margin-top 0.4s; }
+.cs-lesson .cs-sort-summary.cs-visible { opacity: 1; max-height: 400px; margin-top: 26px; padding: 22px 26px; }
+.cs-lesson .cs-sort-summary strong { color: #d97757 !important; font-size: 15px !important; font-weight: 600; font-style: normal; }
+
+/* ─── ARTIFACT ─── */
+.cs-lesson .cs-artefact { background: #faf9f5 !important; border: 2px dashed #d97757; border-radius: 14px; padding: 22px 26px; margin: 6px 0 22px; }
+.cs-lesson .cs-artefact-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.cs-lesson .cs-artefact-icon-wrap { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #d97757; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cs-lesson .cs-artefact-eyebrow { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 2px; }
+.cs-lesson .cs-artefact-meta { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; color: rgba(20,20,19,0.45) !important; letter-spacing: 0.3px; }
+.cs-lesson .cs-artefact-title { font-family: 'Poppins', Arial, sans-serif !important; font-size: 15px; font-weight: 700; color: #141413 !important; margin-bottom: 8px; line-height: 1.35; }
+.cs-lesson .cs-artefact-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.65; color: rgba(20,20,19,0.70) !important; margin-bottom: 12px; }
+.cs-lesson .cs-artefact-body strong { color: #141413 !important; font-weight: 600; }
+.cs-lesson .cs-artefact-step { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+.cs-lesson .cs-artefact-step:last-child { margin-bottom: 0; }
+.cs-lesson .cs-artefact-num { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; color: #d97757 !important; min-width: 20px; flex-shrink: 0; padding-top: 1px; }
+.cs-lesson .cs-artefact-step-text { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.6; color: rgba(20,20,19,0.65) !important; }
+
+/* ─── PRACTICE ─── */
+.cs-lesson .cs-practice { background: rgba(120,140,93,0.10) !important; border: 1.5px solid rgba(120,140,93,0.35); border-radius: 14px; padding: 18px 22px; display: flex; gap: 14px; align-items: flex-start; margin: 6px 0 22px; }
+.cs-lesson .cs-practice-icon-wrap { width: 32px; height: 32px; border-radius: 8px; background: rgba(120,140,93,0.20) !important; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.cs-lesson .cs-practice-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #788c5d !important; margin-bottom: 4px; }
+.cs-lesson .cs-practice-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.65; color: rgba(20,20,19,0.75) !important; margin: 0; }
+.cs-lesson .cs-practice-body strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── CLOSE ─── */
+.cs-lesson .cs-close { background: #141413 !important; color: #faf9f5 !important; padding: 64px 56px; border-radius: 24px; margin-top: 48px; }
+.cs-lesson .cs-close-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(26px, 3.6vw, 40px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -1px; color: #faf9f5 !important; margin: 0 !important; }
+.cs-lesson .cs-close-h em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-close-rule { width: 40px; height: 3px; background: #d97757; border-radius: 2px; margin: 18px 0 26px; }
+.cs-lesson .cs-close-pull { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: normal; line-height: 1.65; color: rgba(250,249,245,0.70) !important; max-width: 640px; margin: 0 0 32px !important; }
+.cs-lesson .cs-close-pull strong { font-style: italic; color: #faf9f5 !important; font-weight: 600; }
+.cs-lesson .cs-close-next { background: rgba(250,249,245,0.06) !important; border: 1.5px solid rgba(250,249,245,0.12); border-radius: var(--r-lg); padding: 22px 26px; max-width: 620px; }
+.cs-lesson .cs-close-next-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-next-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #faf9f5 !important; line-height: 1.35; margin-bottom: 8px; }
+.cs-lesson .cs-close-next-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.6; color: rgba(250,249,245,0.70) !important; margin: 0; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .cs-lesson .cs-hero { padding: 48px 28px 56px; border-radius: var(--r-md); margin-bottom: 40px; }
+  .cs-lesson .cs-section { margin-bottom: 48px; }
+  .cs-lesson .cs-info-grid { grid-template-columns: 1fr; }
+  .cs-lesson .cs-info-cell:nth-child(2n) { border-right: none; }
+  .cs-lesson .cs-info-cell:nth-child(-n+2) { border-bottom: none; }
+  .cs-lesson .cs-info-cell { border-bottom: 1.5px solid #e8e6dc; border-right: none; }
+  .cs-lesson .cs-info-cell:last-child { border-bottom: none; }
+  .cs-lesson .cs-sort-row { grid-template-columns: 1fr; gap: 8px; }
+  .cs-lesson .cs-sort-row .cs-sort-btn { justify-self: start; }
+  .cs-lesson .cs-close { padding: 48px 28px; border-radius: var(--r-md); }
+}
+@media (max-width: 480px) {
+  .cs-lesson .cs-hero { padding: 36px 20px 44px; }
+  .cs-lesson .cs-hero-lede, .cs-lesson .cs-lede, .cs-lesson .cs-body { font-size: 15.5px; }
+  .cs-lesson .cs-close { padding: 36px 22px; }
+}
+
+
+/* ─── UNIFIED TOPIC NAV (injected) ─── */
+.cs-lesson { min-height: 100vh; }
+
+/* Neutralise hero-mini: keep hero full-size always */
+.cs-lesson .cs-hero { transition: none !important; }
+.cs-lesson .cs-hero.cs-hero-mini {
+  padding: 72px 56px 80px !important;
+  margin-bottom: 56px !important;
+  border-radius: var(--r-lg) !important;
+}
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-eye { margin-bottom: 22px !important; }
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-h1 {
+  font-size: clamp(32px, 4.6vw, 52px) !important;
+  letter-spacing: -1.5px !important;
+  margin: 0 0 22px !important;
+  line-height: 1.08 !important;
+}
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-lede { display: block !important; }
+.cs-lesson .cs-hero.cs-hero-mini .cs-chips { display: flex !important; }
+@media (max-width: 768px) {
+  .cs-lesson .cs-hero.cs-hero-mini { padding: 48px 28px 56px !important; }
+}
+@media (max-width: 480px) {
+  .cs-lesson .cs-hero.cs-hero-mini { padding: 36px 20px 44px !important; }
+}
+
+/* Topic stage */
+
+
+
+/* Scroll-all button */
+
+
+
+
+/* Nav rows and buttons — matched to Course 4.1 */
+@keyframes csPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(217,119,87,0.45); }
+  70%  { box-shadow: 0 0 0 16px rgba(217,119,87,0); }
+  100% { box-shadow: 0 0 0 0 rgba(217,119,87,0); }
+}
+
+
+
+
+
+
+
+
+
+
+
+</style>
+</div>
+<article class="cs-lesson"><!-- HERO --><header class="cs-hero">
+<div class="cs-hero-eye cs-reveal cs-d-1">LESSON 5 OF 7 · DELIVERY METHODOLOGY</div>
+<h1 class="cs-hero-h1 cs-reveal cs-d-2" style="font-family: 'Poppins', Arial, sans-serif !important; font-weight: 800 !important;">Every deployment needs someone <em style="font-family: 'Poppins', Arial, sans-serif !important; font-weight: 800 !important; font-style: normal !important;">whose job is to keep it working.</em></h1>
+<p class="cs-hero-lede cs-reveal cs-d-3">By the end of this lesson, you'll be able to define the champion's role, hand over a CLAUDE.md worth inheriting, and set up a health check that tells you whether the deployment is still alive at 90 days.</p>
+</header><!-- SECTION 1: The Champion's Job -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Role Definition</div>
+<h2 class="cs-h2 cs-reveal">Being a Claude Code champion is a specific role, not a title</h2>
+<p class="cs-lede cs-reveal">A named champion with a clear job description outlasts an enthusiastic team with no ownership. The difference between a deployment that compounds and one that decays is whether someone is actively responsible for it.</p>
+<div class="cs-info-grid cs-reveal">
+<div class="cs-info-cell">
+<div class="cs-info-lbl">What they do</div>
+<div class="cs-info-h">Active maintenance and growth</div>
+<div class="cs-info-b">Maintains and evolves CLAUDE.md files as the codebase and team practices change. Runs weekly office hours or a standing team channel. Onboards new developers. Escalates adoption blockers that need consultant support.</div>
+</div>
+<div class="cs-info-cell">
+<div class="cs-info-lbl">What they don't do</div>
+<div class="cs-info-h">Be the only expert</div>
+<div class="cs-info-b">The champion is not the team's Claude Code help desk. Their job is to build the team's collective capability, not to field every question personally. If they become the sole knowledge holder, the deployment is fragile.</div>
+</div>
+<div class="cs-info-cell">
+<div class="cs-info-lbl">What they need</div>
+<div class="cs-info-h">Documented handoff and escalation path</div>
+<div class="cs-info-b">A populated CLAUDE.md, a custom command catalogue with at least three to five commands, and a clear line to the consultant for issues that exceed their scope. The handoff conversation happens before Day 30, not on it.</div>
+</div>
+<div class="cs-info-cell">
+<div class="cs-info-lbl">What makes a good candidate</div>
+<div class="cs-info-h">Influence plus intrinsic motivation</div>
+<div class="cs-info-b">Senior enough to influence team norms. Technical enough to write CLAUDE.md and evaluate custom commands. Intrinsically motivated, not assigned. The best candidates identify themselves during Phase 2 by engaging deeply without being asked.</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Memory as Infrastructure -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">The Investment That Compounds</div>
+<h2 class="cs-h2 cs-reveal">CLAUDE.md is not documentation. It is institutional memory Claude reads every session.</h2>
+<p class="cs-body cs-reveal">A team that invests 30 minutes a week in evolving their CLAUDE.md files gets compounding returns. Claude's behavior at the start of every session reflects the quality of what the team has written. A generic CLAUDE.md produces a generic Claude. A well-maintained CLAUDE.md encodes the team's conventions, patterns, preferred tools, and domain context, and every developer on the team benefits from every update another developer makes.<br/><br/>Unlike a Salesforce configuration guide that sits in Confluence until someone needs it, CLAUDE.md is active: it shapes Claude's behavior in real time. The champion's job is to treat it as a living artifact, not a one-time deliverable.<br/><br/>The engagement handoff should always include three components in addition to the champion plan: a CLAUDE.md that covers company conventions at the enterprise level, at least one repo-specific CLAUDE.md for the project the pilot cohort worked on, and a custom command catalogue with at least three to five commands documented with frontmatter, parameter descriptions, and example invocations. These are covered in detail in Courses 4 and 5. If the pilot team hasn't built them, that is the work of Phase 3 and the handoff session.</p>
+<div class="cs-principle cs-reveal" style="margin-top: 24px;">
+<div class="cs-principle-h">Handoff principle</div>
+<p class="cs-principle-q">The quality of a deployment 90 days after you leave is determined by <strong>the quality of the CLAUDE.md you hand over.</strong></p>
+</div>
+</section>
+<!-- SORT INTERACTION -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Check your understanding</div>
+<h2 class="cs-h2 cs-reveal">Champion enablement: true or false?</h2>
+<p class="cs-lede cs-reveal">Three statements about champion selection and the role of CLAUDE.md in sustainable deployments.</p>
+<div class="cs-sort-prompt cs-reveal">Activity · True or false? Select an answer for each statement.</div>
+<div class="cs-sort-list cs-reveal" id="csSortList85">
+<div class="cs-sort-row" data-correct="false" data-id="r1-85">
+<div class="cs-sort-statement">"The champion should be the most technically advanced developer on the team."</div>
+<button class="cs-sort-btn" data-pick="true" type="button">True</button> <button class="cs-sort-btn" data-pick="false" type="button">False</button>
+<div class="cs-sort-feedback" id="cs-fb-r1-85">False. Technical fluency matters, but influence and intrinsic motivation matter more. The most technically advanced developer may have unusual workflows that don't generalize to the team. The champion needs to shape team norms, not just be good at the tool personally.</div>
+</div>
+<div class="cs-sort-row" data-correct="false" data-id="r2-85">
+<div class="cs-sort-statement">"CLAUDE.md should be finalized and stable before the engagement ends."</div>
+<button class="cs-sort-btn" data-pick="true" type="button">True</button> <button class="cs-sort-btn" data-pick="false" type="button">False</button>
+<div class="cs-sort-feedback" id="cs-fb-r2-85">False. CLAUDE.md is a living document that should evolve continuously as the team's codebase, practices, and Claude usage patterns develop. "Finalized" is the wrong framing. The handoff should include a CLAUDE.md that is good enough to produce meaningful improvement immediately, plus a clear owner who will evolve it.</div>
+</div>
+<div class="cs-sort-row" data-correct="false" data-id="r3-85">
+<div class="cs-sort-statement">"Custom commands are optional at handoff if the team is small."</div>
+<button class="cs-sort-btn" data-pick="true" type="button">True</button> <button class="cs-sort-btn" data-pick="false" type="button">False</button>
+<div class="cs-sort-feedback" id="cs-fb-r3-85">False. Custom commands encode the team's best Claude Code practices in a reusable form that survives personnel changes. A small team that doesn't invest in commands in the first 30 days typically doesn't build them later, and they lose one of the highest-leverage configuration tools in the stack. Three to five commands is a low bar and should be non-negotiable at handoff.</div>
+</div>
+</div>
+<div class="cs-sort-summary" id="csSortSummary85"><strong>Key point:</strong> The champion role requires influence and motivation, not just technical skill. CLAUDE.md is a living artifact, not a deliverable. Custom commands at handoff are required infrastructure, not a nice-to-have.</div>
+<!-- ARTIFACT (grouped into Check your understanding) -->
+<div class="cs-artefact cs-reveal" style="margin: 50px 0px;">
+<div class="cs-artefact-header">
+<div class="cs-artefact-icon-wrap"> </div>
+<div>
+<div class="cs-artefact-eyebrow">Course artifact · Lesson 5 contribution</div>
+<div class="cs-artefact-meta">Delivery Plan Pack</div>
+</div>
+</div>
+<div class="cs-artefact-title">Delivery Plan Pack: Champion plan section</div>
+<p class="cs-artefact-body">This lesson contributes the <strong>champion plan section</strong>, the final component of the Delivery Plan Pack.</p>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">1.</div>
+<div class="cs-artefact-step-text">Name the champion candidate: role, why they are the right choice (influence, motivation, technical fit). Note if they identified themselves during Phase 2 or were selected.</div>
+</div>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">2.</div>
+<div class="cs-artefact-step-text">List the three artifacts you will hand to the champion at engagement close: CLAUDE.md (enterprise and repo-level), custom command catalogue (minimum three commands), escalation path.</div>
+</div>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">3.</div>
+<div class="cs-artefact-step-text">Write one sentence describing how you will measure champion effectiveness at the 30-day post-engagement check-in. Name the metric or signal you will use.</div>
+</div>
+</div>
+<!-- LESSON CLOSE (grouped) --><footer class="cs-close">
+<div class="cs-close-eye cs-reveal">LESSON 5 OF 7 COMPLETE</div>
+<h2 class="cs-close-h cs-reveal" style="font-family: 'Poppins', Arial, sans-serif !important; font-weight: 800 !important;">You can enable a champion. <em style="font-family: 'Poppins', Arial, sans-serif !important; font-weight: 800 !important; font-style: normal !important;">Now prevent the failure modes.</em></h2>
+<div class="cs-close-rule cs-reveal"> </div>
+<p class="cs-close-pull cs-reveal">A named champion with a documented role, a strong CLAUDE.md, and a custom command catalogue is the difference between a deployment that compounds and one that decays. Your <strong>Delivery Plan Pack</strong> is one lesson away from complete.</p>
+<div class="cs-close-next cs-reveal">
+<div class="cs-close-next-lbl">UP NEXT · LESSON 6</div>
+<div class="cs-close-next-h">Common failure modes and how to preempt them</div>
+<p class="cs-close-next-body">Six failure modes appear consistently across Claude Code deployments. None of them are technical. Lesson 6 covers the pattern and the preemption for each.</p>
+</div>
+</footer></section>
+</article>
+<p>
+<script>
+(function () {
+  var root = document.querySelector('.cs-lesson');
+  if (!root) return;
+
+  var els = root.querySelectorAll('.cs-reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('cs-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('cs-in'); });
+  }
+
+  var sortList = root.querySelector('#csSortList85');
+  if (sortList) {
+    var sortState = {};
+    sortList.querySelectorAll('.cs-sort-row').forEach(function (row) {
+      sortState[row.dataset.id] = null;
+    });
+    sortList.addEventListener('click', function (e) {
+      var btn = e.target.closest('.cs-sort-btn');
+      if (!btn) return;
+      var row = btn.closest('.cs-sort-row');
+      if (!row) return;
+      var id = row.dataset.id;
+      if (sortState[id] !== null) return;
+      var pick = btn.dataset.pick;
+      var correct = row.dataset.correct === pick;
+      sortState[id] = pick;
+      btn.classList.add(correct ? 'cs-correct' : 'cs-wrong');
+      row.querySelectorAll('.cs-sort-btn').forEach(function (b) { b.disabled = true; });
+      if (correct) row.classList.add('cs-answered');
+      var fb = root.querySelector('#cs-fb-' + id);
+      if (fb) fb.classList.add('cs-visible');
+      var allDone = Object.keys(sortState).every(function (k) { return sortState[k] !== null; });
+      if (allDone) {
+        var s = root.querySelector('#csSortSummary85');
+        if (s) s.classList.add('cs-visible');
+      }
+    });
+  }
+
+})();
+</script>
+<script>
+/* ─── SHOW ALL TOPICS (nav removed) ─── */
+(function () {
+  'use strict';
+  var root = document.querySelector('.cs-lesson');
+  if (!root) return;
+  // Keep the hero full size; reveal every block at once in normal flow.
+  var hero = root.querySelector('.cs-hero');
+  if (hero) hero.classList.remove('cs-hero-mini');
+  root.querySelectorAll('.cs-reveal').forEach(function (el) { el.classList.add('cs-in'); });
+}());
+</script>
+</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

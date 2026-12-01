@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducing MCP</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Introducing MCP</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296689">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296689</a>. Videos and external links need internet access.</p>
+
+<p>Model Context Protocol (MCP) is a communication layer that provides Claude with context and tools without requiring you to write a bunch of tedious integration code. Think of it as a way to shift the burden of tool definitions and execution away from your server to specialized MCP servers.</p>
+<p><img src="assets/09_001_Introducing_MCP_01_1749849216723.png"/></p>
+<p>When you first encounter MCP, you'll see diagrams showing the basic architecture: an MCP Client (your server) connecting to MCP Servers that contain tools, prompts, and resources. Each MCP Server acts as an interface to some outside service.</p>
+<h2>The Problem MCP Solves</h2>
+<p>Let's say you're building a chat interface where users can ask Claude about their GitHub data. A user might ask "What open pull requests are there across all my repositories?" To handle this, Claude needs tools to access GitHub's API.</p>
+<p><img src="assets/09_001_Introducing_MCP_03_1749849217761.png"/></p>
+<p>GitHub has massive functionality - repositories, pull requests, issues, projects, and tons more. Without MCP, you'd need to create an incredible number of tool schemas and functions to handle all of GitHub's features.</p>
+<p><img src="assets/09_001_Introducing_MCP_05_1749849218279.png"/></p>
+<p>This means writing, testing, and maintaining all that integration code yourself. That's a lot of effort and ongoing maintenance burden.</p>
+<h2>How MCP Works</h2>
+<p>MCP shifts this burden by moving tool definitions and execution from your server to dedicated MCP servers. Instead of you authoring all those GitHub tools, an MCP Server for GitHub handles it.</p>
+<p><img src="assets/09_001_Introducing_MCP_08_1749849219623.png"/></p>
+<p>The MCP Server wraps up tons of functionality around GitHub and exposes it as a standardized set of tools. Your application connects to this MCP server instead of implementing everything from scratch.</p>
+<h2>MCP Servers Explained</h2>
+<p>MCP Servers provide access to data or functionality implemented by outside services. They act as specialized interfaces that expose tools, prompts, and resources in a standardized way.</p>
+<p><img src="assets/09_001_Introducing_MCP_10_1749849221341.png"/></p>
+<p>In our GitHub example, the MCP Server for GitHub contains tools like <code>get_repos()</code> and connects directly to GitHub's API. Your server communicates with the MCP server, which handles all the GitHub-specific implementation details.</p>
+<h2>Common Questions</h2>
+<h3>Who authors MCP Servers?</h3>
+<p>Anyone can create an MCP server implementation. Often, service providers themselves will make their own official MCP implementations. For example, AWS might release an official MCP server with tools for their various services.</p>
+<h3>How is this different from calling APIs directly?</h3>
+<p>MCP servers provide tool schemas and functions already defined for you. If you want to call an API directly, you'll be authoring those tool definitions on your own. MCP saves you that implementation work.</p>
+<h3>Isn't MCP just the same as tool use?</h3>
+<p>This is a common misconception. MCP servers and tool use are complementary but different concepts. MCP servers provide tool schemas and functions already defined for you, while tool use is about how Claude actually calls those tools. The key difference is who does the work - with MCP, someone else has already implemented the tools for you.</p>
+<p>The benefit is clear: instead of maintaining a complex set of integrations yourself, you can leverage MCP servers that handle the heavy lifting of connecting to external services.</p>
+</body></html>

@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Introduction to projects</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>Introduction to projects</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383393">https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383393</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<style>
+.af-callout { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-figure { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.af-figure img { display: block; width: 100%; height: auto; }
+.af-figure-caption { font-size: 14px; line-height: 1.6; color: #73726C; }
+.af-figure-caption p { margin: 0; }
+.af-callout-title { font-weight: 600; margin: 0; }
+.af-callout-body p { margin: 6px 0 0; }
+.af-widget { border: 1px dashed rgba(20,20,19,0.25); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-widget-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin: 0 0 8px; }
+.af-widget p { margin: 0; }
+.af-qc { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-qc-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin-bottom: 8px; }
+.af-qc-q { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+.af-qc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-qc-opt { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #788C5D; background: #fff; color: #141413; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.af-qc-opt:hover { background: #F0EEE6; }
+.af-qc-opt.correct { background: #788C5D; color: #FAF9F5; border-color: #788C5D; }
+.af-qc-opt.incorrect { background: #fff; color: #9B3D2E; border-color: #9B3D2E; }
+.af-qc-fb { margin-top: 13px; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.af-qc-fb.ok { color: #3D4A33; }
+.af-qc-fb.no { color: #9B3D2E; }
+.af-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.af-tip-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #788C5D; padding-top: 3px; }
+.af-tip-body { flex: 1; min-width: 0; }
+.af-tip-body p { margin: 0; }
+.af-prompt { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; margin: 20px 0; overflow: hidden; }
+.af-prompt-body { padding: 16px 18px; font-size: 15px; line-height: 1.5; }
+.af-prompt-body p { margin: 0 0 8px; }
+.af-prompt-body p:last-child { margin: 0; }
+.af-prompt-foot { display: flex; justify-content: flex-end; border-top: 1px solid rgba(20,20,19,0.10); padding: 10px 18px; }
+.af-prompt-link { font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-prompt-link:hover { text-decoration: underline; }
+.af-prompt-list { list-style: none; margin: 20px 0; padding: 0; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; }
+.af-prompt-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(20,20,19,0.10); }
+.af-prompt-item:first-child { border-top: none; }
+.af-prompt-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; }
+.af-prompt-label { font-weight: 600; color: #141413; }
+.af-prompt-quote { font-style: italic; color: #57564F; }
+.af-prompt-note { display: block; color: #73726C; font-size: 13px; }
+.af-prompt-foot-sp { flex: 1; }
+.af-prompt-chips { display: inline-flex; gap: 6px; }
+.af-prompt-chip { display: inline-flex; align-items: center; border: 1px solid rgba(20,20,19,0.10); border-radius: 8px; background: #FAF9F5; padding: 3px 8px; font-size: 12px; color: #57564F; }
+.af-prompt-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.af-command { display: flex; overflow-x: auto; border-radius: 8px; background: #F0EEE6; padding: 8px 12px; margin: 16px 0; }
+.af-command code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #141413; white-space: pre; background: none; border: 0; padding: 0; }
+.af-downloads { margin: 24px 0; }
+.af-downloads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.af-download { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 0; }
+.af-download-title { margin: 0; font-weight: 600; color: #141413; }
+.af-download-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #57564F; }
+.af-download-link { align-self: flex-start; margin-top: 6px; font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-download-link:hover { text-decoration: underline; }
+.af-roadmap { background: #FAF9F5; border-radius: 12px; padding: 36px 32px 28px; margin: 24px 0; color: #141413; }
+.af-roadmap-title { font-family: Georgia, serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 28px; max-width: 8em; }
+.af-roadmap-steps { display: flex; align-items: flex-start; }
+.af-roadmap-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-roadmap-card { border-radius: 8px; padding: 14px 12px; min-height: 58px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.af-roadmap-card-title { font-family: Georgia, serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: #FAF9F5; }
+.af-roadmap-c1 { background: #6A9BCC; } .af-roadmap-c2 { background: #8FAFC4; } .af-roadmap-c3 { background: #9A9EB0; } .af-roadmap-c4 { background: #C4977A; } .af-roadmap-c5 { background: #D97757; }
+.af-roadmap-desc { display: block; font-size: 12px; line-height: 1.35; color: #73726C; padding: 0 2px; }
+.af-roadmap-arrow { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; padding-top: 20px; color: #7A7870; }
+@media (max-width: 720px) { .af-roadmap-steps { flex-direction: column; align-items: stretch; gap: 16px; } .af-roadmap-arrow { padding-top: 0; width: auto; } .af-roadmap-arrow svg { transform: rotate(90deg); } }
+.af-loop { border: 1px solid rgba(20,20,19,0.10); border-radius: 16px; background: #FAF9F5; padding: 20px; margin: 20px 0; }
+.af-loop-head { margin-bottom: 16px; }
+.af-loop-title { margin: 0 0 6px; font-family: Georgia, serif; font-weight: 600; font-size: 19px; }
+.af-loop-intro { margin: 0; font-size: 13px; color: #73726C; }
+.af-loop-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.af-loop-card { display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,19,0.08); padding: 12px; }
+.af-loop-card.emph { box-shadow: 0 0 0 1px rgba(20,20,19,0.12); }
+.af-loop-card-title { font-size: 14px; font-weight: 600; color: #141413; }
+.af-loop-card-desc { font-size: 13px; color: #73726C; }
+.af-loop-flow { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: stretch; }
+.af-loop-panel { display: flex; flex-direction: column; gap: 6px; border-radius: 10px; padding: 16px; }
+.af-loop-panel.act { background: #E5EDD9; }
+.af-loop-panel.judge { background: #DFE9F5; }
+.af-loop-panel-title { font-family: Georgia, serif; font-weight: 600; font-size: 14px; color: #141413; }
+.af-loop-panel-desc { font-size: 13px; color: #57564F; }
+.af-loop-hub { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-loop-edge { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #73726C; }
+.af-loop-hub-label { display: inline-flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 9999px; background: #fff; border: 1px solid rgba(20,20,19,0.10); font-family: Georgia, serif; font-size: 12px; font-weight: 600; text-align: center; color: #141413; }
+.af-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin: 20px 0; }
+.af-logo { height: 32px; width: auto; }
+@media (min-width: 520px) {
+  .af-loop-cards { grid-template-columns: 1fr 1fr; }
+  .af-loop-flow { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 14 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Explain what projects are and when to use them</li>
+<li>Create a new project with a name, description, and visibility settings</li>
+<li>Add documents and files to your project's knowledge base</li>
+<li>Write effective project instructions to guide Claude's behavior</li>
+<li>Share projects with teammates (for Claude for Work (Team and Enterprise plan) users)</li>
+</ul>
+<h2 id="video">Video</h2>
+<p><a href="https://www.youtube-nocookie.com/embed/GJ5jTgcbRHA">Watch video online</a></p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><strong>Projects are self-contained workspaces</strong> with their own memory, chat histories, knowledge bases, and customized instructions. Think of them as dedicated environments for specific work streams.</li>
+<li><strong>Project knowledge enhances Claude's understanding</strong> by letting you upload relevant documents that Claude references across all chats within that project. No more re-uploading the same files each time.</li>
+<li><strong>Project instructions guide Claude's behavior</strong>ΓÇöyou can specify tone, expertise level, response style, and more. These instructions apply to every conversation within the project.</li>
+<li><strong>Projects scale automatically.</strong> When your knowledge base approaches context limits, Claude switches to searching your project knowledge and pulling in only what's relevant, expanding capacity by up to 10x while maintaining response quality.</li>
+<li><strong>For Claude for Work users, projects enable collaboration.</strong> Share projects with teammates so everyone benefits from the same context, instructions, and accumulated knowledge.</li>
+</ul>
+<h2 id="what-are-projects">What are Projects?</h2>
+<p>Projects are ideal for storing knowledge Claude should reference, organizing related chats around a specific topic or work area, and collaborating with team members who need access to the same shared context.</p>
+<h3 id="when-to-use-projects">When to use Projects</h3>
+<p>Projects are particularly valuable when you're working on something ongoingΓÇönot just a one-off question. Consider creating a project when you have a workflow with:</p>
+<ul>
+<li><strong>Reference materials you'll use repeatedly</strong> (meeting notes, survey results, reports, historical data, etc.)</li>
+<li><strong>Consistent requirements</strong> for how Claude should respond (always use formal language, always cite sources, always follow our template)</li>
+<li><strong>Team collaboration needs</strong> where multiple people should work from the same foundation</li>
+</ul>
+<h2 id="creating-your-first-project">Creating your first project</h2>
+<p>Setting up a project takes just a few minutes. Here's how to get started:</p>
+<h3 id="step-1-set-up-your-project">Step 1: Set up your project</h3>
+<ol>
+<li>Hover over the left sidebar and click "Projects," or navigate directly to claude.ai/projects</li>
+<li>Click "+ New Project" in the upper right corner</li>
+<li>Give your project a descriptive name (e.g., "Q4 Marketing Campaign" or "Product Documentation")</li>
+<li>Add a brief description of what you're working on. While Claude doesn't see this description directly, it helps you and your teammates understand the project's purpose.</li>
+<li>Choose your visibility settings: keep it private or share with your organization (for Claude for Work users)</li>
+</ol>
+<h3 id="step-2-add-project-instructions">Step 2: Add project instructions</h3>
+<p>Project instructions tell Claude how to behave across all conversations in this project. Click on "Instructions" to open the instructions panel.</p>
+<p>Good project instructions typically include:</p>
+<ul>
+<li><strong>Context about what you're working on:</strong> "This project is for creating marketing content for our B2B software product."</li>
+<li><strong>Process instructions:</strong> "First consider a blog structure that will entice this audience, then write the draft."</li>
+<li><strong>Tone and style preferences:</strong> "Use a professional but conversational tone. Avoid jargon when possible."</li>
+<li><strong>Specific requirements:</strong> "Always include a call-to-action at the end of marketing copy."</li>
+</ul>
+<p>Once you've written your instructions, click "Save instructions." These will apply to every chat in this project and work alongside any user preferences and styles you've set.</p>
+<p>You can also use project instructions to automate workflows ΓÇö for example, "When I upload a meeting transcript, create a structured summary using this template." Think of instructions as programming Claude's behavior for this project.</p>
+<h3 id="step-3-build-your-knowledge-base">Step 3: Build your knowledge base</h3>
+<p>Your project's knowledge base is where you upload documents that Claude should reference. You'll find the files menu on the right side of your project's main page.</p>
+<p>Click the "+" button to add content. You can upload various file types including PDF, DOCX, CSV, TXT, HTML, and more. You can also connect to Google Drive to link documents directly.</p>
+<p><strong>What to upload:</strong></p>
+<ul>
+<li>Reference documents (brand guidelines, style guides, templates)</li>
+<li>Background materials (research reports, meeting notes, requirements docs)</li>
+<li>Examples of work you want Claude to emulate</li>
+<li>Technical documentation or specifications</li>
+</ul>
+<div class="af-callout af-callout-tip"><p class="af-callout-title">Pro tip</p><div class="af-callout-body"><p>Name your files descriptively. Claude uses file names to understand and
+retrieve the right information, so "Q4-2024-Brand-Guidelines.pdf" is more
+helpful than "document1.pdf."</p></div></div>
+<h3 id="how-projects-handle-large-knowledge-bases">How projects handle large knowledge bases</h3>
+<p>You might wonder what happens when you upload a lot of content. Projects automatically scale to handle large amounts through a process called Retrieval Augmented Generation (RAG). At a high level, this means that Claude can automatically find and use the most relevant parts of your uploaded documents when answering, without you needing to tell it which file to look at.</p>
+<p>When your project knowledge approaches the context window limit, Claude stops loading everything at once and instead searches your project's files, retrieving only what's relevant to your question. This expands your project's capacity by up to 10x while maintaining response quality.</p>
+<p>You'll see a visual indicator when your project is RAG-enabled, but the experience should feel the sameΓÇöyou can still upload documents, chat with Claude, and get context-aware responses.</p>
+<h2 id="working-within-your-project">Working within your project</h2>
+<p>Once your project is set up, you can start chatting with Claude. Each conversation within the project automatically has access to your knowledge base and follows your project instructions.</p>
+<h2 id="collaboration-features">Collaboration features</h2>
+<p>For users on Claude for Work (Team and Enterprise) plans, projects become even more powerful through collaboration features.</p>
+<h3 id="permission-levels">Permission levels</h3>
+<p>When sharing a project, you can choose from three permission levels:</p>
+<ol>
+<li><strong>Can view:</strong> Members can see project contents, access knowledge, and chatΓÇöbut can't make changes. Think of this as read-only access with discussion rights.</li>
+<li><strong>Can edit:</strong> Members have full collaboration power. They can modify instructions, update knowledge, manage other members, and actively contribute to the project.</li>
+<li><strong>Owner:</strong> Project creators control everything, including who sees the project. They can share with specific people or make projects visible to the entire organization.</li>
+</ol>
+<h3 id="sharing-your-project">Sharing your project</h3>
+<p>To share a project:</p>
+<ul>
+<li>Open the project you want to share</li>
+<li>Click the "Share project" button to the right of the project name</li>
+<li>Add individual members using their name or email, or copy and paste a list of email addresses for bulk sharing (in this case, the project will show up in their "Shared with you" section)</li>
+<li>Or, share with "Everyone at [your organization]" to make your project discoverable within the Team tab</li>
+</ul>
+<p>Team members will receive email notifications when you share a project with them, and they can find shared projects in their "Shared with me" tab.</p>
+<h2 id="example-projects-to-inspire-you">Example projects to inspire you</h2>
+<p>Not sure where to start? Here are some common project types across different functions:</p>
+<ul>
+<li><strong>Q4 product launch:</strong> Upload your product specs, competitive analysis, and messaging brainstorming notes. Claude will have this context top of mind for any inquiry or document draft.</li>
+<li><strong>Research support:</strong> Centralize your competitive review, user research data, and customer feedback. Claude can help you synthesize sources, draft reports, and maintain consistency across recommendations.</li>
+<li><strong>Client account hub:</strong> Keep your client's brand guidelines, past deliverables, and communication history in one place. Set instructions so Claude matches their tone and references their specific context when creating proposals or reports.</li>
+<li><strong>Event planning workspace:</strong> Upload venue contracts, speaker bios, and attendee data. Claude can help generate run-of-show documents, attendee communications, and post-event reports that stay consistent with your event's theme.</li>
+<li><strong>Job description generator:</strong> Gather past job descriptions, team charters, and internal headcount request docs. Work with Claude to draft job descriptions that reflect your team's actual work and culture.</li>
+</ul>
+<h2 id="best-practices-for-projects">Best practices for projects</h2>
+<p>To get the most out of projects:</p>
+<ul>
+<li><strong>Start focused, then expand.</strong> Begin with a specific use case rather than trying to create one project for everything. You can always add more content as you go.</li>
+<li><strong>Keep your knowledge base current.</strong> Outdated documents can lead to outdated responses. Review and update your project knowledge periodically.</li>
+<li><strong>Write clear instructions.</strong> Be specific about what you want. Vague instructions lead to inconsistent results.</li>
+<li><strong>Name your documents descriptively.</strong> (e.g., 'Q4-2025-Sales-Report.pdf' not 'report.pdf') and group related files together. Claude uses filenames and proximity to understand relationships between documents.</li>
+<li><strong>Reference documents by name.</strong> When asking questions, you can mention specific documents to help Claude focus its search: "Based on our Q3 report, what were the top customer concerns?"</li>
+</ul>
+<h2 id="lesson-reflection">Lesson reflection</h2>
+<p>Before moving on, consider:</p>
+<ul>
+<li>What ongoing work could benefit from having a dedicated project with persistent context?</li>
+<li>What documents do you expect you'll be re-uploading or re-explaining to Claude on a regular basis?</li>
+<li>If you're on a team, are there projects that would benefit from shared knowledge and instructions?</li>
+</ul>
+<h2 id="whats-next">What's next</h2>
+<p>In the next lesson, we'll learn about artifacts ΓÇö the designs, decks, documents, and interactive pages Claude builds with you, saved so you can keep editing and sharing them.</p>
+<p>For more information on getting started with projects, visit the <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Anthropic Help Center</a>.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

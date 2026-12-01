@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CLAUDE.md file</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>The CLAUDE.md file</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469795">https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469795</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video">
+<p><p><a href="https://www.youtube-nocookie.com/embed/O0FGCxkHM-U">Online video: The CLAUDE.md file</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="The CLAUDE.md File">
+<p>One of the most useful features in Claude Code is the CLAUDE.md file. It
+gives Claude Code persistent memory about your project.</p>
+<h2 id="the-problem-it-solves">The Problem It Solves</h2>
+<p>When you open Claude Code without a CLAUDE.md file, it starts fresh every time. It has to re-explore your codebase, figure out what dependencies are needed, and understand what features are already implemented. Sometimes it makes assumptions, which makes it harder to steer Claude in the right direction.</p>
+<p>CLAUDE.md solves this. It's a Markdown file you add to the root of your project, and Claude Code reads it automatically every time you start a session. Think of it as an onboarding script for your codebase. The contents of the CLAUDE.md file are appended to your prompt.</p>
+<h2 id="an-example">An Example</h2>
+<p>Here's what a typical CLAUDE.md file looks like:</p>
+<pre><code class="language-markdown"># Project
+
+This is a Next.js 15 app using the App Router, Tailwind, and Drizzle ORM.
+
+# Commands
+- Dev server: `pnpm dev`
+- Run tests: `pnpm test`
+- Lint: `pnpm lint`
+
+# Code Style
+- Use 2-space indentation
+- Prefer named exports
+- All API routes go in app/api/
+- Use server actions instead of API routes where possible
+</code></pre>
+<p>It's straightforward. Now if you ask Claude Code to create a React component, it already knows to use Tailwind for styling and to follow your code conventions.</p>
+<p><img alt="A CLAUDE.md file open in VS Code showing project info, commands, and code style rules" loading="lazy" src="assets/3bc0b82a5595e143f7c169346d9cca4e578013befa12eeb71963851299cb097b.jpg"/></p>
+<h2 id="claudemd-is-for-teams">CLAUDE.md is for Teams</h2>
+<p>You can (and should) commit your CLAUDE.md to version control so your team benefits from it. There's actually a hierarchy of memory files depending on who they're for:</p>
+<ul>
+<li>
+<p><strong>Project-level CLAUDE.md</strong> lives in the root directory of your project. Shared with the team.</p>
+</li>
+<li>
+<p><strong>User-level CLAUDE.md</strong> lives in your configuration folder. This one is just for you and applies across all your projects. Put your personal preferences here.</p>
+</li>
+</ul>
+<h2 id="tips">Tips</h2>
+<p><strong>Save corrections to memory.</strong> If you find yourself correcting Claude repeatedly — like telling it to always use server actions instead of API routes — explicitly ask Claude to save that rule to memory. Next time you open the project, it'll know.</p>
+<p><img alt="Asking Claude to save a rule to the CLAUDE.md file — always use server actions instead of API routes" loading="lazy" src="assets/aa738f148200bde3fe73a9c6457da77f035577f249bc0dc74149c1b91b0328ae.jpg"/></p>
+<p><strong>Reference project docs.</strong> If you have documentation in your project that you want Claude to reference, use the <code>@</code> symbol with the file path:</p>
+<pre><code class="language-markdown">## README.md
+
+Please read if you need more info: @README.md
+</code></pre>
+<p><strong>Start without one.</strong> We recommend starting a project without a CLAUDE.md file so you can see where you constantly have to course-correct the model. This keeps your CLAUDE.md compact and focused on only the necessary information. When you're ready, run <code>/init</code> to have Claude generate one for you.</p>
+<h2 id="recap">Recap</h2>
+<p>The difference between a frustrating Claude Code session and a productive one often comes down to context — and the CLAUDE.md file is how you provide that context. Start with your stack, your preferences, and your commands, then build from there as you go.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

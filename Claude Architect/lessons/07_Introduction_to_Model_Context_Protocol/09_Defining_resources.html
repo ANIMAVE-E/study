@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defining resources</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Defining resources</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296699">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296699</a>. Videos and external links need internet access.</p>
+
+<p>Resources in MCP servers allow you to expose data to clients, similar to GET request handlers in a typical HTTP server. They're perfect for scenarios where you need to fetch information rather than perform actions.</p>
+<h2>Understanding Resources Through an Example</h2>
+<p>Let's say you want to build a document mention feature where users can type <code>@document_name</code> to reference files. This requires two operations:</p>
+<ul>
+<li>Getting a list of all available documents (for autocomplete)</li>
+<li>Fetching the contents of a specific document (when mentioned)</li>
+</ul>
+<p><img src="assets/09_007_Defining_Resources_01_1749849287240.png"/></p>
+<p>When a user mentions a document, your system automatically injects the document's contents into the prompt sent to Claude, eliminating the need for Claude to use tools to fetch the information.</p>
+<p><img src="assets/09_007_Defining_Resources_02_1749849287776.png"/></p>
+<h2>How Resources Work</h2>
+<p>Resources follow a request-response pattern. When your client needs data, it sends a <code>ReadResourceRequest</code> with a URI to identify which resource it wants. The MCP server processes this request and returns the data in a <code>ReadResourceResult</code>.</p>
+<p><img src="assets/09_007_Defining_Resources_05_1749849288268.png"/></p>
+<p>The flow looks like this: your code requests a resource from the MCP client, which forwards the request to the MCP server. The server processes the URI, runs the appropriate function, and returns the result.</p>
+<p><img src="assets/09_007_Defining_Resources_06_1749849288783.png"/></p>
+<h2>Types of Resources</h2>
+<p>There are two types of resources:</p>
+<h3>Direct Resources</h3>
+<p>Direct resources have static URIs that never change. They're perfect for operations that don't need parameters.</p>
+<pre><code>@mcp.resource(
+    "docs://documents",
+    mime_type="application/json"
+)
+def list_docs() -&gt; list[str]:
+    return list(docs.keys())</code></pre>
+<h3>Templated Resources</h3>
+<p>Templated resources include parameters in their URIs. The Python SDK automatically parses these parameters and passes them as keyword arguments to your function.</p>
+<pre><code>@mcp.resource(
+    "docs://documents/{doc_id}",
+    mime_type="text/plain"
+)
+def fetch_doc(doc_id: str) -&gt; str:
+    if doc_id not in docs:
+        raise ValueError(f"Doc with id {doc_id} not found")
+    return docs[doc_id]</code></pre>
+<p><img src="assets/09_007_Defining_Resources_07_1749849289476.png"/></p>
+<h2>Implementation Details</h2>
+<p>Resources can return any type of data - strings, JSON, binary data, etc. Use the <code>mime_type</code> parameter to give clients a hint about what kind of data you're returning:</p>
+<ul>
+<li><code>"application/json"</code> for structured data</li>
+<li><code>"text/plain"</code> for plain text</li>
+<li><code>"application/pdf"</code> for binary files</li>
+</ul>
+<p>The MCP Python SDK automatically serializes your return values. You don't need to manually convert objects to JSON strings - just return the data structure and let the SDK handle serialization.</p>
+<h2>Testing Your Resources</h2>
+<p>You can test resources using the MCP Inspector. Start your server with:</p>
+<pre><code>uv run mcp dev mcp_server.py</code></pre>
+<p>Then connect to the inspector in your browser. You'll see two sections:</p>
+<ul>
+<li><strong>Resources</strong> - Lists your direct/static resources</li>
+<li><strong>Resource Templates</strong> - Lists your templated resources</li>
+</ul>
+<p><img src="assets/09_007_Defining_Resources_18_1749849290021.png"/></p>
+<p>Click on any resource to test it. For templated resources, you'll need to provide values for the parameters. The inspector shows you the exact response structure your client will receive, including the MIME type and serialized data.</p>
+<p>Resources provide a clean way to expose read-only data from your MCP server, making it easy for clients to fetch information without the complexity of tool calls.</p>
+</body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Claude Code works</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>How Claude Code works</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469789">https://anthropic-partners.skilljar.com/path/claude-architect/claude-code-101/469789</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video">
+<p><p><a href="https://www.youtube-nocookie.com/embed/6bs5b4FltCU">Online video: How Claude Code works</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="How Claude Code Works">
+<p>Claude Code is different from typical chat applications. Understanding how
+it works under the hood will help you use it more effectively.</p>
+<h2 id="the-agentic-loop">The Agentic Loop</h2>
+<p>Claude Code is best explained through the <strong>agentic loop</strong>:</p>
+<ol>
+<li>You enter a prompt into Claude Code.</li>
+<li>Claude gathers the context it needs by interacting with the model, which returns text or a tool call that Claude Code can execute.</li>
+<li>It takes action — for example, editing a file or running a command.</li>
+<li>It verifies the results and determines whether they achieve what your prompt set out to do.</li>
+<li>If they do, Claude finishes and waits for the next prompt. If they don't, it loops back and tries again until the results are complete and verifiable.</li>
+</ol>
+<p>Throughout this loop, you can add context, interrupt, or steer the model to help guide it toward your goal.</p>
+<p><img alt="Diagram of the agentic loop: Your prompt flows into the loop of Gather context, Take action, and Verify results, with the ability to interrupt, steer, or add context at any point" loading="lazy" src="assets/141ad1329bacde1d351f9078f8b1aeafecea0340c110721031060f1b11ec46a1.jpg"/></p>
+<h2 id="context">Context</h2>
+<p>Claude has a <strong>context window</strong> that determines how much of your conversation, file contents, command outputs, and more it can store and reference. Once you reach that limit, Claude Code compacts your conversation — automatically determining what it can remove or summarize to bring the context window back down to a usable size.</p>
+<h2 id="tools">Tools</h2>
+<p>Tools are the backbone of how agents work. Most AI assistants simply take text in and return text out. Tools let Claude Code determine <em>when</em> to execute code to get closer to completing a task. This could be a file-reading tool, a web search tool, or any number of other capabilities. Claude Code uses semantic understanding to determine when to call a tool and how to use the output.</p>
+<h2 id="permissions">Permissions</h2>
+<p>Claude Code has several permission modes:</p>
+<ul>
+<li><strong>Manual:</strong> Claude asks for explicit permission before editing a file or running a shell command.</li>
+<li><strong>Auto-accept:</strong> Files are edited without asking, and common filesystem commands like <code>mkdir</code>, <code>mv</code>, and <code>rm</code> run without asking too. Other commands still require approval.</li>
+<li><strong>Plan mode:</strong> Claude reads files and runs shell commands to explore, without editing your source files, and compiles a plan of action before starting any work.</li>
+<li><strong>Auto mode:</strong> Claude works without routine permission prompts while a classifier checks most actions in the background, targeted at blocking actions that are irreversible, destructive, or aimed outside your environment. When something is blocked, Claude usually finds a safer approach or asks you for the go-ahead.</li>
+</ul>
+<p>Which mode a new session starts in depends on your Claude Code version and settings.</p>
+<p><img alt="Claude Code asking for permission before running a bash command" loading="lazy" src="assets/8d2d1170d15c7ba9eed77d9ec83eec23486de420931ab4901a67b771f9cbb4b7.jpg"/></p>
+<p>All of this can be configured in your settings file. Be cautious when skipping permissions — giving Claude Code free rein to run commands means a mistake could be harder to catch before it happens.</p>
+<h2 id="recap">Recap</h2>
+<p>Claude Code combines several agentic concepts: an agentic loop, a managed context window, tools, and configurable permissions — all inside your terminal. It can read your codebase, take action, and verify its own work. That's what makes it fundamentally different from a chat window.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

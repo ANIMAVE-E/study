@@ -1,0 +1,26 @@
+[
+  {
+    "lesson": "What Claude Code is and how it behaves in a codebase",
+    "status": "saved",
+    "text_chars": 32457,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Claude family model selection and tradeoffs",
+    "status": "saved",
+    "text_chars": 30558,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Platform options at a glance: Enterprise, API, deployment paths",
+    "status": "saved",
+    "text_chars": 38501,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  }
+]

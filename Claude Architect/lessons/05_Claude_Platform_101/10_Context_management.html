@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context management</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Context management</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486261">https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486261</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video"><h3 class="sjwc-section-title">Video</h3>
+<p><p><a href="https://www.youtube-nocookie.com/embed/jZQ6b_vVHRc">Online video: Context management</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Context management"><h3 class="sjwc-section-title">Context management</h3>
+<p>Every request you send Claude has a <strong>context window</strong>. A million tokens
+sounds like a lot, but it runs out faster than you think once you're
+shipping a real agent. That's where <strong>context management</strong> comes in: it's
+how you stay inside the window without losing what matters.</p>
+<h2 id="what-counts-as-context">What counts as context</h2>
+<p>Context is <strong>everything Claude sees on a given turn</strong>:</p>
+<ul>
+<li>The system prompt</li>
+<li>The message history</li>
+<li>Tool definitions and tool results</li>
+<li>Attached files and skills</li>
+<li>Thinking blocks</li>
+</ul>
+<p><img alt="Diagram of the five components of context: system prompt, message history, tools, files and skills, and thinking blocks" loading="lazy" src="assets/0223d85fc703611c0aa3e8bfc1a1d8b6c33b87ba4708d716c89a26487c94f836.png"/></p>
+<p>It's the input to every single API call. You pay for it on the way in, and you pay for it on the way out. And once the window is full, the request fails.</p>
+<p>So the goal isn't to fit everything in. The goal is to <strong>fit the right things in</strong>.</p>
+<p>Anthropic publishes <strong>four patterns</strong> for managing context in long-running agents. Three are first-class API features, and one is a design pattern.</p>
+<p><img alt="Diagram of the four patterns for managing context: just-in-time context, compaction, caching, and memory" loading="lazy" src="assets/aa9eae1644eab04cb5954503b69a4622a7a21bb6af326f3c4ca0d9aaea86d849.png"/></p>
+<h2 id="pattern-1-just-in-time-context">Pattern 1: Just-in-time context</h2>
+<p>Don't load everything upfront. Load what the agent needs <em>now</em>, and let it pull more in via tools when it asks.</p>
+<p>Think of a compliance review agent. It doesn't get the entire building code book stuffed into its system prompt — it calls a <code>lookup_building_code</code> tool when it needs a specific section. This is the design pattern of the four: nothing special in the API, just a deliberate choice about what you load and when.</p>
+<h2 id="pattern-2-server-side-compaction">Pattern 2: Server-side compaction</h2>
+<p>When a conversation runs long, Anthropic's <strong>server-side compaction</strong> summarizes old turns into a single block. You opt in by adding a <code>context_management</code> key to your request, holding an edit with a type:</p>
+<pre class="language-python" tabindex="0"><code class="language-python">response <span class="token operator">=</span> client<span class="token punctuation">.</span>beta<span class="token punctuation">.</span>messages<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    betas<span class="token operator">=</span><span class="token punctuation">[</span><span class="token string">"compact-2026-01-12"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    model<span class="token operator">=</span><span class="token string">"claude-opus-5"</span><span class="token punctuation">,</span>
+    max_tokens<span class="token operator">=</span><span class="token number">1024</span><span class="token punctuation">,</span>
+    context_management<span class="token operator">=</span><span class="token punctuation">{</span>
+        <span class="token string">"edits"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>
+            <span class="token punctuation">{</span><span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"compact_20260112"</span><span class="token punctuation">}</span>
+        <span class="token punctuation">]</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    messages<span class="token operator">=</span>messages<span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+<p>The API auto-summarizes when the input crosses the trigger threshold. You don't have to track conversation length yourself.</p>
+<h2 id="pattern-3-prompt-caching">Pattern 3: Prompt caching</h2>
+<p><strong>Prompt caching</strong> lets you mark the stable parts of a request — the system prompt, the tool definitions, a long document — and reuse them across calls at a fraction of the cost.</p>
+<p>The math matters more than it looks. If your system prompt is 4,000 tokens and you call it 100 times an hour, caching is the difference between a usable bill and a phone call from finance.</p>
+<h2 id="pattern-4-the-memory-tool">Pattern 4: The memory tool</h2>
+<p>Some context needs to survive <em>across sessions</em>: user preferences, the agent's running notes, what was decided last week. The recommended primitive for this is the <strong>memory tool</strong>.</p>
+<p>Here's how it works:</p>
+<ul>
+<li>Claude reads and writes to a memory directory via tool calls.</li>
+<li>You implement the storage backend client-side — a file system, a database, an encrypted store, whatever you want.</li>
+<li>Anthropic auto-injects a system instruction telling Claude to check the memory directory before starting work.</li>
+</ul>
+<p><img alt="A memory directory viewed in the browser, with folders for incidents and saas-pricing and a saved incident note from a previous session" loading="lazy" src="assets/151cfe356d66b03d1e13d1f02081c2bcf76d0ab15bb144209018db18b3bc71b8.png"/></p>
+<h2 id="layering-the-patterns">Layering the patterns</h2>
+<p>In a production app, you'll usually layer all four at once. The compliance review agent caches its system prompt and tool definitions, and pulls building code sections in just in time via <code>lookup_building_code</code>.</p>
+<p>Each pattern handles a different failure mode: <strong>cost</strong>, <strong>window size</strong>, <strong>statelessness</strong>. Pick the ones that match what's breaking for you.</p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li>Context is everything Claude sees on a turn — and it isn't free or infinite. Once the window fills, the request fails.</li>
+<li><strong>Just-in-time context</strong>: load what's needed now, let tools pull in the rest. This is the design pattern of the four.</li>
+<li><strong>Server-side compaction</strong>: add a <code>context_management</code> key, and the API summarizes old turns automatically when input crosses the trigger threshold.</li>
+<li><strong>Prompt caching</strong>: mark stable parts of the request and reuse them across calls at a fraction of the cost.</li>
+<li><strong>The memory tool</strong>: Claude reads and writes a memory directory via tool calls; you own the storage backend, so context survives across sessions.</li>
+<li>Four patterns, one goal. Wire them up by hand, or use Claude managed agents, which ship with caching and compaction on by default.</li>
+</ul>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

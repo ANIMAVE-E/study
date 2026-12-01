@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use case identification and qualification</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Use case identification and qualification</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/delivery-methodology/486625">https://anthropic-partners.skilljar.com/path/claude-architect/delivery-methodology/486625</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<div>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+.cs-lesson {
+  color-scheme: light !important;
+  --ink: #141413; --cream: #faf9f5; --warm: #f2efe8; --sand: #e8e6dc; --stone: #b0aea5;
+  --rust: #d97757; --blue: #6a9bcc; --sage: #788c5d;
+  --ink-80: rgba(20,20,19,0.80); --ink-65: rgba(20,20,19,0.65); --ink-55: rgba(20,20,19,0.55);
+  --ink-30: rgba(20,20,19,0.30); --ink-10: rgba(20,20,19,0.10);
+  --on-dark: #faf9f5; --on-dark-70: rgba(250,249,245,0.70); --on-dark-40: rgba(250,249,245,0.40);
+  --on-dark-12: rgba(250,249,245,0.12); --on-dark-06: rgba(250,249,245,0.06);
+  --rust-15: rgba(217,119,87,0.15); --rust-30: rgba(217,119,87,0.30);
+  --r-md: 14px; --r-lg: 24px; --r-full: 9999px;
+  --border: 1.5px solid var(--sand); --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: 'Poppins', Arial, sans-serif !important;
+  color: #141413 !important; background: #faf9f5 !important;
+  line-height: 1.5; -webkit-font-smoothing: antialiased; max-width: 100%;
+  min-height: 100vh;
+}
+html, body { background: #faf9f5 !important; margin: 0 !important; }
+.cs-lesson *, .cs-lesson *::before, .cs-lesson *::after { box-sizing: border-box; }
+.cs-lesson p { margin: 0; }
+@keyframes csFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.cs-lesson .cs-reveal { opacity: 0; }
+.cs-lesson .cs-reveal.cs-in { animation: csFadeUp 0.7s var(--ease-out) both; }
+.cs-lesson .cs-d-1 { animation-delay: 0.05s; }
+.cs-lesson .cs-d-2 { animation-delay: 0.15s; }
+.cs-lesson .cs-d-3 { animation-delay: 0.27s; }
+
+
+/* HERO */
+.cs-lesson .cs-hero { background: #141413 !important; color: #faf9f5 !important; padding: 72px 56px 80px; border-radius: var(--r-lg); margin-bottom: 56px; transition: padding 0.45s var(--ease-out), margin-bottom 0.45s var(--ease-out), border-radius 0.45s var(--ease-out); }
+.cs-lesson .cs-hero-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-eye { margin-bottom: 8px; }
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-h1 { font-size: 19px !important; letter-spacing: -0.4px; margin: 0 !important; line-height: 1.25 !important; }
+.cs-lesson .cs-hero.cs-hero-mini .cs-hero-lede, .cs-lesson .cs-hero.cs-hero-mini .cs-chips { display: none; }
+.cs-lesson .cs-hero-eye::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-hero-h1 { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(32px, 4.6vw, 52px) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -1.5px; color: #faf9f5 !important; margin: 0 0 22px !important; transition: font-size 0.45s var(--ease-out), letter-spacing 0.45s var(--ease-out); }
+.cs-lesson .cs-hero-h1 em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-hero-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17.5px; line-height: 1.7; color: rgba(250,249,245,0.70) !important; max-width: 620px; margin-bottom: 36px; }
+
+
+
+
+/* SECTION SHELL */
+.cs-lesson .cs-section { margin-bottom: 64px; }
+.cs-lesson .cs-section:last-child { margin-bottom: 0; }
+.cs-lesson .cs-eyebrow { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.cs-lesson .cs-eyebrow::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-h2 { margin: 0 0 18px !important; }
+.cs-lesson .cs-h2 em { font-style: normal !important; font-family: inherit !important; font-weight: inherit !important; font-size: inherit !important; color: inherit !important; }
+.cs-lesson .cs-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17px; line-height: 1.7; color: rgba(20,20,19,0.65) !important; max-width: 700px; margin: 0 0 22px; }
+.cs-lesson .cs-body { font-family: 'Lora', Georgia, serif !important; font-size: 16px; line-height: 1.75; color: rgba(20,20,19,0.80) !important; max-width: 720px; margin: 0; }
+.cs-lesson .cs-body strong { color: #141413 !important; font-weight: 600; }
+
+/* PRINCIPLE CALLOUT */
+.cs-lesson .cs-principle { background: rgba(217,119,87,0.08) !important; border: 1.5px solid rgba(217,119,87,0.30); border-radius: 14px; padding: 18px 22px; margin-top: 16px; }
+.cs-lesson .cs-principle-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 6px; }
+.cs-lesson .cs-principle-q { font-family: 'Lora', Georgia, serif !important; font-size: 15px; line-height: 1.65; color: rgba(20,20,19,0.75) !important; margin: 0; }
+.cs-lesson .cs-principle-q strong { color: #141413 !important; font-weight: 600; }
+
+/* PILLARS (3-CARD) */
+.cs-lesson .cs-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: var(--border); border-radius: var(--r-md); overflow: hidden; background: #f2efe8 !important; margin-top: 8px; }
+.cs-lesson .cs-pillar { padding: 28px 26px; border-right: var(--border); background: transparent; }
+.cs-lesson .cs-pillar:last-child { border-right: none; }
+.cs-lesson .cs-pillar-num { font-family: 'Lora', Georgia, serif !important; font-size: 30px; font-weight: 600; color: #d97757 !important; line-height: 1; margin-bottom: 14px; }
+.cs-lesson .cs-pillar-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 14px; font-weight: 700; color: #141413 !important; margin-bottom: 10px; line-height: 1.3; }
+.cs-lesson .cs-pillar-b { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.6; color: rgba(20,20,19,0.65) !important; }
+
+/* FIT CARDS */
+.cs-lesson .cs-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+.cs-lesson .cs-fit-card { border: var(--border); border-radius: var(--r-md); padding: 26px 24px; background: #f2efe8 !important; color: #141413 !important; }
+.cs-lesson .cs-fit-card.cs-accent { background: #141413 !important; color: #faf9f5 !important; border-color: #141413; }
+.cs-lesson .cs-fit-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(20,20,19,0.55) !important; margin-bottom: 14px; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-lbl { color: rgba(250,249,245,0.40) !important; }
+.cs-lesson .cs-fit-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 17px; font-weight: 700; color: #141413 !important; margin-bottom: 10px; line-height: 1.3; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-h { color: #faf9f5 !important; }
+.cs-lesson .cs-fit-b { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-b { color: rgba(250,249,245,0.70) !important; }
+
+/* FLOW DIAGRAM */
+
+
+
+
+
+
+
+
+
+
+/* ANATOMY GRID */
+
+
+
+
+
+
+
+
+/* ARTIFACT BLOCK */
+.cs-lesson .cs-artefact { background: #faf9f5 !important; border: 2px dashed #d97757; border-radius: 14px; padding: 22px 26px; margin: 6px 0 34px; }
+.cs-lesson .cs-artefact-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.cs-lesson .cs-artefact-header > div:last-child { flex: 1; min-width: 0; }
+.cs-lesson .cs-artefact-icon-wrap { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #d97757; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cs-lesson .cs-artefact-eyebrow { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; line-height: 1.5; margin-bottom: 5px; }
+.cs-lesson .cs-artefact-meta { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; color: rgba(20,20,19,0.45) !important; letter-spacing: 0.3px; }
+.cs-lesson .cs-artefact-title { font-family: 'Poppins', Arial, sans-serif !important; font-size: 15px; font-weight: 700; color: #141413 !important; margin-bottom: 8px; line-height: 1.35; }
+.cs-lesson .cs-artefact-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.65; color: rgba(20,20,19,0.70) !important; margin-bottom: 12px; }
+.cs-lesson .cs-artefact-body strong { color: #141413 !important; font-weight: 600; }
+.cs-lesson .cs-artefact-step { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+.cs-lesson .cs-artefact-step:last-child { margin-bottom: 0; }
+.cs-lesson .cs-artefact-num { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; color: #d97757 !important; min-width: 20px; flex-shrink: 0; padding-top: 1px; }
+.cs-lesson .cs-artefact-step-text { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.6; color: rgba(20,20,19,0.65) !important; }
+
+/* PRACTICE SUGGESTION */
+.cs-lesson .cs-practice { background: rgba(120,140,93,0.10) !important; border: 1.5px solid rgba(120,140,93,0.35); border-radius: 14px; padding: 18px 22px; display: flex; gap: 14px; align-items: flex-start; margin: 6px 0 22px; }
+.cs-lesson .cs-practice-icon-wrap { width: 32px; height: 32px; border-radius: 8px; background: rgba(120,140,93,0.20) !important; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.cs-lesson .cs-practice-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #788c5d !important; margin-bottom: 4px; }
+.cs-lesson .cs-practice-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.65; color: rgba(20,20,19,0.75) !important; margin: 0; }
+.cs-lesson .cs-practice-body strong { color: #141413 !important; font-weight: 600; }
+
+/* TOPIC CAROUSEL NAVIGATION */
+.cs-lesson .cs-topic { display: none; }
+.cs-lesson .cs-topic.cs-open { display: block; }
+@keyframes csExitUp   { from { opacity: 1; transform: translateY(0); }     to { opacity: 0; transform: translateY(-110px); } }
+@keyframes csEnterUp  { from { opacity: 0; transform: translateY(110px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes csExitDown { from { opacity: 1; transform: translateY(0); }     to { opacity: 0; transform: translateY(110px); } }
+@keyframes csEnterDown{ from { opacity: 0; transform: translateY(-110px); } to { opacity: 1; transform: translateY(0); } }
+.cs-lesson .cs-topic.cs-exit-up    { animation: csExitUp 0.38s var(--ease-out) both; }
+.cs-lesson .cs-topic.cs-enter-up   { animation: csEnterUp 0.5s var(--ease-out) both; }
+.cs-lesson .cs-topic.cs-exit-down  { animation: csExitDown 0.38s var(--ease-out) both; }
+.cs-lesson .cs-topic.cs-enter-down { animation: csEnterDown 0.5s var(--ease-out) both; }
+@keyframes csPulse { 0% { box-shadow: 0 0 0 0 rgba(217,119,87,0.45); } 70% { box-shadow: 0 0 0 16px rgba(217,119,87,0); } 100% { box-shadow: 0 0 0 0 rgba(217,119,87,0); } }
+.cs-lesson .cs-topicnav { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 40px 0 64px; }
+
+.cs-lesson .cs-shown-all .cs-topicnav { display: none; }
+
+
+.cs-lesson .cs-nav-btn { width: 58px; height: 58px; border-radius: 50%; background: #d97757 !important; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: csPulse 2.2s var(--ease-out) infinite; transition: transform 0.2s var(--ease-out), background 0.2s; }
+.cs-lesson .cs-nav-btn:hover { transform: translateY(3px); background: #c6613f !important; }
+.cs-lesson .cs-topicnav-up .cs-nav-btn { width: 42px; height: 42px; background: transparent !important; border: 1.5px solid rgba(20,20,19,0.30) !important; animation: none; }
+.cs-lesson .cs-topicnav-up .cs-nav-btn:hover { transform: translateY(-3px); border-color: #141413 !important; background: transparent !important; }
+
+
+
+
+/* SIMULATION CONSOLE */
+@keyframes csBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.25; } }
+.cs-lesson .cs-sim { background: #141413 !important; border-radius: 24px; padding: 0 0 34px; margin-top: 18px; overflow: visible; }
+.cs-lesson .cs-sim-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #d97757 !important; border-radius: 24px 24px 0 0; padding: 16px 28px; }
+.cs-lesson .cs-sim-dot { width: 10px; height: 10px; border-radius: 50%; background: #141413; animation: csBlink 1.4s steps(1) infinite; flex-shrink: 0; }
+.cs-lesson .cs-sim-badge { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #141413 !important; }
+.cs-lesson .cs-sim-title { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(20,20,19,0.70) !important; margin-left: auto; }
+.cs-lesson .cs-sim-sub { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 600; color: rgba(20,20,19,0.55) !important; margin-left: 4px; }
+.cs-lesson .cs-sim-hud { position: sticky; top: 10px; z-index: 6; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: #141413 !important; border: 1.5px solid rgba(250,249,245,0.12); border-radius: 9999px; padding: 12px 22px; margin: 20px 24px 8px; }
+.cs-lesson .cs-scn-meter-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(250,249,245,0.70) !important; white-space: nowrap; }
+.cs-lesson .cs-scn-meter-lbl strong { color: #d97757 !important; }
+.cs-lesson .cs-scn-track { flex: 1; min-width: 90px; height: 6px; background: rgba(250,249,245,0.12); border-radius: 3px; overflow: hidden; }
+.cs-lesson .cs-scn-fill { height: 100%; width: 0%; background: #d97757; border-radius: 3px; transition: width 0.5s var(--ease-out); }
+.cs-lesson .cs-hud-dots { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.cs-lesson .cs-hud-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(250,249,245,0.40); background: transparent; transition: all 0.3s; }
+.cs-lesson .cs-hud-dot.cs-dot-now { border-color: #d97757; animation: csPulse 2.2s var(--ease-out) infinite; }
+.cs-lesson .cs-hud-dot.cs-dot-2 { background: #788c5d !important; border-color: #788c5d; }
+.cs-lesson .cs-hud-dot.cs-dot-1 { background: #d97757 !important; border-color: #d97757; }
+.cs-lesson .cs-hud-dot.cs-dot-0 { background: #b0aea5 !important; border-color: #b0aea5; }
+.cs-lesson .cs-sim-steps { padding: 18px 28px 0; }
+.cs-lesson .cs-scn-step { display: none; grid-template-columns: 46px 1fr; gap: 16px; padding-bottom: 30px; position: relative; }
+.cs-lesson .cs-scn-step.cs-open { display: grid; }
+.cs-lesson .cs-scn-step:not(:last-of-type)::after { content: ''; position: absolute; left: 21px; top: 50px; bottom: -4px; width: 2px; background: linear-gradient(to bottom, rgba(250,249,245,0.25), rgba(250,249,245,0.05)); }
+.cs-lesson .cs-sim-node { width: 44px; height: 44px; border-radius: 50%; border: 2px dashed rgba(250,249,245,0.40); background: #141413; color: rgba(250,249,245,0.70) !important; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', Arial, sans-serif !important; font-size: 13px; font-weight: 700; position: relative; z-index: 2; transition: all 0.3s; }
+.cs-lesson .cs-scn-step.cs-open .cs-sim-node:not(.cs-node-2):not(.cs-node-1):not(.cs-node-0) { border-color: #d97757; border-style: solid; color: #d97757 !important; animation: csPulse 2.2s var(--ease-out) infinite; }
+.cs-lesson .cs-sim-node.cs-node-2 { background: #788c5d !important; border: 2px solid #788c5d; color: #faf9f5 !important; animation: none; }
+.cs-lesson .cs-sim-node.cs-node-1 { background: #d97757 !important; border: 2px solid #d97757; color: #faf9f5 !important; animation: none; }
+.cs-lesson .cs-sim-node.cs-node-0 { background: #b0aea5 !important; border: 2px solid #b0aea5; color: #141413 !important; animation: none; }
+.cs-lesson .cs-decision-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-decision-q { font-family: 'Lora', Georgia, serif !important; font-size: 16.5px; line-height: 1.6; color: #faf9f5 !important; margin-bottom: 16px; max-width: 680px; }
+.cs-lesson .cs-decision-q strong { color: #d97757 !important; font-weight: 600 !important; font-style: normal !important; font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-decision-ctx { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; color: rgba(250,249,245,0.70) !important; margin-bottom: 14px; max-width: 680px; padding: 14px 18px; background: rgba(250,249,245,0.04) !important; border-radius: 10px; border-left: 2px solid rgba(217,119,87,0.40); }
+.cs-lesson .cs-decision-ctx strong { color: #faf9f5 !important; font-weight: 600; }
+.cs-lesson .cs-choice-hint { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 10px; }
+.cs-lesson .cs-choices { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 8px; max-width: 680px; }
+.cs-lesson .cs-choice { display: grid !important; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; background: #faf9f5 !important; border: 1.5px solid rgba(250,249,245,0.30); border-radius: 14px; padding: 16px 18px; cursor: pointer; text-align: left; width: 100%; transition: all 0.25s cubic-bezier(0.25,0.46,0.45,0.94); }
+.cs-lesson .cs-choice:hover:not(.cs-locked) { border-color: #d97757; transform: translateX(6px); box-shadow: 0 4px 18px rgba(0,0,0,0.35); }
+.cs-lesson .cs-c-badge { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #d97757; color: #d97757 !important; background: transparent; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', Arial, sans-serif !important; font-size: 14px; font-weight: 700; flex-shrink: 0; transition: all 0.2s; }
+.cs-lesson .cs-choice:hover:not(.cs-locked) .cs-c-badge { background: #d97757 !important; color: #faf9f5 !important; }
+.cs-lesson .cs-choice .cs-c-label { font-family: 'Poppins', Arial, sans-serif !important; font-size: 13.5px; font-weight: 700; color: #141413 !important; margin-bottom: 4px; }
+.cs-lesson .cs-choice .cs-c-body { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.5; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-c-go { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #d97757 !important; display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: all 0.2s; white-space: nowrap; }
+.cs-lesson .cs-choice:hover:not(.cs-locked) .cs-c-go { opacity: 1; transform: translateX(0); }
+.cs-lesson .cs-choice.cs-locked { cursor: default; }
+.cs-lesson .cs-choice.cs-locked .cs-c-go { display: none; }
+.cs-lesson .cs-choice.cs-locked:not(.cs-best):not(.cs-pickedwrong) { opacity: 0.4; }
+.cs-lesson .cs-choice.cs-best { border-color: #788c5d !important; box-shadow: inset 4px 0 0 #788c5d; }
+.cs-lesson .cs-choice.cs-best .cs-c-badge { background: #788c5d !important; border-color: #788c5d !important; color: #faf9f5 !important; }
+.cs-lesson .cs-choice.cs-pickedwrong { border-color: #d97757 !important; box-shadow: inset 4px 0 0 #d97757; }
+.cs-lesson .cs-feedback { margin-top: 14px; max-width: 680px; border-radius: 14px; font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.35s, max-height 0.35s, padding 0.35s, margin-top 0.35s; padding: 0 22px; }
+.cs-lesson .cs-feedback.cs-visible { opacity: 1; max-height: 420px; padding: 18px 22px; }
+.cs-lesson .cs-feedback.cs-fb-2 { background: rgba(120,140,93,0.18) !important; border: 1.5px solid #788c5d; border-left: 5px solid #788c5d; color: #faf9f5 !important; }
+.cs-lesson .cs-feedback.cs-fb-1 { background: rgba(217,119,87,0.15) !important; border: 1.5px solid #d97757; border-left: 5px solid #d97757; color: #faf9f5 !important; }
+.cs-lesson .cs-feedback.cs-fb-0 { background: rgba(250,249,245,0.06) !important; border: 1.5px solid #b0aea5; border-left: 5px solid #b0aea5; color: rgba(250,249,245,0.80) !important; }
+.cs-lesson .cs-feedback strong { color: #faf9f5 !important; font-weight: 600; font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-scn-pts { display: inline-block; font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px; }
+.cs-lesson .cs-scn-pts.cs-pts-2 { background: #788c5d !important; color: #faf9f5 !important; }
+.cs-lesson .cs-scn-pts.cs-pts-1 { background: #d97757 !important; color: #faf9f5 !important; }
+.cs-lesson .cs-scn-pts.cs-pts-0 { background: #b0aea5 !important; color: #141413 !important; }
+.cs-lesson .cs-scn-score { display: none; margin: 14px 28px 0; padding: 30px 34px; border-radius: 14px; background: rgba(250,249,245,0.06) !important; border: 1.5px solid rgba(250,249,245,0.12); color: #faf9f5 !important; }
+.cs-lesson .cs-scn-score.cs-visible { display: block; }
+.cs-lesson .cs-scn-score-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 12px; }
+.cs-lesson .cs-scn-score-num { font-family: 'Lora', Georgia, serif !important; font-size: 56px; font-weight: 600; line-height: 1; color: #faf9f5 !important; margin-bottom: 6px; }
+.cs-lesson .cs-scn-score-num .cs-scn-denom { font-size: 0.42em; color: rgba(250,249,245,0.40) !important; }
+.cs-lesson .cs-scn-verdict { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #d97757 !important; margin-bottom: 12px; }
+.cs-lesson .cs-scn-trail { display: flex; align-items: center; gap: 0; margin: 6px 0 18px; flex-wrap: wrap; }
+.cs-lesson .cs-trail-node { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', Arial, sans-serif !important; font-size: 13px; font-weight: 700; color: #faf9f5 !important; flex-shrink: 0; }
+.cs-lesson .cs-trail-node.cs-dot-2 { background: #788c5d !important; }
+.cs-lesson .cs-trail-node.cs-dot-1 { background: #d97757 !important; }
+.cs-lesson .cs-trail-node.cs-dot-0 { background: #b0aea5 !important; color: #141413 !important; }
+.cs-lesson .cs-trail-line { width: 34px; height: 2px; background: rgba(250,249,245,0.25); flex-shrink: 0; }
+.cs-lesson .cs-trail-cap { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 8px; }
+.cs-lesson .cs-scn-score-body { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.7; color: rgba(250,249,245,0.70) !important; }
+.cs-lesson .cs-scn-score-body strong { color: #faf9f5 !important; font-weight: 600; }
+.cs-lesson .cs-reset-btn { margin-top: 18px; padding: 9px 18px; font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; border-radius: 9999px; background: transparent !important; color: rgba(250,249,245,0.70) !important; border: 1.5px solid rgba(250,249,245,0.40) !important; cursor: pointer; }
+.cs-lesson .cs-reset-btn:hover { color: #faf9f5 !important; border-color: #faf9f5 !important; }
+
+/* CLOSE BLOCK */
+.cs-lesson .cs-close { background: #141413 !important; color: #faf9f5 !important; padding: 64px 56px; border-radius: 24px; margin-top: 48px; }
+.cs-lesson .cs-close-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(26px, 3.6vw, 40px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -1px; color: #faf9f5 !important; margin: 0 !important; }
+.cs-lesson .cs-close-h em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-close-rule { width: 40px; height: 3px; background: #d97757; border-radius: 2px; margin: 18px 0 26px; }
+.cs-lesson .cs-close-pull { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: normal; line-height: 1.65; color: rgba(250,249,245,0.70) !important; max-width: 640px; margin: 0 0 32px !important; }
+.cs-lesson .cs-close-pull strong { font-style: italic; color: #faf9f5 !important; font-weight: 600; }
+.cs-lesson .cs-close-next { background: rgba(250,249,245,0.06) !important; border: 1.5px solid rgba(250,249,245,0.12); border-radius: var(--r-lg); padding: 22px 26px; max-width: 620px; }
+.cs-lesson .cs-close-next-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-next-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #faf9f5 !important; line-height: 1.35; margin-bottom: 8px; }
+.cs-lesson .cs-close-next-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.6; color: rgba(250,249,245,0.70) !important; margin: 0; }
+
+
+
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .cs-lesson .cs-hero { padding: 48px 28px 56px; border-radius: var(--r-md); margin-bottom: 40px; }
+  .cs-lesson .cs-section { margin-bottom: 48px; }
+  .cs-lesson .cs-pillars { grid-template-columns: 1fr; }
+  .cs-lesson .cs-pillar { border-right: none; border-bottom: var(--border); }
+  .cs-lesson .cs-pillar:last-child { border-bottom: none; }
+  .cs-lesson .cs-fit { grid-template-columns: 1fr; gap: 14px; }
+  .cs-lesson .cs-close { padding: 48px 28px; border-radius: var(--r-md); }
+  .cs-lesson .cs-sim-steps { padding: 18px 18px 0; }
+  .cs-lesson .cs-sim-hud { margin: 16px 14px 8px; padding: 10px 16px; }
+  .cs-lesson .cs-scn-step { grid-template-columns: 36px 1fr; gap: 12px; }
+  .cs-lesson .cs-sim-node { width: 34px; height: 34px; font-size: 11.5px; }
+  .cs-lesson .cs-scn-step:not(:last-of-type)::after { left: 16px; top: 40px; }
+  .cs-lesson .cs-choice { grid-template-columns: 28px 1fr !important; }
+  .cs-lesson .cs-c-badge { width: 28px; height: 28px; font-size: 12px; }
+  .cs-lesson .cs-c-go { display: none; }
+  .cs-lesson .cs-scn-score { margin: 14px 14px 0; padding: 24px 22px; }
+}
+@media (max-width: 480px) {
+  .cs-lesson .cs-hero { padding: 36px 20px 44px; }
+  .cs-lesson .cs-hero-lede, .cs-lesson .cs-lede, .cs-lesson .cs-body { font-size: 15.5px; }
+  .cs-lesson .cs-close { padding: 36px 22px; }
+}
+
+/* ─── CAROUSEL NAV (4.1 parity) ─── */
+.cs-lesson { min-height: 100vh; }
+
+.cs-lesson.cs-shown-all .cs-showall-wrap { display: none; }
+.cs-lesson .cs-initial-nav { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0 0 64px; }
+.cs-lesson .cs-initial-nav .cs-topicnav { margin: 0; }
+.cs-lesson.cs-shown-all .cs-initial-nav { display: none; }
+.cs-lesson.cs-shown-all .cs-topicnav { display: none; }
+
+</style>
+</div>
+<article class="cs-lesson"><header class="cs-hero cs-reveal cs-d-1">
+<div class="cs-hero-eye">LESSON 1 OF 7 · DELIVERY METHODOLOGY</div>
+<h1 class="cs-hero-h1">Not every use case earns <em>a pilot.</em></h1>
+<p class="cs-hero-lede">By the end of this lesson, you'll be able to qualify any use cases that are worth scoping and identify which three engagement patterns consistently produce a defensible ROI story at Day 30.</p>
+</header><!-- TOPIC 1 -->
+<div class="cs-topic cs-open" id="cs-topic-1">
+<section class="cs-section cs-reveal cs-d-2">
+<div class="cs-eyebrow">The Qualification Filter</div>
+<h2 class="cs-h2">Two types of gain. One of them survives a CIO readout.</h2>
+<p class="cs-lede">Before scoping a pilot, you need to know whether the use case produces structural change or marginal improvement. The distinction determines whether your ROI case holds at Day 30.</p>
+<div class="cs-fit">
+<div class="cs-fit-card">
+<div class="cs-fit-lbl">Marginal Gain</div>
+<div class="cs-fit-h">Does the same work faster</div>
+<p class="cs-fit-b">The unit of work doesn’t change. Claude speeds up an existing task, reduces friction, or cuts time on something repetitive. Productivity gains are real but diffuse, and hard to isolate from other factors in a 30-day window. Examples: autocomplete, boilerplate generation, inline documentation. Good for adoption momentum. Difficult to anchor a CIO-level business case to.</p>
+</div>
+<div class="cs-fit-card cs-accent">
+<div class="cs-fit-lbl">Structural Gain</div>
+<div class="cs-fit-h">Changes what work is possible</div>
+<p class="cs-fit-b">The unit of work itself shifts. A task that required a team of four and six weeks now requires two developers and two weeks. The ROI case is measurable before Day 30 and defensible at the readout. Examples: legacy migration at scale, new feature loops with full Claude participation, framework-level modernization. Anchors a renewal conversation.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- TOPIC 2 -->
+<div class="cs-topic cs-open" id="cs-topic-2">
+<section class="cs-section cs-reveal cs-d-2">
+<div class="cs-eyebrow" style="margin: 60px 0px 18px;">Engagement Mode</div>
+<h2 class="cs-h2">Two activation modes. One changes the data you get.</h2>
+<p class="cs-lede">The scope decision happens at engagement entry. Mode 1 is a training-only activation. Mode 2 wraps it in a 30–45 day program.</p>
+<div class="cs-fit">
+<div class="cs-fit-card">
+<div class="cs-fit-lbl">Mode 1</div>
+<div class="cs-fit-h">2-day training activation</div>
+<p class="cs-fit-b">Code 101 and admin setup delivered as a standalone training event. Fast to deploy, minimal setup. Produces adoption signals but not ROI data: there’s no measurement period, no use case owner, and no baselined metrics to close the loop against.</p>
+</div>
+<div class="cs-fit-card cs-accent">
+<div class="cs-fit-lbl">Mode 2</div>
+<div class="cs-fit-h">30-45 day program</div>
+<p class="cs-fit-b">Training plus a structured activation: pre-kickoff setup, use case definition, a midpoint check at Day 20–25, and a closeout readout with champion-presented results. ROI data is available because the measurement infrastructure was built before Day 1.</p>
+</div>
+</div>
+</section>
+<section class="cs-section cs-reveal cs-d-3">
+<div class="cs-eyebrow">Where Claude Code Wins</div>
+<h2 class="cs-h2">Three engagement patterns that consistently produce structural gains</h2>
+<div class="cs-pillars">
+<div class="cs-pillar">
+<div class="cs-pillar-num">01</div>
+<div class="cs-pillar-h">Code modernization</div>
+<p class="cs-pillar-b">Migrate legacy stacks, translate languages, upgrade dependencies across a large codebase. Claude handles the volume; developers handle judgment calls on architecture. The ratio of Claude-assisted commits to total commits is directly measurable.</p>
+</div>
+<div class="cs-pillar">
+<div class="cs-pillar-num">02</div>
+<div class="cs-pillar-h">New feature build</div>
+<p class="cs-pillar-b">Accelerate net-new development through the full feature loop: scaffolding, implementation, tests, review prep. PR cycle time before and after is the core metric. Works best when the feature scope is clear and CLAUDE.md is well-invested.</p>
+</div>
+<div class="cs-pillar">
+<div class="cs-pillar-num">03</div>
+<div class="cs-pillar-h">Code migration</div>
+<p class="cs-pillar-b">Move between frameworks, cloud providers, or architectural patterns. Well-scoped, high-volume, low-ambiguity tasks ideal for agentic delegation. Velocity gain is visible within the first two weeks.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- TOPIC 3 -->
+<div class="cs-topic cs-open" id="cs-topic-3">
+<section class="cs-section cs-reveal cs-d-2">
+<div class="cs-eyebrow" style="margin: 60px 0px 18px;">Does This Use Case Qualify?</div>
+<h2 class="cs-h2">Four criteria that separate a pilot-worthy use case from a wishlist item</h2>
+<p class="cs-lede">Not every use case that sounds promising passes qualification. Run each candidate through these four criteria before committing to a pilot scope. A weak score on any one is a signal to reframe the use case or deprioritize it.</p>
+<div class="cs-body">
+<p><strong>Volume</strong> means the task recurs frequently enough to generate meaningful data in 30 days. A one-off project doesn’t qualify regardless of complexity.</p>
+<br/>
+<p><strong>Complexity</strong> means Claude adds real leverage, not just speed. If a junior developer could do the task in an afternoon, Claude’s contribution is marginal. If it takes a senior engineer three weeks, there’s structural gain available.</p>
+<br/>
+<p><strong>Measurability</strong> means you can capture a baseline before Day 1. If you can’t measure it before the pilot starts, you can’t close the ROI loop at Day 30. This is non-negotiable.</p>
+<br/>
+<p><strong>Developer readiness</strong> means the team is willing to change their workflow, not just try a tool. A pilot where developers use Claude occasionally around their existing habits produces flat metrics. Adoption has to be designed in.</p>
+</div>
+<div class="cs-principle">
+<div class="cs-principle-h">Qualification Rule</div>
+<p class="cs-principle-q">A use case that scores well on complexity but fails on measurability is not a pilot candidate. <strong>It is a risk.</strong></p>
+</div>
+</section>
+</div>
+<!-- TOPIC 4 -->
+<div class="cs-topic cs-open" id="cs-topic-4">
+<section class="cs-section cs-reveal cs-d-2">
+<div class="cs-eyebrow" style="margin: 60px 0px 18px;">Simulation · Make the Call</div>
+<h2 class="cs-h2">The Arvana Technologies Qualification</h2>
+<p class="cs-lede">Arvana Technologies is a mid-market software firm with a 60-developer engineering team. Their CTO wants a Claude Code pilot. Three decisions, up to 6 points.</p>
+<div class="cs-sim">
+<div class="cs-sim-head">
+<div class="cs-sim-dot"> </div>
+<span class="cs-sim-badge">Live Scenario</span> <span class="cs-sim-title">The Arvana Technologies Qualification</span> <span class="cs-sim-sub">3 decisions · 6 pts max</span></div>
+<div class="cs-sim-hud"><span class="cs-scn-meter-lbl">Score  <strong id="csScnPts">0</strong>/6</span>
+<div class="cs-scn-track">
+<div class="cs-scn-fill" id="csScnFill"></div>
+</div>
+<div class="cs-hud-dots">
+<div class="cs-hud-dot cs-dot-now" data-dot="1"> </div>
+<div class="cs-hud-dot" data-dot="2"> </div>
+<div class="cs-hud-dot" data-dot="3"> </div>
+</div>
+</div>
+<div class="cs-sim-steps"><!-- Step 1 -->
+<div class="cs-scn-step cs-open" data-step="1">
+<div class="cs-sim-node">1</div>
+<div>
+<div class="cs-decision-lbl">Decision 1 · Use case selection</div>
+<p class="cs-decision-ctx">Arvana’s engineering lead proposes two use cases. <strong>Option A:</strong> using Claude Code to add unit tests to a codebase that already has 82% coverage. <strong>Option B:</strong> a Java-to-Spring Boot migration the team has been scoping for eight months.</p>
+<p class="cs-decision-q">Which use case qualifies for the pilot?</p>
+<div class="cs-choice-hint">Choose one</div>
+<div class="cs-choices" data-group="scn-1">
+<div class="cs-choice" data-points="0" role="button" tabindex="0">
+<div class="cs-c-badge">A</div>
+<div>
+<div class="cs-c-label">Unit test generation</div>
+<div class="cs-c-body">82% coverage is already high. Claude adds speed, not structural change. No meaningful baseline gap to close.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="2" role="button" tabindex="0">
+<div class="cs-c-badge">B</div>
+<div>
+<div class="cs-c-label">Java-to-Spring Boot migration</div>
+<div class="cs-c-body">High volume, pre-scoped, clear structural change. All four qualification criteria met.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="1" role="button" tabindex="0">
+<div class="cs-c-badge">C</div>
+<div>
+<div class="cs-c-label">Both, run in parallel</div>
+<div class="cs-c-body">The test case dilutes the ROI signal. Mixing structural and marginal use cases in one pilot makes attribution harder at the Day 30 readout.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+</div>
+<div class="cs-feedback" data-feedback="scn-1"> </div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="cs-scn-step" data-step="2">
+<div class="cs-sim-node">2</div>
+<div>
+<div class="cs-decision-lbl">Decision 2 · Baseline capture</div>
+<p class="cs-decision-ctx">The team chooses the migration. Now determine which metric to baseline before Day 1.</p>
+<p class="cs-decision-q">Which baseline metric gives you the most defensible ROI story at Day 30?</p>
+<div class="cs-choice-hint">Choose one</div>
+<div class="cs-choices" data-group="scn-2">
+<div class="cs-choice" data-points="2" role="button" tabindex="0">
+<div class="cs-c-badge">A</div>
+<div>
+<div class="cs-c-label">PR cycle time from ticket-to-merge for migration tasks</div>
+<div class="cs-c-body">Directly measurable before the pilot starts, captures the full Claude-assisted loop, and is visible in existing tooling.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="1" role="button" tabindex="0">
+<div class="cs-c-badge">B</div>
+<div>
+<div class="cs-c-label">Developer hours logged per migration task</div>
+<div class="cs-c-body">Useful but self-reported. Harder to audit and more susceptible to estimation bias than PR data.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="0" role="button" tabindex="0">
+<div class="cs-c-badge">C</div>
+<div>
+<div class="cs-c-label">Lines of code migrated per week</div>
+<div class="cs-c-body">A vanity metric. Claude produces more lines faster, but the line count doesn’t measure quality or completeness of migration work.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+</div>
+<div class="cs-feedback" data-feedback="scn-2"> </div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="cs-scn-step" data-step="3">
+<div class="cs-sim-node">3</div>
+<div>
+<div class="cs-decision-lbl">Decision 3 · Cohort composition</div>
+<p class="cs-decision-ctx">You’re designing the pilot cohort. Arvana has 60 developers. Migration is the work.</p>
+<p class="cs-decision-q">Which cohort design produces the most signal by Day 30?</p>
+<div class="cs-choice-hint">Choose one</div>
+<div class="cs-choices" data-group="scn-3">
+<div class="cs-choice" data-points="2" role="button" tabindex="0">
+<div class="cs-c-badge">A</div>
+<div>
+<div class="cs-c-label">8–10 developers who own the migration backlog</div>
+<div class="cs-c-body">Deep signal from the people doing the real work. Metrics are traceable to actual tasks.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="1" role="button" tabindex="0">
+<div class="cs-c-badge">B</div>
+<div>
+<div class="cs-c-label">20 developers across four different teams</div>
+<div class="cs-c-body">Broader signal but thinner depth. Mixed use cases and varying task types make the ROI story harder to attribute.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+<div class="cs-choice" data-points="0" role="button" tabindex="0">
+<div class="cs-c-badge">C</div>
+<div>
+<div class="cs-c-label">All 60 developers, starting with awareness training</div>
+<div class="cs-c-body">Too broad for a Day 30 readout. No use case ownership, no scoped tasks, no measurable starting point.</div>
+</div>
+<div class="cs-c-go">Select</div>
+</div>
+</div>
+<div class="cs-feedback" data-feedback="scn-3"> </div>
+</div>
+</div>
+</div>
+<!-- end sim-steps --> <!-- Score panel -->
+<div class="cs-scn-score" id="csScnScore">
+<div class="cs-scn-score-h">Qualification Complete</div>
+<div class="cs-scn-score-num"><span id="csScnFinal">0</span><span class="cs-scn-denom">/6</span></div>
+<div class="cs-scn-verdict" id="csScnVerdict"></div>
+<div class="cs-trail-cap">Your decision trail</div>
+<div class="cs-scn-trail" id="csScnTrail"></div>
+<div class="cs-scn-score-body" id="csScnBody"></div>
+<button class="cs-reset-btn" id="csScnReset">Run the scenario again</button></div>
+</div>
+<!-- end sim --> <!-- Artifact -->
+<div class="cs-artefact" style="padding: 22px 26px; margin: 50px 0px;">
+<div class="cs-artefact-header">
+<div class="cs-artefact-icon-wrap"> </div>
+<div>
+<div class="cs-artefact-eyebrow">Course artifact · Lesson 1 contribution</div>
+<div class="cs-artefact-meta">Delivery Plan Pack</div>
+</div>
+</div>
+<div class="cs-artefact-title">Delivery Plan Pack: Qualification section</div>
+<p class="cs-artefact-body">By the end of this course you’ll have a complete <strong>Delivery Plan Pack</strong> covering qualification, pilot design, ROI scorecard, and champion plan. This lesson contributes the <strong>qualification section</strong>.</p>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">1.</div>
+<div class="cs-artefact-step-text">Name the use case in one sentence. State what Claude Code will do in the context of a specific codebase or workflow.</div>
+</div>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">2.</div>
+<div class="cs-artefact-step-text">Label it structural or marginal and explain why in two sentences. Reference the unit of work that changes (or doesn’t).</div>
+</div>
+<div class="cs-artefact-step">
+<div class="cs-artefact-num">3.</div>
+<div class="cs-artefact-step-text">Score it on the four criteria: volume, complexity, measurability, developer readiness. Flag any criterion that is weak and note whether it can be addressed before the pilot starts.</div>
+</div>
+</div>
+<!-- Lesson close -->
+<div class="cs-close cs-reveal cs-d-3">
+<div class="cs-close-eye">LESSON 1 OF 7 COMPLETE</div>
+<h2 class="cs-close-h">You can qualify a use case. <em>Now design the pilot.</em></h2>
+<div class="cs-close-rule"> </div>
+<p class="cs-close-pull">The structural vs. marginal distinction is the first decision in every Claude Code engagement. <strong>Structural gains</strong> produce defensible ROI. Your qualification section is started.</p>
+<div class="cs-close-next">
+<div class="cs-close-next-lbl">Up next · Lesson 2</div>
+<div class="cs-close-next-h">Pilot design: cohort, scope, duration, and success criteria</div>
+<p class="cs-close-next-body">With a qualified use case in hand, the next decision is how to structure a pilot that produces a defensible answer at Day 30, not just a good feeling.</p>
+</div>
+</div>
+</section>
+</div>
+</article>
+<p>
+<script>
+(function () {
+  var root = document.querySelector('.cs-lesson');
+  if (!root) return;
+
+  var els = root.querySelectorAll('.cs-reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('cs-in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('cs-in'); });
+  }
+
+  var navBusy = false;
+  function topicNum(t) { return parseInt(t.id.replace('cs-topic-', ''), 10) || 0; }
+  function goToTopic(n) {
+    if (navBusy) return;
+    var target = root.querySelector('#cs-topic-' + n);
+    if (!target || target.classList.contains('cs-open')) return;
+    var current = root.querySelector('.cs-topic.cs-open');
+    var goingDown = !current || parseInt(n, 10) > topicNum(current);
+    navBusy = true;
+    function showTarget() {
+      var initNavEl = root.querySelector('#cs-initial-nav');
+      if (initNavEl) initNavEl.style.display = 'none';
+      target.classList.add('cs-open', goingDown ? 'cs-enter-up' : 'cs-enter-down');
+      target.querySelectorAll('.cs-reveal').forEach(function (el) { el.classList.add('cs-in'); });
+      target.scrollIntoView({ block: 'start' });
+      setTimeout(function () { target.classList.remove('cs-enter-up', 'cs-enter-down'); navBusy = false; }, 520);
+    }
+    if (current) {
+      current.classList.add(goingDown ? 'cs-exit-up' : 'cs-exit-down');
+      setTimeout(function () { current.classList.remove('cs-open', 'cs-exit-up', 'cs-exit-down'); showTarget(); }, 360);
+    } else { showTarget(); }
+  }
+  root.addEventListener('click', function (e) {
+    var btn = e.target.closest('.cs-nav-btn');
+    if (!btn) return;
+    var nav = btn.closest('.cs-topicnav');
+    if (nav && nav.dataset.go) goToTopic(nav.dataset.go);
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var btn = e.target.closest('.cs-nav-btn');
+    if (!btn) return;
+    e.preventDefault();
+    var nav = btn.closest('.cs-topicnav');
+    if (nav && nav.dataset.go) goToTopic(nav.dataset.go);
+  });
+
+  var showAllBtn = document.getElementById('csShowAll');
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', function () {
+      root.classList.add('cs-shown-all');
+      root.querySelectorAll('.cs-topic').forEach(function (t) {
+        t.classList.add('cs-open');
+        t.querySelectorAll('.cs-reveal').forEach(function (el) { el.classList.add('cs-in'); });
+      });
+      var initNavEl = root.querySelector('#cs-initial-nav');
+      if (initNavEl) initNavEl.style.display = 'none';
+      showAllBtn.parentNode.style.display = 'none';
+    });
+  }
+
+  // SCORED SCENARIO ENGINE
+  var consequences = {
+    'scn-1': {
+      2: '<strong>+2.</strong> The migration is the right call. It scores on all four qualification criteria: volume (eight months of scoped backlog), complexity (senior engineering judgment required), measurability (PR cycle time is trackable from Day 1), and developer readiness (the team has been thinking about this for months).',
+      1: '<strong>+1.</strong> Parallel use cases split the signal. If the migration shows strong ROI and the test coverage shows no improvement, the combined result looks mediocre. Lead with the structural use case.',
+      0: '<strong>+0.</strong> Unit test generation at 82% coverage is a marginal gain. Claude adds speed, not structural change. A CIO readout built on incremental test coverage won\'t drive renewal.'
+    },
+    'scn-2': {
+      2: '<strong>+2.</strong> PR cycle time is auditable, already tracked in your tooling, and captures the complete development loop from start to merge. It\'s the metric most directly tied to Claude\'s contribution.',
+      1: '<strong>+1.</strong> Developer hours work as a corroborating data point but carry reporting bias risk. Pair it with an objective metric like PR cycle time for a more defensible ROI story.',
+      0: '<strong>+0.</strong> Lines of code is a poor ROI signal. Claude generates more code faster, but faster-generated code isn\'t inherently better code. Migration quality and PR velocity are stronger signals.'
+    },
+    'scn-3': {
+      2: '<strong>+2.</strong> A tight cohort working on real migration tasks produces the cleanest signal. These developers have scoped work, familiar patterns, and a clear before/after comparison. The data will hold up at the readout.',
+      1: '<strong>+1.</strong> Twenty developers across four teams will show broader adoption data but thinner ROI attribution. You\'ll have usage stats, not a use-case story. Useful for Phase 2, not for closing the Day 30 loop.',
+      0: '<strong>+0.</strong> Starting with sixty developers in an awareness-only mode produces engagement data, not ROI data. Without scoped use cases and baseline metrics, there is nothing to close at Day 30.'
+    }
+  };
+  var verdicts = [
+    { min: 5, v: 'Pilot-ready', b: 'You know which use cases qualify and why. Your Day 30 readout will have the data to support it.' },
+    { min: 3, v: 'Directionally sound', b: 'You identified the right use case but the design details need tightening. Re-read the measurability and cohort sections before the next scoping call.' },
+    { min: 0, v: 'Review the framework', b: 'Use case selection and pilot design are the first structural decisions of any engagement. A weak start here produces weak data at Day 30.' }
+  ];
+
+  var scnTotal = 0;
+  var scnAnswered = {};
+  var scnPicks = [];
+  var scnSteps = root.querySelectorAll('.cs-scn-step');
+  var ptsEl = root.querySelector('#csScnPts');
+  var fillEl = root.querySelector('#csScnFill');
+
+  function updateMeter() {
+    if (ptsEl) ptsEl.textContent = scnTotal;
+    if (fillEl) fillEl.style.width = (scnTotal / 6 * 100) + '%';
+  }
+  function setHudDot(n, pts) {
+    var dot = root.querySelector('.cs-hud-dot[data-dot="' + n + '"]');
+    if (!dot) return;
+    dot.classList.remove('cs-dot-now');
+    if (pts !== null) dot.classList.add('cs-dot-' + pts);
+    else dot.classList.add('cs-dot-now');
+  }
+  function finishScenario() {
+    var panel = root.querySelector('#csScnScore');
+    if (!panel) return;
+    var finalEl = root.querySelector('#csScnFinal');
+    var verdictEl = root.querySelector('#csScnVerdict');
+    var bodyEl = root.querySelector('#csScnBody');
+    var trailEl = root.querySelector('#csScnTrail');
+    if (finalEl) finalEl.textContent = scnTotal;
+    for (var i = 0; i < verdicts.length; i++) {
+      if (scnTotal >= verdicts[i].min) {
+        if (verdictEl) verdictEl.textContent = verdicts[i].v;
+        if (bodyEl) bodyEl.innerHTML = verdicts[i].b;
+        break;
+      }
+    }
+    if (trailEl) {
+      trailEl.innerHTML = '';
+      scnPicks.forEach(function (p, idx) {
+        if (idx > 0) { var line = document.createElement('div'); line.className = 'cs-trail-line'; trailEl.appendChild(line); }
+        var node = document.createElement('div');
+        node.className = 'cs-trail-node cs-dot-' + p.pts;
+        node.textContent = (idx + 1) + p.letter;
+        node.title = 'Decision ' + (idx + 1) + ': option ' + p.letter + ', +' + p.pts;
+        trailEl.appendChild(node);
+      });
+    }
+    panel.classList.add('cs-visible');
+    setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+  }
+  function handleScnChoice(group, choice) {
+    var groupName = group.dataset.group;
+    if (scnAnswered[groupName]) return;
+    scnAnswered[groupName] = true;
+    var pts = parseInt(choice.dataset.points, 10) || 0;
+    scnTotal += pts;
+    updateMeter();
+    var badgeEl = choice.querySelector('.cs-c-badge');
+    scnPicks.push({ letter: badgeEl ? badgeEl.textContent.trim() : '?', pts: pts });
+    group.querySelectorAll('.cs-choice').forEach(function (b) {
+      b.classList.add('cs-locked');
+      if (b.dataset.points === '2') b.classList.add('cs-best');
+    });
+    if (pts !== 2) choice.classList.add('cs-pickedwrong');
+    var fb = root.querySelector('[data-feedback="' + groupName + '"]');
+    if (fb) {
+      var labels = { 2: 'Strong call', 1: 'Defensible', 0: 'Costly' };
+      var badge = '<span class="cs-scn-pts cs-pts-' + pts + '">' + labels[pts] + ' &middot; +' + pts + '</span><br>';
+      fb.innerHTML = badge + (consequences[groupName] && consequences[groupName][pts] ? consequences[groupName][pts] : '');
+      fb.classList.add('cs-visible', 'cs-fb-' + pts);
+    }
+    var step = group.closest('.cs-scn-step');
+    var stepNum = step ? parseInt(step.dataset.step, 10) : 0;
+    var node = step ? step.querySelector('.cs-sim-node') : null;
+    if (node) { node.classList.add('cs-node-' + pts); node.textContent = '+' + pts; }
+    setHudDot(stepNum, pts);
+    var next = root.querySelector('.cs-scn-step[data-step="' + (stepNum + 1) + '"]');
+    if (next) { setHudDot(stepNum + 1, null); setTimeout(function () { next.classList.add('cs-open'); }, 600); }
+    else { setTimeout(finishScenario, 800); }
+  }
+  root.querySelectorAll('.cs-scn-step .cs-choices').forEach(function (group) {
+    scnAnswered[group.dataset.group] = false;
+    group.addEventListener('click', function (e) {
+      var choice = e.target.closest('.cs-choice'); if (!choice) return; handleScnChoice(group, choice);
+    });
+    group.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var choice = e.target.closest('.cs-choice'); if (!choice) return; e.preventDefault(); handleScnChoice(group, choice);
+    });
+  });
+  var scnReset = root.querySelector('#csScnReset');
+  if (scnReset) {
+    scnReset.addEventListener('click', function () {
+      scnTotal = 0; scnPicks = []; updateMeter();
+      Object.keys(scnAnswered).forEach(function (k) { scnAnswered[k] = false; });
+      root.querySelectorAll('.cs-scn-step .cs-choice').forEach(function (b) { b.classList.remove('cs-locked', 'cs-best', 'cs-pickedwrong'); });
+      root.querySelectorAll('.cs-scn-step .cs-feedback').forEach(function (f) { f.classList.remove('cs-visible', 'cs-fb-2', 'cs-fb-1', 'cs-fb-0'); f.innerHTML = ''; });
+      scnSteps.forEach(function (s) {
+        if (s.dataset.step !== '1') s.classList.remove('cs-open');
+        var node = s.querySelector('.cs-sim-node');
+        if (node) { node.classList.remove('cs-node-2', 'cs-node-1', 'cs-node-0'); node.textContent = s.dataset.step; }
+      });
+      root.querySelectorAll('.cs-hud-dot').forEach(function (d) {
+        d.classList.remove('cs-dot-2', 'cs-dot-1', 'cs-dot-0', 'cs-dot-now');
+        if (d.dataset.dot === '1') d.classList.add('cs-dot-now');
+      });
+      var panel = root.querySelector('#csScnScore');
+      if (panel) panel.classList.remove('cs-visible');
+      var trailEl = root.querySelector('#csScnTrail');
+      if (trailEl) trailEl.innerHTML = '';
+      var first = root.querySelector('.cs-scn-step[data-step="1"]');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+</script>
+</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

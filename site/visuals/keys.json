@@ -1,0 +1,1375 @@
+{
+ "claude-architect": {
+  "title": "Claude Architect",
+  "courses": [
+   {
+    "order": 1,
+    "slug": "01-ai-capabilities-and-limitations",
+    "title": "AI Capabilities and Limitations",
+    "folder": "01_AI_Capabilities_and_Limitations",
+    "lessons": [
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/01-intro-to-ai-capabilities-and-limitations",
+      "title": "Intro to AI Capabilities and Limitations",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/01_Intro_to_AI_Capabilities_and_Limitations.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/02-what-we-mean-by-ai",
+      "title": "What We Mean by AI",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/02_What_We_Mean_by_AI.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/03-how-ai-gets-its-character",
+      "title": "How AI Gets Its Character",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/03_How_AI_Gets_Its_Character.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/04-next-token-prediction",
+      "title": "Next Token Prediction",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/04_Next_Token_Prediction.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/05-try-it-out",
+      "title": "Try it out",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/05_Try_it_out.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/06-knowledge",
+      "title": "Knowledge",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/06_Knowledge.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/07-try-it-out",
+      "title": "Try it out",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/07_Try_it_out.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/08-working-memory",
+      "title": "Working Memory",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/08_Working_Memory.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/09-try-it-out",
+      "title": "Try it out",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/09_Try_it_out.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/10-steerability",
+      "title": "Steerability",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/10_Steerability.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/11-try-it-out",
+      "title": "Try it out",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/11_Try_it_out.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/12-when-properties-collide",
+      "title": "When Properties Collide",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/12_When_Properties_Collide.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/13-next-steps",
+      "title": "Next Steps",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/13_Next_Steps.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/14-course-quiz",
+      "title": "Course Quiz",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/14_Course_Quiz.md"
+     },
+     {
+      "key": "claude-architect/01-ai-capabilities-and-limitations/index",
+      "title": "01 AI Capabilities and Limitations",
+      "md": "Claude Architect/lessons/01_AI_Capabilities_and_Limitations/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "slug": "02-ai-fluency-for-builders",
+    "title": "AI Fluency for Builders",
+    "folder": "02_AI_Fluency_for_Builders",
+    "lessons": [
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/01-welcome-to-ai-fluency-for-builders",
+      "title": "Welcome to AI Fluency for builders",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/01_Welcome_to_AI_Fluency_for_builders.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/02-the-4d-framework",
+      "title": "The 4D Framework",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/02_The_4D_Framework.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/03-ai-capabilities-limitations",
+      "title": "AI capabilities & limitations",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/03_AI_capabilities_limitations.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/04-delegation-the-builder-s-toolkit",
+      "title": "Delegation & the builder's toolkit",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/04_Delegation_the_builder_s_toolkit.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/05-description-building-great-things",
+      "title": "Description & building great things",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/05_Description_building_great_things.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/06-discernment-for-code",
+      "title": "Discernment for code",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/06_Discernment_for_code.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/07-discernment-for-user-experience",
+      "title": "Discernment for user experience",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/07_Discernment_for_user_experience.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/08-stand-behind-what-you-build",
+      "title": "Stand behind what you build",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/08_Stand_behind_what_you_build.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/09-closure-looking-forward",
+      "title": "Closure & looking forward",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/09_Closure_looking_forward.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/10-course-quiz",
+      "title": "Course quiz",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/10_Course_quiz.md"
+     },
+     {
+      "key": "claude-architect/02-ai-fluency-for-builders/index",
+      "title": "02 AI Fluency for Builders",
+      "md": "Claude Architect/lessons/02_AI_Fluency_for_Builders/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "slug": "03-claude-platform-and-model-foundations",
+    "title": "Claude Platform and Model Foundations",
+    "folder": "03_Claude_Platform_and_Model_Foundations",
+    "lessons": [
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/01-overview",
+      "title": "Overview",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/01_Overview.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/02-what-to-expect-from-generative-ai",
+      "title": "What to Expect from Generative AI",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/02_What_to_Expect_from_Generative_AI.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/03-chat-projects-artifacts-research",
+      "title": "Chat, Projects, Artifacts, Research",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/03_Chat_Projects_Artifacts_Research.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/04-a-worked-comparison",
+      "title": "A worked comparison",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/04_A_worked_comparison.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/05-skills-and-code-execution",
+      "title": "Skills and Code Execution",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/05_Skills_and_Code_Execution.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/06-memory",
+      "title": "Memory",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/06_Memory.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/07-a-monthly-report-that-got-faster-and-more-accurate-at-the-same-time",
+      "title": "A monthly report that got faster and more accurate at the same time",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/07_A_monthly_report_that_got_faster_and_more_accurate_at_the_same_time.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/08-checkpoint",
+      "title": "Checkpoint",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/08_Checkpoint.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/09-haiku-sonnet-opus",
+      "title": "Haiku, Sonnet, Opus",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/09_Haiku_Sonnet_Opus.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/10-context-limits-conversation-hygiene-memory-management",
+      "title": "Context Limits, Conversation Hygiene & Memory Management",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/10_Context_Limits_Conversation_Hygiene_Memory_Management.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/11-exercise-pick-the-right-feature-for-the-job",
+      "title": "Exercise · Pick the right feature for the job",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/11_Exercise_Pick_the_right_feature_for_the_job.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/12-module-1-quiz-platform-model-selection",
+      "title": "Module 1 Quiz · Platform & Model Selection",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/12_Module_1_Quiz_Platform_Model_Selection.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/13-five-things-that-hold-across-this-module",
+      "title": "Five things that hold across this module",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/13_Five_things_that_hold_across_this_module.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/14-congrats-you-ve-successfully-completed-this-module",
+      "title": "Congrats! You’ve successfully completed this module.",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/14_Congrats_You_ve_successfully_completed_this_module.md"
+     },
+     {
+      "key": "claude-architect/03-claude-platform-and-model-foundations/index",
+      "title": "Claude Platform & Model Foundations",
+      "md": "Claude Architect/lessons/03_Claude_Platform_and_Model_Foundations/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "slug": "04-choosing-the-right-claude-model",
+    "title": "Choosing the right Claude model",
+    "folder": "04_Choosing_the_right_Claude_model",
+    "lessons": [
+     {
+      "key": "claude-architect/04-choosing-the-right-claude-model/01-choosing-a-claude-model-for-knowledge-workers",
+      "title": "Choosing a Claude model for knowledge workers",
+      "md": "Claude Architect/lessons/04_Choosing_the_right_Claude_model/01_Choosing_a_Claude_model_for_knowledge_workers.md"
+     },
+     {
+      "key": "claude-architect/04-choosing-the-right-claude-model/index",
+      "title": "Choosing the right Claude model",
+      "md": "Claude Architect/lessons/04_Choosing_the_right_Claude_model/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "slug": "05-claude-platform-101",
+    "title": "Claude Platform 101",
+    "folder": "05_Claude_Platform_101",
+    "lessons": [
+     {
+      "key": "claude-architect/05-claude-platform-101/01-what-is-the-claude-platform",
+      "title": "What is the Claude Platform?",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/01_What_is_the_Claude_Platform.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/02-your-first-api-call",
+      "title": "Your first API call",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/02_Your_first_API_call.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/03-choosing-the-right-model",
+      "title": "Choosing the right model",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/03_Choosing_the_right_model.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/04-the-agent-loop-explained",
+      "title": "The agent loop explained",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/04_The_agent_loop_explained.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/05-what-is-tool-use",
+      "title": "What is tool use?",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/05_What_is_tool_use.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/06-what-is-thinking",
+      "title": "What is thinking?",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/06_What_is_thinking.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/07-built-in-tools",
+      "title": "Built-in tools",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/07_Built_in_tools.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/08-skills",
+      "title": "Skills",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/08_Skills.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/09-mcp",
+      "title": "MCP",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/09_MCP.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/10-context-management",
+      "title": "Context management",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/10_Context_management.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/11-what-are-managed-agents",
+      "title": "What are managed agents?",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/11_What_are_managed_agents.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/12-building-your-first-managed-agent",
+      "title": "Building your first managed agent",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/12_Building_your_first_managed_agent.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/13-building-with-claude-code",
+      "title": "Building with Claude Code",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/13_Building_with_Claude_Code.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/14-claude-platform-101-quiz",
+      "title": "Claude Platform 101 Quiz",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/14_Claude_Platform_101_Quiz.md"
+     },
+     {
+      "key": "claude-architect/05-claude-platform-101/index",
+      "title": "05 Claude Platform 101",
+      "md": "Claude Architect/lessons/05_Claude_Platform_101/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "slug": "06-claude-code-101",
+    "title": "Claude Code 101",
+    "folder": "06_Claude_Code_101",
+    "lessons": [
+     {
+      "key": "claude-architect/06-claude-code-101/01-what-is-claude-code",
+      "title": "What is Claude Code?",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/01_What_is_Claude_Code.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/02-how-claude-code-works",
+      "title": "How Claude Code works",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/02_How_Claude_Code_works.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/03-installing-claude-code",
+      "title": "Installing Claude Code",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/03_Installing_Claude_Code.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/04-your-first-prompt",
+      "title": "Your first prompt",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/04_Your_first_prompt.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/05-the-explore-plan-code-commit-workflow",
+      "title": "The explore → plan → code → commit workflow",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/05_The_explore_plan_code_commit_workflow.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/06-context-management",
+      "title": "Context management",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/06_Context_management.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/07-code-review",
+      "title": "Code review",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/07_Code_review.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/08-the-claude-md-file",
+      "title": "The CLAUDE.md file",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/08_The_CLAUDE_md_file.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/09-subagents",
+      "title": "Subagents",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/09_Subagents.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/10-skills",
+      "title": "Skills",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/10_Skills.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/11-mcp",
+      "title": "MCP",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/11_MCP.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/12-hooks",
+      "title": "Hooks",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/12_Hooks.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/13-course-quiz",
+      "title": "Course quiz",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/13_Course_quiz.md"
+     },
+     {
+      "key": "claude-architect/06-claude-code-101/index",
+      "title": "06 Claude Code 101",
+      "md": "Claude Architect/lessons/06_Claude_Code_101/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "slug": "07-introduction-to-model-context-protocol",
+    "title": "Introduction to Model Context Protocol",
+    "folder": "07_Introduction_to_Model_Context_Protocol",
+    "lessons": [
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/01-welcome-to-the-course",
+      "title": "Welcome to the course",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/01_Welcome_to_the_course.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/02-introducing-mcp",
+      "title": "Introducing MCP",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/02_Introducing_MCP.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/03-mcp-clients",
+      "title": "MCP clients",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/03_MCP_clients.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/04-project-setup",
+      "title": "Project setup",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/04_Project_setup.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/05-defining-tools-with-mcp",
+      "title": "Defining tools with MCP",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/05_Defining_tools_with_MCP.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/06-the-server-inspector",
+      "title": "The server inspector",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/06_The_server_inspector.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/07-course-satisfaction-survey",
+      "title": "Course satisfaction survey",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/07_Course_satisfaction_survey.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/08-implementing-a-client",
+      "title": "Implementing a client",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/08_Implementing_a_client.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/09-defining-resources",
+      "title": "Defining resources",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/09_Defining_resources.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/10-accessing-resources",
+      "title": "Accessing resources",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/10_Accessing_resources.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/11-defining-prompts",
+      "title": "Defining prompts",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/11_Defining_prompts.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/12-prompts-in-the-client",
+      "title": "Prompts in the client",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/12_Prompts_in_the_client.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/13-final-assessment-on-mcp",
+      "title": "Final assessment on MCP",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/13_Final_assessment_on_MCP.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/14-mcp-review",
+      "title": "MCP review",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/14_MCP_review.md"
+     },
+     {
+      "key": "claude-architect/07-introduction-to-model-context-protocol/index",
+      "title": "07 Introduction to Model Context Protocol",
+      "md": "Claude Architect/lessons/07_Introduction_to_Model_Context_Protocol/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "slug": "08-introduction-to-subagents",
+    "title": "Introduction to subagents",
+    "folder": "08_Introduction_to_subagents",
+    "lessons": [
+     {
+      "key": "claude-architect/08-introduction-to-subagents/01-what-are-subagents",
+      "title": "What are subagents?",
+      "md": "Claude Architect/lessons/08_Introduction_to_subagents/01_What_are_subagents.md"
+     },
+     {
+      "key": "claude-architect/08-introduction-to-subagents/02-creating-a-subagent",
+      "title": "Creating a subagent",
+      "md": "Claude Architect/lessons/08_Introduction_to_subagents/02_Creating_a_subagent.md"
+     },
+     {
+      "key": "claude-architect/08-introduction-to-subagents/03-designing-effective-subagents",
+      "title": "Designing effective subagents",
+      "md": "Claude Architect/lessons/08_Introduction_to_subagents/03_Designing_effective_subagents.md"
+     },
+     {
+      "key": "claude-architect/08-introduction-to-subagents/04-using-subagents-effectively",
+      "title": "Using subagents effectively",
+      "md": "Claude Architect/lessons/08_Introduction_to_subagents/04_Using_subagents_effectively.md"
+     },
+     {
+      "key": "claude-architect/08-introduction-to-subagents/index",
+      "title": "08 Introduction to subagents",
+      "md": "Claude Architect/lessons/08_Introduction_to_subagents/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "slug": "09-product-foundations",
+    "title": "Product Foundations",
+    "folder": "09_Product_Foundations",
+    "lessons": [
+     {
+      "key": "claude-architect/09-product-foundations/01-what-claude-code-is-and-how-it-behaves-in-a-codebase",
+      "title": "What Claude Code is and how it behaves in a codebase",
+      "md": "Claude Architect/lessons/09_Product_Foundations/01_What_Claude_Code_is_and_how_it_behaves_in_a_codebase.md"
+     },
+     {
+      "key": "claude-architect/09-product-foundations/02-claude-family-model-selection-and-tradeoffs",
+      "title": "Claude family model selection and tradeoffs",
+      "md": "Claude Architect/lessons/09_Product_Foundations/02_Claude_family_model_selection_and_tradeoffs.md"
+     },
+     {
+      "key": "claude-architect/09-product-foundations/03-platform-options-at-a-glance-enterprise-api-deployment-paths",
+      "title": "Platform options at a glance: Enterprise, API, deployment paths",
+      "md": "Claude Architect/lessons/09_Product_Foundations/03_Platform_options_at_a_glance_Enterprise_API_deployment_paths.md"
+     },
+     {
+      "key": "claude-architect/09-product-foundations/index",
+      "title": "09 Product Foundations",
+      "md": "Claude Architect/lessons/09_Product_Foundations/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "slug": "10-deployment-architecture",
+    "title": "Deployment Architecture",
+    "folder": "10_Deployment_Architecture",
+    "lessons": [
+     {
+      "key": "claude-architect/10-deployment-architecture/01-deployment-decision-framework",
+      "title": "Deployment decision framework",
+      "md": "Claude Architect/lessons/10_Deployment_Architecture/01_Deployment_decision_framework.md"
+     },
+     {
+      "key": "claude-architect/10-deployment-architecture/02-feature-parity-gaps-and-flags",
+      "title": "Feature parity gaps and flags",
+      "md": "Claude Architect/lessons/10_Deployment_Architecture/02_Feature_parity_gaps_and_flags.md"
+     },
+     {
+      "key": "claude-architect/10-deployment-architecture/03-corporate-proxy-configuration",
+      "title": "Corporate proxy configuration",
+      "md": "Claude Architect/lessons/10_Deployment_Architecture/03_Corporate_proxy_configuration.md"
+     },
+     {
+      "key": "claude-architect/10-deployment-architecture/04-llm-gateway-pattern",
+      "title": "LLM gateway pattern",
+      "md": "Claude Architect/lessons/10_Deployment_Architecture/04_LLM_gateway_pattern.md"
+     },
+     {
+      "key": "claude-architect/10-deployment-architecture/05-data-residency-compliance-posture-zdr-eligibility",
+      "title": "Data residency, compliance posture, ZDR eligibility",
+      "md": "Claude Architect/lessons/10_Deployment_Architecture/05_Data_residency_compliance_posture_ZDR_eligibility.md"
+     },
+     {
+      "key": "claude-architect/10-deployment-architecture/index",
+      "title": "10 Deployment Architecture",
+      "md": "Claude Architect/lessons/10_Deployment_Architecture/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 11,
+    "slug": "11-delivery-methodology",
+    "title": "Delivery Methodology",
+    "folder": "11_Delivery_Methodology",
+    "lessons": [
+     {
+      "key": "claude-architect/11-delivery-methodology/01-use-case-identification-and-qualification",
+      "title": "Use case identification and qualification",
+      "md": "Claude Architect/lessons/11_Delivery_Methodology/01_Use_case_identification_and_qualification.md"
+     },
+     {
+      "key": "claude-architect/11-delivery-methodology/02-pilot-design",
+      "title": "Pilot design",
+      "md": "Claude Architect/lessons/11_Delivery_Methodology/02_Pilot_design.md"
+     },
+     {
+      "key": "claude-architect/11-delivery-methodology/03-roi-measurement",
+      "title": "ROI measurement",
+      "md": "Claude Architect/lessons/11_Delivery_Methodology/03_ROI_measurement.md"
+     },
+     {
+      "key": "claude-architect/11-delivery-methodology/04-phased-rollout-and-change-management",
+      "title": "Phased rollout and change management",
+      "md": "Claude Architect/lessons/11_Delivery_Methodology/04_Phased_rollout_and_change_management.md"
+     },
+     {
+      "key": "claude-architect/11-delivery-methodology/05-champion-enablement-and-internal-documentation",
+      "title": "Champion enablement and internal documentation",
+      "md": "Claude Architect/lessons/11_Delivery_Methodology/05_Champion_enablement_and_internal_documentation.md"
+     },
+     {
+      "key": "claude-architect/11-delivery-methodology/06-preempting-common-failure-modes",
+      "title": "Preempting common failure modes",
+      "md": "Claude Architect/lessons/11_Delivery_Methodology/06_Preempting_common_failure_modes.md"
+     },
+     {
+      "key": "claude-architect/11-delivery-methodology/07-30-day-claude-code-activation",
+      "title": "30-day Claude Code activation",
+      "md": "Claude Architect/lessons/11_Delivery_Methodology/07_30_day_Claude_Code_activation.md"
+     },
+     {
+      "key": "claude-architect/11-delivery-methodology/index",
+      "title": "11 Delivery Methodology",
+      "md": "Claude Architect/lessons/11_Delivery_Methodology/INDEX.md"
+     }
+    ]
+   }
+  ]
+ },
+ "claude-associate": {
+  "title": "Claude Associate",
+  "courses": [
+   {
+    "order": 1,
+    "slug": "01-ai-capabilities-and-limitations",
+    "title": "AI Capabilities and Limitations",
+    "folder": "01_AI_Capabilities_and_Limitations",
+    "lessons": [
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/01-intro-to-ai-capabilities-and-limitations",
+      "title": "Intro to AI Capabilities and Limitations",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/01_Intro_to_AI_Capabilities_and_Limitations.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/02-what-we-mean-by-ai",
+      "title": "What We Mean by AI",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/02_What_We_Mean_by_AI.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/03-how-ai-gets-its-character",
+      "title": "How AI Gets Its Character",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/03_How_AI_Gets_Its_Character.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/04-next-token-prediction",
+      "title": "Next Token Prediction",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/04_Next_Token_Prediction.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/05-try-it-out",
+      "title": "Try it out",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/05_Try_it_out.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/06-knowledge",
+      "title": "Knowledge",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/06_Knowledge.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/07-try-it-out",
+      "title": "Try it out",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/07_Try_it_out.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/08-working-memory",
+      "title": "Working Memory",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/08_Working_Memory.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/09-try-it-out",
+      "title": "Try it out",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/09_Try_it_out.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/10-steerability",
+      "title": "Steerability",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/10_Steerability.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/11-try-it-out",
+      "title": "Try it out",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/11_Try_it_out.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/12-when-properties-collide",
+      "title": "When Properties Collide",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/12_When_Properties_Collide.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/13-next-steps",
+      "title": "Next Steps",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/13_Next_Steps.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/14-course-quiz",
+      "title": "Course Quiz",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/14_Course_Quiz.md"
+     },
+     {
+      "key": "claude-associate/01-ai-capabilities-and-limitations/index",
+      "title": "AI Capabilities and Limitations",
+      "md": "Claude Associate/lessons/01_AI_Capabilities_and_Limitations/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 2,
+    "slug": "02-claude-101",
+    "title": "Claude 101",
+    "folder": "02_Claude_101",
+    "lessons": [
+     {
+      "key": "claude-associate/02-claude-101/01-what-is-claude",
+      "title": "What is Claude?",
+      "md": "Claude Associate/lessons/02_Claude_101/01_What_is_Claude.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/02-your-first-conversation-with-claude",
+      "title": "Your first conversation with Claude",
+      "md": "Claude Associate/lessons/02_Claude_101/02_Your_first_conversation_with_Claude.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/03-getting-better-results",
+      "title": "Getting better results",
+      "md": "Claude Associate/lessons/02_Claude_101/03_Getting_better_results.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/04-how-you-ll-work-with-claude-on-your-desktop",
+      "title": "How you'll work with Claude on your desktop",
+      "md": "Claude Associate/lessons/02_Claude_101/04_How_you_ll_work_with_Claude_on_your_desktop.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/05-introduction-to-projects",
+      "title": "Introduction to projects",
+      "md": "Claude Associate/lessons/02_Claude_101/05_Introduction_to_projects.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/06-creating-with-artifacts",
+      "title": "Creating with artifacts",
+      "md": "Claude Associate/lessons/02_Claude_101/06_Creating_with_artifacts.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/07-working-with-skills",
+      "title": "Working with skills",
+      "md": "Claude Associate/lessons/02_Claude_101/07_Working_with_skills.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/08-connecting-your-tools",
+      "title": "Connecting your tools",
+      "md": "Claude Associate/lessons/02_Claude_101/08_Connecting_your_tools.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/09-enterprise-search",
+      "title": "Enterprise search",
+      "md": "Claude Associate/lessons/02_Claude_101/09_Enterprise_search.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/10-research-for-deep-dives",
+      "title": "Research for deep dives",
+      "md": "Claude Associate/lessons/02_Claude_101/10_Research_for_deep_dives.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/11-claude-in-action-use-cases-by-role",
+      "title": "Claude in action: use-cases by role",
+      "md": "Claude Associate/lessons/02_Claude_101/11_Claude_in_action_use_cases_by_role.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/12-other-ways-to-work-with-claude",
+      "title": "Other ways to work with Claude",
+      "md": "Claude Associate/lessons/02_Claude_101/12_Other_ways_to_work_with_Claude.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/13-what-s-next",
+      "title": "What's next?",
+      "md": "Claude Associate/lessons/02_Claude_101/13_What_s_next.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/14-certificate-of-completion",
+      "title": "Certificate of completion",
+      "md": "Claude Associate/lessons/02_Claude_101/14_Certificate_of_completion.md"
+     },
+     {
+      "key": "claude-associate/02-claude-101/index",
+      "title": "Claude 101",
+      "md": "Claude Associate/lessons/02_Claude_101/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 3,
+    "slug": "03-claude-platform-and-model-foundations",
+    "title": "Claude Platform and Model Foundations",
+    "folder": "03_Claude_Platform_and_Model_Foundations",
+    "lessons": [
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/01-overview",
+      "title": "Overview",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/01_Overview.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/02-what-to-expect-from-generative-ai",
+      "title": "What to Expect from Generative AI",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/02_What_to_Expect_from_Generative_AI.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/03-chat-projects-artifacts-research",
+      "title": "Chat, Projects, Artifacts, Research",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/03_Chat_Projects_Artifacts_Research.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/04-a-worked-comparison",
+      "title": "A worked comparison",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/04_A_worked_comparison.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/05-skills-and-code-execution",
+      "title": "Skills and Code Execution",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/05_Skills_and_Code_Execution.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/06-memory",
+      "title": "Memory",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/06_Memory.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/07-a-monthly-report-that-got-faster-and-more-accurate-at-the-same-time",
+      "title": "A monthly report that got faster and more accurate at the same time",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/07_A_monthly_report_that_got_faster_and_more_accurate_at_the_same_time.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/08-checkpoint",
+      "title": "Checkpoint",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/08_Checkpoint.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/09-haiku-sonnet-opus",
+      "title": "Haiku, Sonnet, Opus",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/09_Haiku_Sonnet_Opus.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/10-context-limits-conversation-hygiene-memory-management",
+      "title": "Context Limits, Conversation Hygiene & Memory Management",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/10_Context_Limits_Conversation_Hygiene_Memory_Management.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/11-exercise-pick-the-right-feature-for-the-job",
+      "title": "Exercise ┬╖ Pick the right feature for the job",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/11_Exercise_Pick_the_right_feature_for_the_job.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/12-module-1-quiz-platform-model-selection",
+      "title": "Module 1 Quiz ┬╖ Platform & Model Selection",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/12_Module_1_Quiz_Platform_Model_Selection.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/13-five-things-that-hold-across-this-module",
+      "title": "Five things that hold across this module",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/13_Five_things_that_hold_across_this_module.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/14-congrats-you-ve-successfully-completed-this-module",
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/14_Congrats_You_ve_successfully_completed_this_module.md"
+     },
+     {
+      "key": "claude-associate/03-claude-platform-and-model-foundations/index",
+      "title": "Claude Platform and Model Foundations",
+      "md": "Claude Associate/lessons/03_Claude_Platform_and_Model_Foundations/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 4,
+    "slug": "04-choosing-the-right-claude-model",
+    "title": "Choosing the Right Claude Model",
+    "folder": "04_Choosing_the_Right_Claude_Model",
+    "lessons": [
+     {
+      "key": "claude-associate/04-choosing-the-right-claude-model/01-choosing-a-claude-model-for-knowledge-workers",
+      "title": "Choosing a Claude model for knowledge workers",
+      "md": "Claude Associate/lessons/04_Choosing_the_Right_Claude_Model/01_Choosing_a_Claude_model_for_knowledge_workers.md"
+     },
+     {
+      "key": "claude-associate/04-choosing-the-right-claude-model/index",
+      "title": "Choosing the right Claude model",
+      "md": "Claude Associate/lessons/04_Choosing_the_Right_Claude_Model/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 5,
+    "slug": "05-prompting-and-task-execution",
+    "title": "Prompting and Task Execution",
+    "folder": "05_Prompting_and_Task_Execution",
+    "lessons": [
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/01-prompting-task-execution",
+      "title": "Prompting & Task Execution",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/01_Prompting_Task_Execution.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/02-anatomy-of-an-effective-prompt",
+      "title": "Anatomy of an Effective Prompt",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/02_Anatomy_of_an_Effective_Prompt.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/03-a-worked-build",
+      "title": "A Worked Build",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/03_A_Worked_Build.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/04-task-decomposition-for-complex-requests",
+      "title": "Task Decomposition for Complex Requests",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/04_Task_Decomposition_for_Complex_Requests.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/05-decompose-a-parallel-case",
+      "title": "Decompose a Parallel Case",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/05_Decompose_a_Parallel_Case.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/06-iterating-prompts-to-improve-output",
+      "title": "Iterating Prompts to Improve Output",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/06_Iterating_Prompts_to_Improve_Output.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/07-adapting-strategy-by-task-type",
+      "title": "Adapting Strategy by Task Type",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/07_Adapting_Strategy_by_Task_Type.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/08-checkpoint-diagnose-the-prompts",
+      "title": "Checkpoint: Diagnose the Prompts",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/08_Checkpoint_Diagnose_the_Prompts.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/09-exercise-repair-the-underperforming-prompt",
+      "title": "Exercise: Repair the Underperforming Prompt",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/09_Exercise_Repair_the_Underperforming_Prompt.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/10-module-2-quiz-prompting-foundations",
+      "title": "Module 2 Quiz: Prompting Foundations",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/10_Module_2_Quiz_Prompting_Foundations.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/11-key-takeaways",
+      "title": "Key Takeaways",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/11_Key_Takeaways.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/12-congrats-you-ve-successfully-completed-this-module",
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/12_Congrats_You_ve_successfully_completed_this_module.md"
+     },
+     {
+      "key": "claude-associate/05-prompting-and-task-execution/index",
+      "title": "Prompting and Task Execution",
+      "md": "Claude Associate/lessons/05_Prompting_and_Task_Execution/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 6,
+    "slug": "06-evaluating-and-validating-claudes-output",
+    "title": "Evaluating and Validating Claudes Output",
+    "folder": "06_Evaluating_and_Validating_Claudes_Output",
+    "lessons": [
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/01-evaluating-validating-claude-s-output",
+      "title": "Evaluating & Validating Claude's Output",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/01_Evaluating_Validating_Claude_s_Output.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/02-discernment-evaluating-accuracy-completeness-and-fitness",
+      "title": "Discernment: Evaluating Accuracy, Completeness, and Fitness",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/02_Discernment_Evaluating_Accuracy_Completeness_and_Fitness.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/03-hallucinations-inconsistencies-bias",
+      "title": "Hallucinations, Inconsistencies & Bias",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/03_Hallucinations_Inconsistencies_Bias.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/04-fact-checking-and-grounding-techniques",
+      "title": "Fact-Checking and Grounding Techniques",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/04_Fact_Checking_and_Grounding_Techniques.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/05-diligence-when-human-review-is-non-negotiable",
+      "title": "Diligence: When Human Review Is Non-Negotiable",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/05_Diligence_When_Human_Review_Is_Non_Negotiable.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/06-editing-and-adapting-output-for-your-audience",
+      "title": "Editing and Adapting Output for Your Audience",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/06_Editing_and_Adapting_Output_for_Your_Audience.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/07-choosing-output-formats-inline-artifacts-structured-code-executed",
+      "title": "Choosing Output Formats: Inline, Artifacts, Structured, Code-Executed",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/07_Choosing_Output_Formats_Inline_Artifacts_Structured_Code_Executed.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/08-exercise-triage-the-output-set",
+      "title": "Exercise: Triage the Output Set",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/08_Exercise_Triage_the_Output_Set.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/09-variant-score-your-own-conversation",
+      "title": "Variant: Score Your Own Conversation",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/09_Variant_Score_Your_Own_Conversation.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/10-module-3-quiz-output-evaluation-validation",
+      "title": "Module 3 Quiz: Output Evaluation & Validation",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/10_Module_3_Quiz_Output_Evaluation_Validation.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/11-key-takeaways",
+      "title": "Key Takeaways",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/11_Key_Takeaways.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/12-congrats-you-ve-successfully-completed-this-module",
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/12_Congrats_You_ve_successfully_completed_this_module.md"
+     },
+     {
+      "key": "claude-associate/06-evaluating-and-validating-claudes-output/index",
+      "title": "Evaluating and Validating Claude's Output",
+      "md": "Claude Associate/lessons/06_Evaluating_and_Validating_Claudes_Output/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 7,
+    "slug": "07-introduction-to-claude-cowork",
+    "title": "Introduction to Claude Cowork",
+    "folder": "07_Introduction_to_Claude_Cowork",
+    "lessons": [
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/01-what-is-claude-cowork",
+      "title": "What is Claude Cowork",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/01_What_is_Claude_Cowork.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/02-setting-up-claude-cowork",
+      "title": "Setting up Claude Cowork",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/02_Setting_up_Claude_Cowork.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/03-what-claude-cowork-can-do-for-you",
+      "title": "What Claude Cowork can do for you",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/03_What_Claude_Cowork_can_do_for_you.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/04-hand-claude-cowork-your-first-task",
+      "title": "Hand Claude Cowork your first task",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/04_Hand_Claude_Cowork_your_first_task.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/05-get-better-results-faster",
+      "title": "Get better results faster",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/05_Get_better_results_faster.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/06-standing-context-global-instructions-and-projects",
+      "title": "Standing context: Global instructions and projects",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/06_Standing_context_Global_instructions_and_projects.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/07-skills-teach-claude-cowork-your-way",
+      "title": "Skills: Teach Claude Cowork your way",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/07_Skills_Teach_Claude_Cowork_your_way.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/08-plugins-encode-your-team-s-expertise",
+      "title": "Plugins: Encode your team's expertise",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/08_Plugins_Encode_your_team_s_expertise.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/09-claude-in-chrome",
+      "title": "Claude in Chrome",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/09_Claude_in_Chrome.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/10-claude-for-microsoft-365",
+      "title": "Claude for Microsoft 365",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/10_Claude_for_Microsoft_365.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/11-best-practices-for-working-safely",
+      "title": "Best practices for working safely",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/11_Best_practices_for_working_safely.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/12-validating-skills-for-plugins",
+      "title": "Validating skills for plugins",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/12_Validating_skills_for_plugins.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/13-share-what-you-build-with-your-team",
+      "title": "Share what you build with your team",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/13_Share_what_you_build_with_your_team.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/14-wrap-up-and-next-steps",
+      "title": "Wrap up and next steps",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/14_Wrap_up_and_next_steps.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/15-quiz-on-claude-cowork",
+      "title": "Quiz on Claude Cowork",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/15_Quiz_on_Claude_Cowork.md"
+     },
+     {
+      "key": "claude-associate/07-introduction-to-claude-cowork/index",
+      "title": "Introduction to Claude Cowork",
+      "md": "Claude Associate/lessons/07_Introduction_to_Claude_Cowork/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 8,
+    "slug": "08-workflow-integration-and-solution-design",
+    "title": "Workflow Integration and Solution Design",
+    "folder": "08_Workflow_Integration_and_Solution_Design",
+    "lessons": [
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/01-workflow-integration-solution-design",
+      "title": "Workflow Integration & Solution Design",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/01_Workflow_Integration_Solution_Design.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/02-analyzing-requirements-and-use-cases-with-claude",
+      "title": "Analyzing Requirements and Use Cases with Claude",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/02_Analyzing_Requirements_and_Use_Cases_with_Claude.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/03-research-planning-process-optimization",
+      "title": "Research, Planning & Process Optimization",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/03_Research_Planning_Process_Optimization.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/04-solution-design-development-iteration",
+      "title": "Solution Design, Development & Iteration",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/04_Solution_Design_Development_Iteration.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/05-delegation-mapping-redesigning-workflows-with-claude-inside",
+      "title": "Delegation Mapping: Redesigning Workflows with Claude Inside",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/05_Delegation_Mapping_Redesigning_Workflows_with_Claude_Inside.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/06-communicating-value-and-limitations-to-stakeholders",
+      "title": "Communicating Value and Limitations to Stakeholders",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/06_Communicating_Value_and_Limitations_to_Stakeholders.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/07-exercise-redesign-a-workflow-with-delegation-criteria",
+      "title": "Exercise: Redesign a Workflow with Delegation Criteria",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/07_Exercise_Redesign_a_Workflow_with_Delegation_Criteria.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/08-module-4-quiz-workflow-integration-solution-design",
+      "title": "Module 4 Quiz: Workflow Integration & Solution Design",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/08_Module_4_Quiz_Workflow_Integration_Solution_Design.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/09-key-takeaways",
+      "title": "Key Takeaways",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/09_Key_Takeaways.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/10-congrats-you-ve-successfully-completed-this-module",
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/10_Congrats_You_ve_successfully_completed_this_module.md"
+     },
+     {
+      "key": "claude-associate/08-workflow-integration-and-solution-design/index",
+      "title": "Workflow Integration and Solution Design",
+      "md": "Claude Associate/lessons/08_Workflow_Integration_and_Solution_Design/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 9,
+    "slug": "09-governance-risk-and-responsible-use",
+    "title": "Governance Risk and Responsible Use",
+    "folder": "09_Governance_Risk_and_Responsible_Use",
+    "lessons": [
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/01-governance-risk-responsible-use",
+      "title": "Governance, Risk & Responsible Use",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/01_Governance_Risk_Responsible_Use.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/02-appropriate-vs-inappropriate-use-cases",
+      "title": "Appropriate vs Inappropriate Use Cases",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/02_Appropriate_vs_Inappropriate_Use_Cases.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/03-skill-trust-and-feature-level-risk",
+      "title": "Skill Trust and Feature-Level Risk",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/03_Skill_Trust_and_Feature_Level_Risk.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/04-data-sensitivity-privacy-feature-controls",
+      "title": "Data Sensitivity, Privacy & Feature Controls",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/04_Data_Sensitivity_Privacy_Feature_Controls.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/05-organizational-policies-and-diligence-as-a-habit",
+      "title": "Organizational Policies and Diligence as a Habit",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/05_Organizational_Policies_and_Diligence_as_a_Habit.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/06-ethical-implications-bias-fairness-transparency",
+      "title": "Ethical Implications: Bias, Fairness, Transparency",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/06_Ethical_Implications_Bias_Fairness_Transparency.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/07-module-6-quiz-governance-responsible-use",
+      "title": "Module 6 Quiz: Governance & Responsible Use",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/07_Module_6_Quiz_Governance_Responsible_Use.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/08-key-takeaways",
+      "title": "Key Takeaways",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/08_Key_Takeaways.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/09-congrats-you-ve-successfully-completed-this-module",
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/09_Congrats_You_ve_successfully_completed_this_module.md"
+     },
+     {
+      "key": "claude-associate/09-governance-risk-and-responsible-use/index",
+      "title": "Governance, Risk and Responsible Use",
+      "md": "Claude Associate/lessons/09_Governance_Risk_and_Responsible_Use/INDEX.md"
+     }
+    ]
+   },
+   {
+    "order": 10,
+    "slug": "10-claude-for-your-function",
+    "title": "Claude for Your Function",
+    "folder": "10_Claude_for_Your_Function",
+    "lessons": [
+     {
+      "key": "claude-associate/10-claude-for-your-function/01-explore-what-claude-can-do-for-you",
+      "title": "Explore what Claude can do for you",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/01_explore_what_claude_can_do_for_you.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/02-quickly-prep-for-your-week",
+      "title": "Quickly prep for your week",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/02_quickly_prep_for_your_week.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/03-compare-and-analyze-competing-options",
+      "title": "Compare and analyze competing options",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/03_compare_and_analyze_competing_options.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/04-turn-research-into-presentations",
+      "title": "Turn research into presentations",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/04_turn_research_into_presentations.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/05-create-a-custom-webpage",
+      "title": "Create a custom webpage",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/05_create_a_custom_webpage.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/06-analyze-patterns-in-user-feedback",
+      "title": "Analyze patterns in user feedback",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/06_analyze_patterns_in_user_feedback.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/07-account-research-brief",
+      "title": "Account research",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/07_account_research_brief.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/08-build-a-daily-briefing-across-your-tools",
+      "title": "Build a daily briefing across your tools",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/08_build_a_daily_briefing_across_your_tools.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/09-organize-files-by-whats-in-them",
+      "title": "Organize files across your desktop",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/09_organize_files_by_whats_in_them.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/10-on-brand-content",
+      "title": "Create on-brand content",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/10_on_brand_content.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/11-forecast-scenarios",
+      "title": "Forecast & scenario modeling",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/11_forecast_scenarios.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/12-incident-postmortem",
+      "title": "Draft the incident postmortem",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/12_incident_postmortem.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/13-pull-deal-and-account-state",
+      "title": "Answer deal and account questions from the CRM",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/13_pull_deal_and_account_state.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/14-answer-requests-in-the-it-help-channel",
+      "title": "Answer requests in the IT help channel",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/14_answer_requests_in_the_it_help_channel.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/15-chart-a-metric-from-your-data-warehouse",
+      "title": "Chart a metric from your data warehouse",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/15_chart_a_metric_from_your_data_warehouse.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/16-clean-up-promotional-emails",
+      "title": "Clean up promotional emails",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/16_clean_up_promotional_emails.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/17-compare-products-across-sites",
+      "title": "Compare products across sites",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/17_compare_products_across_sites.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/18-meeting-notes-and-filed-tasks-from-a-call-transcript",
+      "title": "Create meeting notes and tasks from a call transcript",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/18_meeting_notes_and_filed_tasks_from_a_call_transcript.md"
+     },
+     {
+      "key": "claude-associate/10-claude-for-your-function/index",
+      "title": "Claude for your function",
+      "md": "Claude Associate/lessons/10_Claude_for_Your_Function/INDEX.md"
+     }
+    ]
+   }
+  ]
+ }
+}

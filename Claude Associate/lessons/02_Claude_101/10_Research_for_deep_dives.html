@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Research for deep dives</title><style>body{font:17px/1.55 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem}img{max-width:100%}pre{overflow-x:auto}</style></head><body><h1>Research for deep dives</h1><p>Source: <a href="https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383399">https://anthropic-partners.skilljar.com/path/claude-associate/claude-101/383399</a></p>
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<style>
+.af-callout { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-figure { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.af-figure img { display: block; width: 100%; height: auto; }
+.af-figure-caption { font-size: 14px; line-height: 1.6; color: #73726C; }
+.af-figure-caption p { margin: 0; }
+.af-callout-title { font-weight: 600; margin: 0; }
+.af-callout-body p { margin: 6px 0 0; }
+.af-widget { border: 1px dashed rgba(20,20,19,0.25); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-widget-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin: 0 0 8px; }
+.af-widget p { margin: 0; }
+.af-qc { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-qc-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin-bottom: 8px; }
+.af-qc-q { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+.af-qc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-qc-opt { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #788C5D; background: #fff; color: #141413; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.af-qc-opt:hover { background: #F0EEE6; }
+.af-qc-opt.correct { background: #788C5D; color: #FAF9F5; border-color: #788C5D; }
+.af-qc-opt.incorrect { background: #fff; color: #9B3D2E; border-color: #9B3D2E; }
+.af-qc-fb { margin-top: 13px; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.af-qc-fb.ok { color: #3D4A33; }
+.af-qc-fb.no { color: #9B3D2E; }
+.af-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.af-tip-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #788C5D; padding-top: 3px; }
+.af-tip-body { flex: 1; min-width: 0; }
+.af-tip-body p { margin: 0; }
+.af-prompt { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; margin: 20px 0; overflow: hidden; }
+.af-prompt-body { padding: 16px 18px; font-size: 15px; line-height: 1.5; }
+.af-prompt-body p { margin: 0 0 8px; }
+.af-prompt-body p:last-child { margin: 0; }
+.af-prompt-foot { display: flex; justify-content: flex-end; border-top: 1px solid rgba(20,20,19,0.10); padding: 10px 18px; }
+.af-prompt-link { font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-prompt-link:hover { text-decoration: underline; }
+.af-prompt-list { list-style: none; margin: 20px 0; padding: 0; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; }
+.af-prompt-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(20,20,19,0.10); }
+.af-prompt-item:first-child { border-top: none; }
+.af-prompt-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; }
+.af-prompt-label { font-weight: 600; color: #141413; }
+.af-prompt-quote { font-style: italic; color: #57564F; }
+.af-prompt-note { display: block; color: #73726C; font-size: 13px; }
+.af-prompt-foot-sp { flex: 1; }
+.af-prompt-chips { display: inline-flex; gap: 6px; }
+.af-prompt-chip { display: inline-flex; align-items: center; border: 1px solid rgba(20,20,19,0.10); border-radius: 8px; background: #FAF9F5; padding: 3px 8px; font-size: 12px; color: #57564F; }
+.af-prompt-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.af-command { display: flex; overflow-x: auto; border-radius: 8px; background: #F0EEE6; padding: 8px 12px; margin: 16px 0; }
+.af-command code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #141413; white-space: pre; background: none; border: 0; padding: 0; }
+.af-downloads { margin: 24px 0; }
+.af-downloads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.af-download { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 0; }
+.af-download-title { margin: 0; font-weight: 600; color: #141413; }
+.af-download-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #57564F; }
+.af-download-link { align-self: flex-start; margin-top: 6px; font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-download-link:hover { text-decoration: underline; }
+.af-roadmap { background: #FAF9F5; border-radius: 12px; padding: 36px 32px 28px; margin: 24px 0; color: #141413; }
+.af-roadmap-title { font-family: Georgia, serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 28px; max-width: 8em; }
+.af-roadmap-steps { display: flex; align-items: flex-start; }
+.af-roadmap-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-roadmap-card { border-radius: 8px; padding: 14px 12px; min-height: 58px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.af-roadmap-card-title { font-family: Georgia, serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: #FAF9F5; }
+.af-roadmap-c1 { background: #6A9BCC; } .af-roadmap-c2 { background: #8FAFC4; } .af-roadmap-c3 { background: #9A9EB0; } .af-roadmap-c4 { background: #C4977A; } .af-roadmap-c5 { background: #D97757; }
+.af-roadmap-desc { display: block; font-size: 12px; line-height: 1.35; color: #73726C; padding: 0 2px; }
+.af-roadmap-arrow { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; padding-top: 20px; color: #7A7870; }
+@media (max-width: 720px) { .af-roadmap-steps { flex-direction: column; align-items: stretch; gap: 16px; } .af-roadmap-arrow { padding-top: 0; width: auto; } .af-roadmap-arrow svg { transform: rotate(90deg); } }
+.af-loop { border: 1px solid rgba(20,20,19,0.10); border-radius: 16px; background: #FAF9F5; padding: 20px; margin: 20px 0; }
+.af-loop-head { margin-bottom: 16px; }
+.af-loop-title { margin: 0 0 6px; font-family: Georgia, serif; font-weight: 600; font-size: 19px; }
+.af-loop-intro { margin: 0; font-size: 13px; color: #73726C; }
+.af-loop-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.af-loop-card { display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,19,0.08); padding: 12px; }
+.af-loop-card.emph { box-shadow: 0 0 0 1px rgba(20,20,19,0.12); }
+.af-loop-card-title { font-size: 14px; font-weight: 600; color: #141413; }
+.af-loop-card-desc { font-size: 13px; color: #73726C; }
+.af-loop-flow { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: stretch; }
+.af-loop-panel { display: flex; flex-direction: column; gap: 6px; border-radius: 10px; padding: 16px; }
+.af-loop-panel.act { background: #E5EDD9; }
+.af-loop-panel.judge { background: #DFE9F5; }
+.af-loop-panel-title { font-family: Georgia, serif; font-weight: 600; font-size: 14px; color: #141413; }
+.af-loop-panel-desc { font-size: 13px; color: #57564F; }
+.af-loop-hub { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-loop-edge { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #73726C; }
+.af-loop-hub-label { display: inline-flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 9999px; background: #fff; border: 1px solid rgba(20,20,19,0.10); font-family: Georgia, serif; font-size: 12px; font-weight: 600; text-align: center; color: #141413; }
+.af-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin: 20px 0; }
+.af-logo { height: 32px; width: auto; }
+@media (min-width: 520px) {
+  .af-loop-cards { grid-template-columns: 1fr 1fr; }
+  .af-loop-flow { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
+<style>
+.af-embed-frame { display: block; width: 100%; border: 0; margin: 20px 0; height: 480px !important; }
+</style>
+<h2>What you'll learn</h2>
+<p><em>Estimated time: 12 minutes</em></p>
+<p>By the end of this lesson you'll be able to:</p>
+<ul>
+<li>Explain what Research does: systematic, multi-source investigation</li>
+<li>Identify when to use Research for comprehensive information gathering</li>
+<li>Understand how Research uses Thinking to plan its approach before it gathers information</li>
+<li>Write effective Research prompts for complex investigations</li>
+</ul>
+<h2 id="researching-with-claude">Researching with Claude</h2>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><strong>Research transforms how Claude finds and analyzes information.</strong> Instead of a single search, Claude operates agenticallyΓÇöconducting multiple searches that build on each other while determining exactly what to investigate next. It explores different angles of your question automatically and works through open questions systematically.</li>
+<li><strong>Research takes longer than your usual search</strong> ΓÇö a few minutes or more, depending on the question. That's because it isn't one lookup: Claude can send out many searches at once, sometimes across hundreds of sources, and pull what they find into one answer. That work isn't instant.</li>
+<li><strong>Research works with Thinking, so Claude can plan its approach before it searches.</strong> It breaks a complex request into manageable pieces, then gathers what each piece needs.</li>
+<li><strong>Citations make verification easy.</strong> Research delivers thorough answers complete with easy-to-check citations, so you can trust Claude's findings and quickly verify sources yourself.</li>
+</ul>
+<h2 id="what-is-research">What is Research?</h2>
+<p>Research is an advanced feature that transforms Claude from a conversational assistant into a systematic investigator. When you enable Research, Claude doesn't just answer your questionΓÇöit explores it from multiple angles, synthesizing information from across the web and your connected integrations.</p>
+<p>Think of it as having a skilled research assistant who gathers information, cross-references sources, and compiles a comprehensive report while you stay on your own work.</p>
+<p>Research is particularly valuable when you need more than a quick answer. It's designed for situations where a thorough understanding requires pulling together information from multiple sources, comparing different perspectives, and synthesizing findings into actionable insights.</p>
+<h2 id="when-to-use-research">When to use Research</h2>
+<p>Understanding when to use Research versus other Claude capabilities helps you get the best results for your specific needs.</p>
+<a href="https://academy.claude.com/embed/courses/claude-101/ResearchOrNot?lesson=research-mode-for-deep-dives&amp;props=%7B%22title%22%3A%22Research%20or%20not%3F%20%E2%80%94%20interactive%20exercise%22%7D">Watch video online</a>
+<p><strong>Use Research when you need:</strong></p>
+<ul>
+<li>Comprehensive reports that synthesize information from multiple sources</li>
+<li>In-depth analysis across the web and your connected integrations (like Google Workspace)</li>
+<li>Thorough investigations that would typically require hours of manual work</li>
+<li>Comparative analysis, such as evaluating competitors or vendor options</li>
+<li>Reports with citations you can verify</li>
+</ul>
+<p><strong>Research is ideal for tasks like:</strong></p>
+<ul>
+<li>Market analysis and competitive research</li>
+<li>Planning complex projects, like team offsites or product launches</li>
+<li>Synthesizing information from your email, calendar, and documents</li>
+<li>Creating technical documentation that draws from multiple sources</li>
+<li>Preparing briefings that require current, verified information</li>
+</ul>
+<p><strong>Consider web search instead when:</strong></p>
+<ul>
+<li>You need a quick, specific fact (like today's stock price or a company's address)</li>
+<li>The answer requires only one or two sources</li>
+<li>Speed matters more than comprehensiveness</li>
+</ul>
+<p><strong>Consider turning on Thinking instead when:</strong></p>
+<ul>
+<li>You need deep reasoning on a complex problem that doesn't require external information</li>
+<li>You're working on mathematical problems, code debugging, or logical analysis</li>
+<li>The answer comes from reasoning through a problem rather than gathering information</li>
+</ul>
+<p><strong>Consider enterprise search instead when:</strong></p>
+<ul>
+<li>You need answers that draw from your organization's internal knowledge ΓÇö documents, Slack threads, emails, meeting notes</li>
+<li>You're onboarding and want to quickly find how your company handles something (like policies, processes, or past decisions)</li>
+<li>You're asking a question that's specific to your company, not the public web</li>
+</ul>
+<h2 id="how-research-works">How Research works</h2>
+<p>When you enable Research, you're activating an agentic, multi-step process that goes far beyond a simple web search. Claude autonomously decides what to search next based on what it has already found, pursuing leads and filling gaps without you needing to direct each step.</p>
+<ol>
+<li><strong>Step 1: Claude plans its approach.</strong> Claude thinks through its approach before it searches: it breaks down your request, identifies what information it needs, and plans how to investigate the different angles of your question.</li>
+<li><strong>Step 2: Claude conducts multiple searches.</strong> Rather than running a single search, Claude conducts many searches that build on each other. It determines what to investigate next based on what it finds, pursuing promising leads and filling in gaps.</li>
+<li><strong>Step 3: Claude synthesizes findings.</strong> After gathering information from multiple sourcesΓÇöincluding the web and any connected integrations like Gmail, Google Calendar, or Google DriveΓÇöClaude compiles everything into a comprehensive, well-organized report.</li>
+<li><strong>Step 4: Claude provides citations.</strong> Every claim in Research reports links back to its source, making it easy to verify information and dig deeper when needed.</li>
+</ol>
+<h2 id="using-research-in-practice">Using Research in practice</h2>
+<p>Here's how to enable and use Research:</p>
+<ol>
+<li>Click the <strong>+</strong> button on the bottom left of your chat interface</li>
+<li>Select <strong>Research</strong> from the menuΓÇöit appears highlighted once active</li>
+<li>Enter your prompt and submit</li>
+<li>Claude will work in the background, and you'll see progress indicators as it searches and analyzes</li>
+</ol>
+<div class="af-callout af-callout-note"><p class="af-callout-title">Important</p><div class="af-callout-body"><p>Web search must be enabled for Research to function. If you haven't already turned on web search, you can do so from the same <strong>+</strong> menu.</p></div></div>
+<h3 id="tips-for-effective-research-prompts">Tips for effective Research prompts</h3>
+<p>Since a Research run takes minutes rather than seconds, investing time in crafting your prompt pays off. Here are some strategies:</p>
+<ul>
+<li><strong>Be specific about your goals.</strong> Instead of "Tell me about the EV market," try "Analyze the electric vehicle battery marketΓÇöidentify key players, technology trends, and supply chain challenges that might affect investment decisions."</li>
+<li><strong>Specify the sections or structure you want.</strong> Claude will organize its findings around the structure you provide. For example: "Compare venue options for a team offsite including: location and accessibility, meeting space and amenities, catering options, and pricing considerations."</li>
+<li><strong>Include relevant constraints.</strong> Budget ranges, timelines, geographic requirements, and other parameters help Claude focus its research on relevant options.</li>
+<li><strong>Ask Claude to help refine your prompt.</strong> If you're not sure how to frame your research question, you can even ask Claude to help you write a better Research prompt before enabling the feature.</li>
+</ul>
+<h3 id="working-with-connected-integrations">Working with connected integrations</h3>
+<p>When you have Google Workspace or other integrations connected, Research becomes even more powerful. Claude can pull context from your emails, calendar, and documents alongside web research.</p>
+<p>For example, you might ask Claude to:</p>
+<ul class="af-prompt-list"><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Summarize what's been discussed about Project X across my emails and Slack, then research industry best practices for similar initiativesΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Summarize%20what's%20been%20discussed%20about%20Project%20X%20across%20my%20emails%20and%20Slack%2C%20then%20research%20industry%20best%20practices%20for%20similar%20initiatives" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Review my calendar commitments for next week and research each company I'm meeting withΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Review%20my%20calendar%20commitments%20for%20next%20week%20and%20research%20each%20company%20I'm%20meeting%20with" rel="noopener noreferrer" target="_blank">Open in Claude</a></li><li class="af-prompt-item"><span class="af-prompt-text"><span class="af-prompt-quote">ΓÇ£Find all internal documents about our pricing strategy and compare to how competitors are positioning themselvesΓÇ¥</span></span><a class="af-prompt-link" href="https://claude.ai/new?q=Find%20all%20internal%20documents%20about%20our%20pricing%20strategy%20and%20compare%20to%20how%20competitors%20are%20positioning%20themselves" rel="noopener noreferrer" target="_blank">Open in Claude</a></li></ul>
+<p>When using Research with integrations, you can steer Claude by saying things like "Pull relevant context from my Google Drive" or "Include insights from my recent emails on this topic."</p>
+<h2 id="lesson-reflection">Lesson reflection</h2>
+<p>Before moving on, consider:</p>
+<ul>
+<li>What research tasks in your work typically require gathering information from multiple sources?</li>
+<li>How might combining Research with your connected integrations (like Google Workspace) change your workflow?</li>
+<li>What's a complex question you've been putting off because it would take too much research time?</li>
+</ul>
+<h2 id="whats-next">What's next</h2>
+<p>In the next section we're putting it all together. You'll see how everything you've learned comes together through real-world use cases organized by role, and discover additional ways to interact with Claude beyond the web interface.</p>
+<p>For more information on Research, including video tutorials, visit the <a href="https://support.claude.com/en/articles/11088861-using-research-on-claude-ai">Anthropic Help Center</a>.</p>
+<script>(function(){var fs=document.querySelectorAll('iframe.af-embed-frame');addEventListener('message',function(e){var m=e.data;if(!m||m.type!=='academy:embed:size'||typeof m.height!=='number'||!isFinite(m.height))return;for(var i=0;i<fs.length;i++){var f=fs[i];if(f.contentWindow!==e.source)continue;var o;try{o=new URL(f.src).origin}catch(x){return}if(o!==e.origin)return;var h=Math.min(Math.max(Math.ceil(m.height),120),6000)+'px';if(f.style.height!==h)f.style.setProperty('height',h,'important');}});})();</script>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

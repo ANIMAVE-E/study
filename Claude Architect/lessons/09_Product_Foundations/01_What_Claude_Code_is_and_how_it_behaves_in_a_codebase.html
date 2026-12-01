@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Claude Code is and how it behaves in a codebase</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>What Claude Code is and how it behaves in a codebase</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/product-foundations/486587">https://anthropic-partners.skilljar.com/path/claude-architect/product-foundations/486587</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<!-- PRODUCT FOUNDATIONS · LESSON 1.1 · WHAT CLAUDE CODE IS AND HOW IT BEHAVES IN A CODEBASE
+     Single-page HTML for Skilljar embed. Self-contained.
+     ═══════════════════════════════════════════════════════════════════════════════ -->
+<div>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+.cs-lesson {
+  color-scheme: light !important;
+
+  --ink: #141413;
+  --cream: #faf9f5;
+  --warm: #f2efe8;
+  --sand: #e8e6dc;
+  --stone: #b0aea5;
+  --rust: #d97757;
+  --blue: #6a9bcc;
+  --sage: #788c5d;
+  --ink-80: rgba(20,20,19,0.80);
+  --ink-65: rgba(20,20,19,0.65);
+  --ink-55: rgba(20,20,19,0.55);
+  --ink-30: rgba(20,20,19,0.30);
+  --ink-10: rgba(20,20,19,0.10);
+  --on-dark: #faf9f5;
+  --on-dark-70: rgba(250,249,245,0.70);
+  --on-dark-40: rgba(250,249,245,0.40);
+  --on-dark-12: rgba(250,249,245,0.12);
+  --on-dark-06: rgba(250,249,245,0.06);
+  --rust-15: rgba(217,119,87,0.15);
+  --rust-30: rgba(217,119,87,0.30);
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-full: 9999px;
+  --border: 1.5px solid var(--sand);
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  font-family: 'Poppins', Arial, sans-serif !important;
+  color: #141413 !important;
+  background: #faf9f5 !important;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+}
+
+.cs-lesson *,
+.cs-lesson *::before,
+.cs-lesson *::after { box-sizing: border-box; }
+
+.cs-lesson p { margin: 0; }
+
+/* Reveal animation */
+@keyframes csFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cs-lesson .cs-reveal { opacity: 0; }
+.cs-lesson .cs-reveal.cs-in { animation: csFadeUp 0.7s var(--ease-out) both; }
+.cs-lesson .cs-d-1 { animation-delay: 0.05s; }
+.cs-lesson .cs-d-2 { animation-delay: 0.15s; }
+.cs-lesson .cs-d-3 { animation-delay: 0.27s; }
+
+
+/* ─── HERO ─── */
+.cs-lesson .cs-hero { background: #141413 !important; color: #faf9f5 !important; padding: 72px 56px 80px; border-radius: var(--r-lg); margin-bottom: 56px; }
+.cs-lesson .cs-hero-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+.cs-lesson .cs-hero-eye::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-hero-h1 { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(32px, 4.6vw, 52px) !important; font-weight: 800 !important; line-height: 1.08 !important; letter-spacing: -1.5px; color: #faf9f5 !important; margin: 0 0 22px !important; }
+.cs-lesson .cs-hero-h1 em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-hero-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17.5px; line-height: 1.7; color: rgba(250,249,245,0.70) !important; max-width: 620px; margin-bottom: 36px; }
+
+/* ─── HERO MOTION ─── */
+.cs-lesson .cs-hero-eye::before { transition: width 0.7s var(--ease-out); }
+.cs-lesson .cs-hero.cs-lit .cs-hero-eye::before { animation: csLineDraw 0.8s var(--ease-out) 0.2s both; }
+@keyframes csLineDraw { from { width: 0; } to { width: 28px; } }
+
+/* ─── SECTION SHELL ─── */
+.cs-lesson .cs-section { margin-bottom: 64px; }
+.cs-lesson .cs-section:last-child { margin-bottom: 0; }
+.cs-lesson .cs-eyebrow { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.cs-lesson .cs-eyebrow::before { content: ''; width: 28px; height: 2px; background: #d97757; border-radius: 1px; }
+.cs-lesson .cs-h2 { margin: 0 0 18px !important; }
+.cs-lesson .cs-h2 em { font-style: normal !important; font-family: inherit !important; font-weight: inherit !important; font-size: inherit !important; }
+.cs-lesson .cs-lede { font-family: 'Lora', Georgia, serif !important; font-size: 17px; line-height: 1.7; color: rgba(20,20,19,0.65) !important; max-width: 700px; margin: 0 0 22px; }
+.cs-lesson .cs-body { font-family: 'Lora', Georgia, serif !important; font-size: 16px; line-height: 1.75; color: rgba(20,20,19,0.80) !important; max-width: 720px; margin: 0; }
+.cs-lesson .cs-body strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── FIT CARDS (2-CARD CONTRAST) ─── */
+.cs-lesson .cs-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+.cs-lesson .cs-fit-card { border: var(--border); border-radius: var(--r-md); padding: 26px 24px; background: #f2efe8 !important; color: #141413 !important; transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+.cs-lesson .cs-fit-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px -12px rgba(20,20,19,0.22); }
+.cs-lesson .cs-fit-card.cs-accent:hover { box-shadow: 0 16px 40px -12px rgba(217,119,87,0.45); border-color: var(--rust); }
+.cs-lesson .cs-fit-card.cs-accent { background: #141413 !important; color: #faf9f5 !important; border-color: #141413; }
+.cs-lesson .cs-fit-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(20,20,19,0.55) !important; margin-bottom: 14px; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-lbl { color: #d97757 !important; }
+.cs-lesson .cs-fit-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 17px; font-weight: 700; color: #141413 !important; margin-bottom: 10px; line-height: 1.3; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-h { color: #faf9f5 !important; }
+.cs-lesson .cs-fit-b { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.65; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-fit-card.cs-accent .cs-fit-b { color: rgba(250,249,245,0.70) !important; }
+
+/* ─── FLOW DIAGRAM ─── */
+.cs-lesson .cs-flow { display: flex; flex-direction: column; gap: 0; margin-top: 14px; background: #f2efe8; border: 1.5px solid #e8e6dc; border-radius: 14px; padding: 30px 28px; position: relative; }
+
+.cs-lesson .cs-flow-step { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; padding: 14px 0; position: relative; cursor: pointer; border-radius: 10px; transition: background 0.25s var(--ease-out); }
+.cs-lesson .cs-flow-step:hover { background: rgba(217,119,87,0.05); }
+.cs-lesson .cs-flow-step:not(:last-child)::after { content: ''; position: absolute; left: 26px; top: 64px; bottom: -14px; width: 2px; background: var(--sand); }
+.cs-lesson .cs-flow-step:not(:last-child)::before { content: ''; position: absolute; left: 26px; top: 64px; height: 0; width: 2px; background: var(--rust); z-index: 1; transition: height 0.45s var(--ease-out); }
+.cs-lesson .cs-flow-step.cs-flow-done:not(:last-child)::before { height: calc(100% - 50px); }
+.cs-lesson .cs-flow-num { width: 54px; height: 54px; border-radius: 50%; background: #faf9f5; border: 1.5px solid #d97757; color: #d97757; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', Arial, sans-serif !important; font-size: 18px; font-weight: 700; flex-shrink: 0; position: relative; z-index: 2; transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.3s var(--ease-out); }
+.cs-lesson .cs-flow-step:hover .cs-flow-num { transform: scale(1.08); }
+.cs-lesson .cs-flow-step.cs-flow-active .cs-flow-num { background: #d97757; color: #fff; }
+.cs-lesson .cs-flow-num.cs-terminal { background: #d97757; color: #fff; }
+.cs-lesson .cs-flow-content { padding-top: 6px; }
+.cs-lesson .cs-flow-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #141413 !important; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.cs-lesson .cs-flow-h em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 700 !important; }
+.cs-lesson .cs-flow-h::after { content: '+'; margin-left: auto; font-size: 18px; color: var(--ink-30); font-weight: 400; transition: transform 0.3s var(--ease-out); }
+.cs-lesson .cs-flow-step.cs-flow-active .cs-flow-h::after { content: '+'; transform: rotate(45deg); color: var(--rust); }
+.cs-lesson .cs-flow-b { font-family: 'Lora', Georgia, serif !important; font-size: 14.5px; line-height: 1.6; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-flow-detail { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.6; color: var(--ink-55) !important; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s var(--ease-out), opacity 0.3s, margin-top 0.35s; border-left: 2px solid var(--rust-30); padding-left: 0; }
+.cs-lesson .cs-flow-step.cs-flow-active .cs-flow-detail { max-height: 200px; opacity: 1; margin-top: 10px; padding-left: 14px; }
+.cs-lesson .cs-flow-loop { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed var(--sand); font-family: 'Poppins', Arial, sans-serif !important; font-size: 12px; font-weight: 600; color: var(--ink-55) !important; opacity: 0; transform: translateY(6px); transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out); }
+.cs-lesson .cs-flow.cs-flow-complete .cs-flow-loop { opacity: 1; transform: translateY(0); }
+.cs-lesson .cs-flow-loop svg { color: var(--rust); flex-shrink: 0; }
+.cs-lesson .cs-flow-loop strong { color: var(--rust) !important; font-weight: 700; }
+
+/* ─── ANATOMY GRID (4-CELL) ─── */
+.cs-lesson .cs-anatomy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 14px; border: 1.5px solid #e8e6dc; border-radius: 14px; overflow: hidden; background: #f2efe8; }
+.cs-lesson .cs-anatomy-cell { padding: 22px 24px; border-right: 1.5px solid #e8e6dc; background: transparent; cursor: pointer; transition: background 0.25s var(--ease-out); position: relative; }
+.cs-lesson .cs-anatomy-cell:hover { background: rgba(217,119,87,0.06); }
+.cs-lesson .cs-anatomy-cell.cs-anat-open { background: #faf9f5; }
+.cs-lesson .cs-anatomy-cell:nth-child(2n) { border-right: none; }
+.cs-lesson .cs-anatomy-cell:nth-child(-n+2) { border-bottom: 1.5px solid #e8e6dc; }
+.cs-lesson .cs-anat-num { font-family: 'Lora', Georgia, serif !important; font-size: 24px; font-weight: 600; color: #d97757 !important; line-height: 1; margin-bottom: 10px; }
+.cs-lesson .cs-anat-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 14px; font-weight: 700; color: #141413 !important; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.cs-lesson .cs-anat-tag { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: var(--r-full); margin-left: auto; }
+.cs-lesson .cs-anat-tag.cs-native { background: var(--rust-15); color: var(--rust); }
+.cs-lesson .cs-anat-tag.cs-scoped { background: rgba(106,155,204,0.15); color: var(--blue); }
+.cs-lesson .cs-anat-b { font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.55; color: rgba(20,20,19,0.65) !important; }
+.cs-lesson .cs-anat-detail { font-family: 'Lora', Georgia, serif !important; font-size: 12.5px; line-height: 1.55; color: var(--ink-55) !important; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s var(--ease-out), opacity 0.3s, margin-top 0.35s; }
+.cs-lesson .cs-anatomy-cell.cs-anat-open .cs-anat-detail { max-height: 160px; opacity: 1; margin-top: 10px; }
+.cs-lesson .cs-anat-detail strong { color: var(--ink) !important; font-weight: 600; }
+
+/* ─── SORT / TRUE-FALSE ─── */
+.cs-lesson .cs-sort-prompt { background: #f2efe8 !important; border: var(--border); border-radius: var(--r-md); padding: 18px 22px; margin-bottom: 18px; font-family: 'Poppins', Arial, sans-serif !important; font-size: 13.5px; font-weight: 600; color: #141413 !important; }
+.cs-lesson .cs-sort-prompt span { color: #d97757 !important; font-weight: 700; letter-spacing: 0.5px; }
+.cs-lesson .cs-sort-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.cs-lesson .cs-sort-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; background: #f2efe8 !important; border: var(--border); border-radius: var(--r-md); padding: 14px 18px; align-items: center; transition: background 0.25s, border-color 0.25s; }
+.cs-lesson .cs-sort-row.cs-answered { background: #faf9f5 !important; }
+.cs-lesson .cs-sort-statement { font-family: 'Poppins', Arial, sans-serif !important; font-size: 13.5px; line-height: 1.55; color: #141413 !important; font-weight: 500; }
+.cs-lesson .cs-sort-btn { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.5px; padding: 7px 14px !important; border-radius: var(--r-full) !important; cursor: pointer; border: 1.5px solid rgba(20,20,19,0.30) !important; background: transparent !important; color: rgba(20,20,19,0.65) !important; text-transform: none; line-height: 1.2; width: auto; min-width: 0; appearance: none; -webkit-appearance: none; transition: all 0.2s var(--ease-out); }
+.cs-lesson .cs-sort-btn:hover:not(:disabled) { border-color: #141413 !important; color: #141413 !important; }
+.cs-lesson .cs-sort-btn.cs-correct { background: #788c5d !important; border-color: #788c5d !important; color: #faf9f5 !important; }
+.cs-lesson .cs-sort-btn.cs-wrong { background: rgba(217,119,87,0.15) !important; border-color: #d97757 !important; color: #d97757 !important; }
+.cs-lesson .cs-sort-btn:disabled { cursor: default; }
+.cs-lesson .cs-sort-feedback { margin-top: 6px; font-family: 'Lora', Georgia, serif !important; font-size: 13.5px; line-height: 1.55; color: rgba(20,20,19,0.65) !important; padding: 0 2px; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.3s, max-height 0.3s; grid-column: 1 / -1; }
+.cs-lesson .cs-sort-feedback.cs-visible { opacity: 1; max-height: 160px; margin-top: 8px; }
+.cs-lesson .cs-sort-summary { margin-top: 26px; padding: 22px 26px; border-radius: var(--r-md); background: #141413 !important; color: #faf9f5 !important; font-family: 'Lora', Georgia, serif !important; font-size: 15px; line-height: 1.65; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.4s, max-height 0.4s, padding 0.4s, margin-top 0.4s; }
+.cs-lesson .cs-sort-summary.cs-visible { opacity: 1; max-height: 400px; }
+.cs-lesson .cs-sort-summary strong { color: #d97757 !important; font-size: 15px !important; font-weight: 600; font-style: normal; }
+
+/* ─── PRACTICE SUGGESTION ─── */
+.cs-lesson .cs-practice { background: rgba(120,140,93,0.10) !important; border: 1.5px solid rgba(120,140,93,0.35); border-radius: 14px; padding: 18px 22px; display: flex; gap: 14px; align-items: flex-start; margin: 6px 0 22px; }
+.cs-lesson .cs-practice-icon-wrap { width: 32px; height: 32px; border-radius: 8px; background: rgba(120,140,93,0.20) !important; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.cs-lesson .cs-practice-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #788c5d !important; margin-bottom: 4px; }
+.cs-lesson .cs-practice-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.65; color: rgba(20,20,19,0.75) !important; margin: 0; }
+.cs-lesson .cs-practice-body strong { color: #141413 !important; font-weight: 600; }
+
+/* ─── CLOSE BLOCK ─── */
+.cs-lesson .cs-close { background: #141413 !important; color: #faf9f5 !important; padding: 64px 56px; border-radius: 24px; margin-top: 48px; }
+.cs-lesson .cs-close-eye { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(250,249,245,0.40) !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: clamp(26px, 3.6vw, 40px) !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -1px; color: #faf9f5 !important; margin: 0 !important; }
+.cs-lesson .cs-close-h em { color: #d97757 !important; font-family: 'Poppins', Arial, sans-serif !important; font-style: normal !important; font-weight: 800 !important; font-size: inherit !important; line-height: inherit !important; }
+.cs-lesson .cs-close-rule { width: 40px; height: 3px; background: #d97757; border-radius: 2px; margin: 18px 0 26px; }
+.cs-lesson .cs-close-pull { font-family: 'Lora', Georgia, serif !important; font-size: 18px; font-style: normal; line-height: 1.65; color: rgba(250,249,245,0.70) !important; max-width: 640px; margin: 0 0 32px !important; }
+.cs-lesson .cs-close-pull strong { font-style: italic; color: #faf9f5 !important; font-weight: 600; }
+.cs-lesson .cs-close-next { background: rgba(250,249,245,0.06) !important; border: 1.5px solid rgba(250,249,245,0.12); border-radius: var(--r-lg); padding: 22px 26px; max-width: 620px; }
+.cs-lesson .cs-close-next-lbl { font-family: 'Poppins', Arial, sans-serif !important; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #d97757 !important; margin-bottom: 8px; }
+.cs-lesson .cs-close-next-h { font-family: 'Poppins', Arial, sans-serif !important; font-size: 16px; font-weight: 700; color: #faf9f5 !important; line-height: 1.35; margin-bottom: 8px; }
+.cs-lesson .cs-close-next-body { font-family: 'Lora', Georgia, serif !important; font-size: 14px; line-height: 1.6; color: rgba(250,249,245,0.70) !important; margin: 0; }
+
+/* ─── QUIZ PROGRESS + SCORE ─── */
+.cs-lesson .cs-sort-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cs-lesson .cs-sort-track { flex: 1; height: 6px; border-radius: var(--r-full); background: var(--sand); overflow: hidden; }
+.cs-lesson .cs-sort-fill { height: 100%; width: 0; border-radius: var(--r-full); background: var(--rust); transition: width 0.45s var(--ease-out); }
+.cs-lesson .cs-sort-count { font-family: 'Poppins', Arial, sans-serif !important; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: var(--ink-55) !important; white-space: nowrap; }
+.cs-lesson .cs-sort-count strong { color: var(--ink) !important; }
+.cs-lesson .cs-sort-row.cs-just-correct { animation: csPop 0.4s var(--ease-out); }
+@keyframes csPop { 0% { transform: scale(1); } 40% { transform: scale(1.012); } 100% { transform: scale(1); } }
+.cs-lesson .cs-sort-summary .cs-score-line { display: block; margin-bottom: 8px; font-family: 'Poppins', Arial, sans-serif !important; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: var(--sage) !important; }
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+  .cs-lesson .cs-reveal { opacity: 1 !important; }
+  .cs-lesson .cs-reveal.cs-in { animation: none !important; }
+  .cs-lesson *, .cs-lesson *::before, .cs-lesson *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .cs-lesson .cs-hero { padding: 48px 28px 56px; border-radius: var(--r-md); margin-bottom: 40px; }
+  .cs-lesson .cs-section { margin-bottom: 48px; }
+  .cs-lesson .cs-fit { grid-template-columns: 1fr; gap: 14px; }
+  .cs-lesson .cs-sort-row { grid-template-columns: 1fr; gap: 8px; }
+  .cs-lesson .cs-sort-row .cs-sort-btn { justify-self: start; }
+  .cs-lesson .cs-close { padding: 48px 28px; border-radius: var(--r-md); }
+}
+@media (max-width: 480px) {
+  .cs-lesson .cs-hero { padding: 36px 20px 44px; }
+  .cs-lesson .cs-hero-lede, .cs-lesson .cs-lede, .cs-lesson .cs-body { font-size: 15.5px; }
+  .cs-lesson .cs-close { padding: 36px 22px; }
+}
+
+  /* Expand removed — flow steps always open */
+  .cs-lesson .cs-flow-step { cursor: default !important; }
+  .cs-lesson .cs-flow-step:hover { background: transparent !important; }
+  .cs-lesson .cs-flow-h::after { display: none !important; }
+  .cs-lesson .cs-flow-detail { max-height: none !important; opacity: 1 !important; margin-top: 10px !important; padding-left: 14px !important; }
+  /* Expand removed — anatomy cells always open */
+  .cs-lesson .cs-anatomy-cell { cursor: default !important; }
+  .cs-lesson .cs-anatomy-cell:hover { background: transparent !important; }
+  .cs-lesson .cs-anat-detail { max-height: none !important; opacity: 1 !important; margin-top: 10px !important; }
+
+  /* ─── STATIC OVERRIDES ─────────────────────────────────────────── */
+
+  /* 1. Hero eyebrow ("Lesson x of x"): no slide-in or line-draw animation */
+  .cs-lesson .cs-hero-eye.cs-reveal       { opacity: 1 !important; }
+  .cs-lesson .cs-hero-eye.cs-reveal.cs-in { animation: none !important; opacity: 1 !important; }
+  .cs-lesson .cs-hero-eye::before         { transition: none !important; animation: none !important; width: 28px !important; }
+  .cs-lesson .cs-hero.cs-lit .cs-hero-eye::before { animation: none !important; }
+
+  /* 2. True/false questions: no progress bar */
+  .cs-lesson .cs-sort-progress { display: none !important; }
+
+  /* 3. No hover-state animations */
+  .cs-lesson .cs-fit-card:hover                   { transform: none !important; box-shadow: none !important; }
+  .cs-lesson .cs-fit-card.cs-accent:hover         { box-shadow: none !important; border-color: #141413 !important; }
+  .cs-lesson .cs-flow-step:hover                  { background: transparent !important; }
+  .cs-lesson .cs-flow-step:hover .cs-flow-num     { transform: none !important; }
+  .cs-lesson .cs-anatomy-cell:hover               { background: transparent !important; }
+  
+  
+  
+
+  /* ─── END STATIC OVERRIDES ─────────────────────────────────────── */
+
+</style>
+</div>
+<article class="cs-lesson"><!-- ═══ HERO ═══ --><header class="cs-hero">
+<div class="cs-hero-eye cs-reveal cs-d-1">LESSON 1 OF 3 · PRODUCT FOUNDATIONS</div>
+<h1 class="cs-hero-h1 cs-reveal cs-d-2">Claude Code: an agent <em>built for the codebase</em></h1>
+<p class="cs-hero-lede cs-reveal cs-d-3">By the end of this lesson, you can explain what Claude Code is, how it operates inside a repository, and why that's different from a chat interface.</p>
+</header><!-- ═══ SECTION 1: WHAT IT IS ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">What it is</div>
+<h2 class="cs-h2 cs-reveal">Claude Code works inside the codebase. That changes what it can <em>actually do</em>.</h2>
+<p class="cs-lede cs-reveal">Most AI tools sit outside the work. Claude Code sits inside it.</p>
+<div class="cs-fit cs-reveal">
+<div class="cs-fit-card">
+<div class="cs-fit-lbl">Chat interface</div>
+<div class="cs-fit-h">Answers questions. Generates text.</div>
+<div class="cs-fit-b">No access to your files, terminal, or project context. It's stateless between messages, useful for drafting and explaining but not for building.</div>
+</div>
+<div class="cs-fit-card cs-accent">
+<div class="cs-fit-lbl">Claude Code</div>
+<div class="cs-fit-h">Reads, edits, runs, and loops.</div>
+<div class="cs-fit-b">Reads and writes files directly, runs bash commands, and edits across the codebase. Maintains session context and keeps working until the task is done.</div>
+</div>
+</div>
+</section>
+<!-- ═══ SECTION 2: HOW IT WORKS ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">How it works</div>
+<h2 class="cs-h2 cs-reveal">It reads, plans, acts, and checks with you <em>before it keeps going</em>.</h2>
+<p class="cs-lede cs-reveal">Claude Code doesn't generate code and stop. It works in a loop until the task is complete or you pause it.</p>
+<div class="cs-flow cs-reveal" id="csFlow">
+<div class="cs-flow-step" data-flow="1">
+<div class="cs-flow-num">1</div>
+<div class="cs-flow-content">
+<div class="cs-flow-h">Observe</div>
+<div class="cs-flow-b">Reads the relevant files, terminal context, and project history. Builds an understanding of the current state before planning anything.</div>
+<div class="cs-flow-detail">In practice: it greps the codebase, opens the files it judges relevant, and reads recent terminal output. It does not assume the structure of your project; it looks first.</div>
+</div>
+</div>
+<div class="cs-flow-step" data-flow="2">
+<div class="cs-flow-num">2</div>
+<div class="cs-flow-content">
+<div class="cs-flow-h">Plan</div>
+<div class="cs-flow-b">Breaks the task into steps. Decides which files to touch, which commands to run, and in what order.</div>
+<div class="cs-flow-detail">For larger tasks it can surface the plan for your review before acting, so you approve the approach rather than reacting to changes after they land.</div>
+</div>
+</div>
+<div class="cs-flow-step" data-flow="3">
+<div class="cs-flow-num">3</div>
+<div class="cs-flow-content">
+<div class="cs-flow-h">Act</div>
+<div class="cs-flow-b">Edits files, runs bash commands, calls tools. Every action is logged and visible in the terminal, not simulated output in a chat window.</div>
+<div class="cs-flow-detail">Each tool call is a real operation on the machine. You see the diff, the command, and its output, which is what makes the work auditable rather than opaque.</div>
+</div>
+</div>
+<div class="cs-flow-step" data-flow="4">
+<div class="cs-flow-num cs-terminal">4</div>
+<div class="cs-flow-content">
+<div class="cs-flow-h">Verify</div>
+<div class="cs-flow-b">Surfaces the result and waits for your approval. If something needs correcting, it loops back to Observe. You stay in control of the cycle.</div>
+<div class="cs-flow-detail">Failed test? Unexpected output? It feeds that back into a fresh Observe pass and tries again, until the task is done or you pause it.</div>
+</div>
+</div>
+<div class="cs-flow-loop">Verify feeds back into Observe. The loop runs until the task is <strong>done</strong> or you pause it.</div>
+</div>
+<p class="cs-body cs-reveal" style="margin-top: 22px;">The loop doesn't stop until the task is done or you pause it. Every tool call (file edit, bash command, search) is logged and reviewable. That's what makes autonomous operation safe to authorize.</p>
+</section>
+<!-- ═══ SECTION 3: WHERE IT RUNS ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Where it runs</div>
+<h2 class="cs-h2 cs-reveal">The CLI is the core. Everything else is a <em>wrapper around the same agent</em>.</h2>
+<p class="cs-lede cs-reveal">Same model. Same agentic loop. The surface changes the integration point, not the intelligence.</p>
+<p class="cs-lede cs-reveal">The four surfaces share the same model and agent loop. One important distinction: the CLI has native filesystem and terminal access at the operating system level. Desktop, Web, and Mobile reach those same capabilities only when the developer explicitly invokes Claude Code's agent tooling from within those surfaces, not directly from the host OS. That difference in access surface matters when scoping what a deployment can do.</p>
+<div class="cs-anatomy-grid cs-reveal" id="csAnatomy">
+<div class="cs-anatomy-cell" data-anat="1">
+<div class="cs-anat-num">01</div>
+<div class="cs-anat-h">CLI<span class="cs-anat-tag cs-native">Native access</span></div>
+<div class="cs-anat-b">Native terminal access with the full Claude Code capability set. The primary interface for most developer workflows and the reference point for all configuration decisions.</div>
+<div class="cs-anat-detail"><strong>Access surface:</strong> direct, at the operating-system level. Filesystem and terminal are available without any extra invocation. This is the baseline every other surface is measured against.</div>
+</div>
+<div class="cs-anatomy-cell" data-anat="2">
+<div class="cs-anat-num">02</div>
+<div class="cs-anat-h">IDE Extensions<span class="cs-anat-tag cs-native">Native access</span></div>
+<div class="cs-anat-b">Available for VS Code and JetBrains, surfacing the same agent inline with the editor. Reduces context switching without changing what Claude Code can do.</div>
+<div class="cs-anat-detail"><strong>Access surface:</strong> same as the CLI, since the extension runs the local agent. The editor is a wrapper, not a lighter version of the product.</div>
+</div>
+<div class="cs-anatomy-cell" data-anat="3">
+<div class="cs-anat-num">03</div>
+<div class="cs-anat-h">Agent SDK<span class="cs-anat-tag cs-native">Native access</span></div>
+<div class="cs-anat-b">Programmatic access for pipeline and automation use cases. Lets engineering teams embed Claude Code into CI/CD, tooling, or multi-agent workflows.</div>
+<div class="cs-anat-detail"><strong>Access surface:</strong> whatever the host environment grants. In CI/CD it has the runner's access; the scope is defined by where you run it.</div>
+</div>
+<div class="cs-anatomy-cell" data-anat="4">
+<div class="cs-anat-num">04</div>
+<div class="cs-anat-h">Desktop / Web / Mobile<span class="cs-anat-tag cs-scoped">Scoped access</span></div>
+<div class="cs-anat-b">Runs tasks in the cloud, without requiring a local environment. Suited for business-facing work that doesn't need filesystem or terminal access.</div>
+<div class="cs-anat-detail"><strong>Access surface:</strong> reaches filesystem and terminal only when the developer explicitly invokes the agent tooling, not directly from the host OS. This is the distinction that matters when scoping a deployment.</div>
+</div>
+</div>
+</section>
+<!-- ═══ INTERACTION: SORT / TRUE-FALSE ═══ -->
+<section class="cs-section">
+<div class="cs-eyebrow cs-reveal">Check your understanding</div>
+<h2 class="cs-h2 cs-reveal">What's true about Claude Code?</h2>
+<div class="cs-sort-prompt cs-reveal">Activity · True or false? Select an answer for each statement.</div>
+<div class="cs-sort-progress cs-reveal">
+<div class="cs-sort-track">
+<div class="cs-sort-fill" id="csSortFill"></div>
+</div>
+<div class="cs-sort-count" id="csSortCount"><strong>0</strong> of 3 answered</div>
+</div>
+<div class="cs-sort-list cs-reveal" id="csSortList">
+<div class="cs-sort-row" data-correct="false" data-id="r1">
+<div class="cs-sort-statement">"Claude Code uses a different model tier than Claude.ai."</div>
+<button class="cs-sort-btn" data-pick="true" type="button">True</button> <button class="cs-sort-btn" data-pick="false" type="button">False</button>
+<div class="cs-sort-feedback" id="cs-fb-r1">False. Claude Code runs on the same model family (Haiku, Sonnet, Opus) as every other Claude product. Model choice is a configuration decision made at deployment time, not something baked into the product itself. The common misconception here is that "developer tool" implies a specialized or stripped-down model. It doesn't. You're configuring access to the same model lineup, and you can run Opus through Claude Code just as you can through Claude.ai.</div>
+</div>
+<div class="cs-sort-row" data-correct="true" data-id="r2">
+<div class="cs-sort-statement">"Claude Code can run bash commands and edit files on the machine where it's installed."</div>
+<button class="cs-sort-btn" data-pick="true" type="button">True</button> <button class="cs-sort-btn" data-pick="false" type="button">False</button>
+<div class="cs-sort-feedback" id="cs-fb-r2">True. This is what separates an agent from a chat window: Claude Code has tools that interact with the real environment, including the filesystem, the terminal, and external APIs. Those tools are configurable and can be scoped or restricted by the admin. If you answered False, the likely confusion is that "AI tool" sounds like it generates output for you to copy-paste. Claude Code doesn't stop at generating code; it writes the file, runs the test, and reads the result, all on the machine where it's running.</div>
+</div>
+<div class="cs-sort-row" data-correct="false" data-id="r3">
+<div class="cs-sort-statement">"The IDE extension gives Claude Code different capabilities than the CLI."</div>
+<button class="cs-sort-btn" data-pick="true" type="button">True</button> <button class="cs-sort-btn" data-pick="false" type="button">False</button>
+<div class="cs-sort-feedback" id="cs-fb-r3">False. The IDE extension and the CLI call the same agent, run on the same model, and have access to the same tool set. The surface changes the integration point, which is how you invoke Claude Code and where the output appears, not the underlying capability. If you answered True, the likely reason is that the terminal feels more "technical" and therefore more powerful. That intuition is wrong here. An IDE extension running in VS Code is not a lighter version; it's the same agent surfaced in a different wrapper. The distinction that does matter is the access surface, not the surface label. See the anatomy grid above for that nuance.</div>
+</div>
+</div>
+<div class="cs-sort-summary" id="csSortSummary"><strong>The framing to carry forward:</strong> Claude Code is the same agent regardless of access point. The surfaces are wrappers. The intelligence, the loop, and the tool set are constant. What varies is the integration. Keep that in your back pocket for the first client conversation.</div>
+</section>
+<!-- ═══ PRACTICE ═══ -->
+<section class="cs-section"></section>
+<!-- ═══ LESSON CLOSE ═══ --><footer class="cs-close">
+<div class="cs-close-eye cs-reveal">Lesson 1 of 3 complete</div>
+<h2 class="cs-close-h cs-reveal">You know what it is. <em>Now choose the right model.</em></h2>
+<div class="cs-close-rule cs-reveal"> </div>
+<p class="cs-close-pull cs-reveal">You can explain what Claude Code is, how the <strong>agentic loop</strong> works, and why it's categorically different from a chat interface, regardless of which surface the client or developer is using.</p>
+<div class="cs-close-next cs-reveal">
+<div class="cs-close-next-lbl">Up next · Lesson 2</div>
+<div class="cs-close-next-h">Claude family model selection and tradeoffs</div>
+<p class="cs-close-next-body">Haiku, Sonnet, Opus: how to pick the right model for a client's workload and defend that choice on cost, speed, and capability.</p>
+</div>
+</footer></article>
+<p>
+<script>
+(function () {
+  var root = document.querySelector('.cs-lesson');
+  if (!root) return;
+
+  // Reveal animation. Items with .cs-reveal gain .cs-in when scrolled into view.
+  // Falls back to immediate reveal if IntersectionObserver is not available.
+  var els = root.querySelectorAll('.cs-reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('cs-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('cs-in'); });
+  }
+
+  // Hero: trigger accent-line draw + headline underline on load.
+  var hero = root.querySelector('.cs-hero');
+  if (hero) { requestAnimationFrame(function () { hero.classList.add('cs-lit'); }); }
+
+
+
+  // SORT / TRUE-FALSE interaction via event delegation.
+  // No inline onclick handlers.
+  var sortList = root.querySelector('#csSortList');
+  if (sortList) {
+    var sortState = {};
+    var rows = sortList.querySelectorAll('.cs-sort-row');
+    var total = rows.length;
+    var fill = root.querySelector('#csSortFill');
+    var count = root.querySelector('#csSortCount');
+    rows.forEach(function (row) { sortState[row.dataset.id] = null; });
+
+    function answered() { return Object.keys(sortState).filter(function (k) { return sortState[k] !== null; }).length; }
+    function correctCount() {
+      var n = 0;
+      sortList.querySelectorAll('.cs-sort-row').forEach(function (r) {
+        if (sortState[r.dataset.id] !== null && r.dataset.correct === sortState[r.dataset.id]) n++;
+      });
+      return n;
+    }
+
+    sortList.addEventListener('click', function (e) {
+      var btn = e.target.closest('.cs-sort-btn');
+      if (!btn) return;
+      var row = btn.closest('.cs-sort-row');
+      if (!row) return;
+      var id = row.dataset.id;
+      if (sortState[id] !== null) return;
+      var pick = btn.dataset.pick;
+      var correct = row.dataset.correct === pick;
+      sortState[id] = pick;
+      btn.classList.add(correct ? 'cs-correct' : 'cs-wrong');
+      row.querySelectorAll('.cs-sort-btn').forEach(function (b) { b.disabled = true; });
+      if (correct) {
+        row.classList.add('cs-answered', 'cs-just-correct');
+        row.addEventListener('animationend', function () { row.classList.remove('cs-just-correct'); }, { once: true });
+      }
+      var fb = root.querySelector('#cs-fb-' + id);
+      if (fb) fb.classList.add('cs-visible');
+
+      // Update progress.
+      var done = answered();
+      if (fill) fill.style.width = (done / total * 100) + '%';
+      if (count) count.innerHTML = '<strong>' + done + '</strong> of ' + total + ' answered';
+
+      if (done === total) {
+        var s = root.querySelector('#csSortSummary');
+        if (s) {
+          if (!s.querySelector('.cs-score-line')) {
+            var score = document.createElement('span');
+            score.className = 'cs-score-line';
+            score.textContent = 'You got ' + correctCount() + ' of ' + total + ' right.';
+            s.insertBefore(score, s.firstChild);
+          }
+          s.classList.add('cs-visible');
+        }
+      }
+    });
+  }
+
+})();
+</script>
+</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

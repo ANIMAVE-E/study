@@ -1,0 +1,114 @@
+[
+  {
+    "lesson": "Welcome to the course",
+    "status": "saved",
+    "text_chars": 211,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Introducing MCP",
+    "status": "saved",
+    "text_chars": 3137,
+    "videos": 0,
+    "images": 5,
+    "missing_images": 0
+  },
+  {
+    "lesson": "MCP clients",
+    "status": "saved",
+    "text_chars": 2881,
+    "videos": 0,
+    "images": 5,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Project setup",
+    "status": "video unavailable; project ZIPs saved",
+    "text_chars": 1262,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Defining tools with MCP",
+    "status": "saved",
+    "text_chars": 3696,
+    "videos": 0,
+    "images": 1,
+    "missing_images": 0
+  },
+  {
+    "lesson": "The server inspector",
+    "status": "saved",
+    "text_chars": 2479,
+    "videos": 0,
+    "images": 1,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Course satisfaction survey",
+    "status": "interactive survey",
+    "text_chars": 7296,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Implementing a client",
+    "status": "saved",
+    "text_chars": 3001,
+    "videos": 0,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Defining resources",
+    "status": "saved",
+    "text_chars": 3149,
+    "videos": 0,
+    "images": 6,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Accessing resources",
+    "status": "saved",
+    "text_chars": 2473,
+    "videos": 0,
+    "images": 1,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Defining prompts",
+    "status": "saved",
+    "text_chars": 3255,
+    "videos": 0,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Prompts in the client",
+    "status": "saved",
+    "text_chars": 2327,
+    "videos": 0,
+    "images": 2,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Final assessment on MCP",
+    "status": "interactive assessment",
+    "text_chars": 7280,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "MCP review",
+    "status": "saved",
+    "text_chars": 2453,
+    "videos": 0,
+    "images": 1,
+    "missing_images": 0
+  }
+]

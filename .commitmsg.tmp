@@ -1,0 +1,12 @@
+Study Lab: offline reader for two Claude learning paths
+
+239 lessons across 21 courses. 120 lessons carry a visual; 61 are full
+step-throughs with a mutating stage, a metaphor, a worked example, a predict
+beat and a live model panel.
+
+- site/      app reading images from the course folders
+- deploy/    self-contained build (images copied in, no server needed)
+- build.py   generates content.js from the lesson markdown
+- docs       DESIGN-BRAIN, VISUAL-LEARNING-METHOD, PLAN-v2
+
+Private study copy: the lesson files are third-party course material.

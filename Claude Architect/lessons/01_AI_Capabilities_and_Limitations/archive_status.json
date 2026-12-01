@@ -1,0 +1,114 @@
+[
+  {
+    "lesson": "Intro to AI Capabilities and Limitations",
+    "status": "saved",
+    "text_chars": 3288,
+    "videos": 1,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "What We Mean by AI",
+    "status": "saved",
+    "text_chars": 4339,
+    "videos": 1,
+    "images": 4,
+    "missing_images": 0
+  },
+  {
+    "lesson": "How AI Gets Its Character",
+    "status": "saved",
+    "text_chars": 4458,
+    "videos": 1,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Next Token Prediction",
+    "status": "saved",
+    "text_chars": 5471,
+    "videos": 1,
+    "images": 1,
+    "missing_images": 1
+  },
+  {
+    "lesson": "Try it out",
+    "status": "saved",
+    "text_chars": 4056,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Knowledge",
+    "status": "saved",
+    "text_chars": 5870,
+    "videos": 1,
+    "images": 1,
+    "missing_images": 1
+  },
+  {
+    "lesson": "Try it out",
+    "status": "saved",
+    "text_chars": 5879,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Working Memory",
+    "status": "saved",
+    "text_chars": 5694,
+    "videos": 1,
+    "images": 1,
+    "missing_images": 1
+  },
+  {
+    "lesson": "Try it out",
+    "status": "saved",
+    "text_chars": 3547,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Steerability",
+    "status": "saved",
+    "text_chars": 5837,
+    "videos": 1,
+    "images": 1,
+    "missing_images": 1
+  },
+  {
+    "lesson": "Try it out",
+    "status": "saved",
+    "text_chars": 899,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "When Properties Collide",
+    "status": "saved",
+    "text_chars": 3790,
+    "videos": 1,
+    "images": 4,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Next Steps",
+    "status": "saved",
+    "text_chars": 3478,
+    "videos": 1,
+    "images": 4,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Course Quiz",
+    "status": "interactive quiz",
+    "text_chars": 10,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  }
+]

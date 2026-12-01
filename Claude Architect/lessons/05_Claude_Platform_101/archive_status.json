@@ -1,0 +1,114 @@
+[
+  {
+    "lesson": "What is the Claude Platform?",
+    "status": "saved",
+    "text_chars": 4246,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Your first API call",
+    "status": "saved",
+    "text_chars": 3299,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Choosing the right model",
+    "status": "saved",
+    "text_chars": 4797,
+    "videos": 1,
+    "images": 2,
+    "missing_images": 0
+  },
+  {
+    "lesson": "The agent loop explained",
+    "status": "saved",
+    "text_chars": 5604,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "What is tool use?",
+    "status": "saved",
+    "text_chars": 8403,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "What is thinking?",
+    "status": "saved",
+    "text_chars": 3922,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Built-in tools",
+    "status": "saved",
+    "text_chars": 4499,
+    "videos": 1,
+    "images": 2,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Skills",
+    "status": "saved",
+    "text_chars": 4516,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "MCP",
+    "status": "saved",
+    "text_chars": 5059,
+    "videos": 1,
+    "images": 2,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Context management",
+    "status": "saved",
+    "text_chars": 3964,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "What are managed agents?",
+    "status": "saved",
+    "text_chars": 5561,
+    "videos": 1,
+    "images": 4,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Building your first managed agent",
+    "status": "saved",
+    "text_chars": 7214,
+    "videos": 1,
+    "images": 3,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Building with Claude Code",
+    "status": "saved",
+    "text_chars": 2460,
+    "videos": 1,
+    "images": 2,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Claude Platform 101 Quiz",
+    "status": "interactive quiz",
+    "text_chars": 10,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  }
+]

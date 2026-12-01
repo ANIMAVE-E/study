@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementing a client</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Implementing a client</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296696">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-model-context-protocol/296696</a>. Videos and external links need internet access.</p>
+
+<p>Now that we have our MCP server working, it's time to build the client side. The client is what allows our application code to communicate with the MCP server and access its functionality.</p>
+<h2>Understanding the Client Architecture</h2>
+<p>In most real-world projects, you'll either implement an MCP client or an MCP server - not both. We're building both in this project just so you can see how they work together.</p>
+<img src="assets/09_006_Implementing_a_Client_01_1749849285296.png"/>
+<p>The MCP client consists of two main components:</p>
+<ul>
+<li><strong>MCP Client</strong> - A custom class we create to make using the session easier</li>
+<li><strong>Client Session</strong> - The actual connection to the server (part of the MCP Python SDK)</li>
+</ul>
+<img src="assets/09_006_Implementing_a_Client_02_1749849285884.png"/>
+<p>The client session requires careful resource management - we need to properly clean up connections when we're done. That's why we wrap it in our own class that handles all the cleanup automatically.</p>
+<h2>How the Client Fits Into Our Application</h2>
+<p>Remember our application flow diagram? The client is what enables our code to interact with the MCP server at two key points:</p>
+<img src="assets/09_006_Implementing_a_Client_06_1749849286672.png"/>
+<p>Our CLI code uses the client to:</p>
+<ul>
+<li>Get a list of available tools to send to Claude</li>
+<li>Execute tools when Claude requests them</li>
+</ul>
+<h2>Implementing Core Client Functions</h2>
+<p>We need to implement two essential functions: <code>list_tools()</code> and <code>call_tool()</code>.</p>
+<h3>List Tools Function</h3>
+<p>This function gets all available tools from the MCP server:</p>
+<pre><code>async def list_tools(self) -&gt; list[types.Tool]:
+    result = await self.session().list_tools()
+    return result.tools</code></pre>
+<p>It's straightforward - we access our session (the connection to the server), call the built-in <code>list_tools()</code> method, and return the tools from the result.</p>
+<h3>Call Tool Function</h3>
+<p>This function executes a specific tool on the server:</p>
+<pre><code>async def call_tool(
+    self, tool_name: str, tool_input: dict
+) -&gt; types.CallToolResult | None:
+    return await self.session().call_tool(tool_name, tool_input)</code></pre>
+<p>We pass the tool name and input parameters (provided by Claude) to the server and return the result.</p>
+<h2>Testing the Client</h2>
+<p>The client file includes a simple test harness at the bottom. You can run it directly to verify everything works:</p>
+<pre><code>uv run mcp_client.py</code></pre>
+<p>This will connect to your MCP server and print out the available tools. You should see output showing your tool definitions, including descriptions and input schemas.</p>
+<h2>Putting It All Together</h2>
+<p>Once the client functions are implemented, you can test the complete flow by running your main application:</p>
+<pre><code>uv run main.py</code></pre>
+<p>Try asking: "What is the contents of the report.pdf document?"</p>
+<p>Here's what happens behind the scenes:</p>
+<ol>
+<li>Your application uses the client to get available tools</li>
+<li>These tools are sent to Claude along with your question</li>
+<li>Claude decides to use the read_doc_contents tool</li>
+<li>Your application uses the client to execute that tool</li>
+<li>The result is returned to Claude, who then responds to you</li>
+</ol>
+<p>The client acts as the bridge between your application logic and the MCP server's functionality, making it easy to integrate powerful tools into your AI workflows.</p>
+</body></html>

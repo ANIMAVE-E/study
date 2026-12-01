@@ -1,0 +1,61 @@
+{
+  "screens": 9,
+  "source": "https://anthropic-partners.skilljar.com/content/wp/4hdejjwplbrm/24vksehhc4yj1/Associate_M6_vF2.html",
+  "interactive_module": "MODULE_OFFLINE.html",
+  "items": [
+    {
+      "index": 1,
+      "title": "Governance, Risk & Responsible Use",
+      "status": "saved",
+      "textLength": 2502
+    },
+    {
+      "index": 2,
+      "title": "Appropriate vs Inappropriate Use Cases",
+      "status": "saved",
+      "textLength": 5024
+    },
+    {
+      "index": 3,
+      "title": "Skill Trust and Feature-Level Risk",
+      "status": "saved",
+      "textLength": 3974
+    },
+    {
+      "index": 4,
+      "title": "Data Sensitivity, Privacy & Feature Controls",
+      "status": "saved",
+      "textLength": 6215
+    },
+    {
+      "index": 5,
+      "title": "Organizational Policies and Diligence as a Habit",
+      "status": "saved",
+      "textLength": 1979
+    },
+    {
+      "index": 6,
+      "title": "Ethical Implications: Bias, Fairness, Transparency",
+      "status": "saved",
+      "textLength": 2892
+    },
+    {
+      "index": 7,
+      "title": "Module 6 Quiz: Governance & Responsible Use",
+      "status": "interactive",
+      "textLength": 3001
+    },
+    {
+      "index": 8,
+      "title": "Key Takeaways",
+      "status": "saved",
+      "textLength": 1514
+    },
+    {
+      "index": 9,
+      "title": "Congrats! YouΓÇÖve successfully completed this module.",
+      "status": "saved",
+      "textLength": 1742
+    }
+  ]
+}

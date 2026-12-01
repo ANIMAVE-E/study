@@ -1,0 +1,118 @@
+[
+  {
+    "index": 1,
+    "title": "Intro to AI Capabilities and Limitations",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/Sj1yynxA9hw"
+    ],
+    "downloads": 1
+  },
+  {
+    "index": 2,
+    "title": "What We Mean by AI",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/AiiiyYiEJa4"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 3,
+    "title": "How AI Gets Its Character",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/6jRk3nC4-xI"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 4,
+    "title": "Next Token Prediction",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/kl0gunXTvyk"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 5,
+    "title": "Try it out",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 6,
+    "title": "Knowledge",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/iSLdQXeKbHs"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 7,
+    "title": "Try it out",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 8,
+    "title": "Working Memory",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/QJjt4wF4iHM"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 9,
+    "title": "Try it out",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 10,
+    "title": "Steerability",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/M_RwSRmp220"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 11,
+    "title": "Try it out",
+    "status": "saved",
+    "videos": [],
+    "downloads": 0
+  },
+  {
+    "index": 12,
+    "title": "When Properties Collide",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/SPkg5WRfnEE"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 13,
+    "title": "Next Steps",
+    "status": "saved",
+    "videos": [
+      "https://www.youtube.com/embed/F7ciHDKAlCA"
+    ],
+    "downloads": 0
+  },
+  {
+    "index": 14,
+    "title": "Course Quiz",
+    "status": "interactive",
+    "videos": [],
+    "downloads": 0
+  }
+]

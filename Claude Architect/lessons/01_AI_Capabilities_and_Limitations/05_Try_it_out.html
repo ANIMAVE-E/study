@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it out</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Try it out</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/ai-capabilities-and-limitations/456450">https://anthropic-partners.skilljar.com/path/claude-architect/ai-capabilities-and-limitations/456450</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Text Your Friend Markov</title>
+<style>
+/* ============================================================
+   Text Your Friend Markov — Anthropic brand reskin
+   Sky→Clay palette, Anthropic Sans/Serif
+   ============================================================ */
+
+:root {
+  --cap: #6A9BCC;
+  --cap-soft: #CBCADB;
+  --mid: #F0EEE6;
+  --lim-soft: #E3DACC;
+  --lim: #D97757;
+
+  --ink:   #141413;
+  --ink-2: #3D3D3A;
+  --ink-3: #73726C;
+  --ink-4: #7A7870;
+  --paper: #FAF9F5;
+  --surface: #FFFFFF;
+  --border: rgba(20,20,19,0.12);
+  --border-soft: rgba(20,20,19,0.06);
+
+  --accent: #6A9BCC;
+  --accent-light: rgba(106,155,204,0.12);
+  --accent-dark: #4A7CAD;
+  --warm: #D97757;
+  --warm-light: rgba(217,119,87,0.1);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight: 430;
+  font-size: 18px;
+  line-height: 1.7;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ========== Article layout ========== */
+.article {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+}
+
+.article-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-header h1 {
+  font-family: var(--font-claude-response, 'Anthropic Serif', Georgia, serif);
+  font-weight: 400;
+  font-size: 48px;
+  font-variation-settings: 'opsz' 48;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.article-topic {
+  font-size: 20px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+.article-topic .suffix {
+  color: var(--ink-4);
+  font-size: 17px;
+}
+
+h2 {
+  font-family: Georgia,serif;
+  font-weight: 400;
+  font-size: 32px;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.01em;
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-family: Georgia,serif;
+  font-weight: 400;
+  font-size: 24px;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+p { margin-bottom: 1.25rem; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+section { margin-bottom: 4rem; }
+
+.intro-personal {
+  font-style: italic;
+  color: var(--ink-3);
+  margin-bottom: 2rem;
+}
+
+/* ========== Divider ========== */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+  margin: 2rem 0;
+}
+.divider svg { width: 120px; height: 12px; opacity: 0.4; }
+
+/* ========== Phone frame ========== */
+.phone-frame {
+  background: #F2F2F7;
+  border-radius: 28px;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  max-width: 380px;
+  margin: 2rem auto;
+  position: relative;
+}
+.phone-notch {
+  width: 72px; height: 5px;
+  background: var(--ink);
+  border-radius: 3px;
+  margin: 0 auto 12px;
+  opacity: 0.25;
+}
+.phone-screen {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  min-height: 100px;
+  border: 1px solid rgba(199,199,204,0.6);
+}
+.message-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  min-height: 80px;
+  padding: 10px 0;
+}
+.message-bubble {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 18px 18px 4px 18px;
+  padding: 8px 16px;
+  display: inline-block;
+  max-width: 85%;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.message-bubble.incoming {
+  background: #F2F2F7;
+  color: var(--ink);
+  border-radius: 18px 18px 18px 4px;
+  align-self: flex-start;
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  opacity: 0.6;
+  font-weight: 300;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.prediction-row {
+  display: flex;
+  gap: 1px;
+  background: rgba(199,199,204,0.6);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: 12px 0;
+}
+.prediction-btn {
+  flex: 1;
+  background: #FCFCFE;
+  border: none;
+  padding: 10px 8px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  min-height: 40px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.prediction-btn:hover { background: #E8E8ED; }
+.prediction-btn:active,
+.prediction-btn.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+.reset-btn {
+  display: block;
+  margin: 10px auto 0;
+  background: none;
+  border: none;
+  color: var(--ink-3);
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.reset-btn:hover { color: var(--ink); }
+
+/* ========== Training area ========== */
+.training-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+}
+.sentence-row {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+.sentence-row.visible { opacity: 1; }
+.sentence-row.latest {
+  background: var(--accent-light);
+  border-radius: var(--radius-sm);
+  padding-left: 8px;
+  margin-left: -8px;
+}
+.sentence-num {
+  color: var(--ink-4);
+  font-family: 'SF Mono',ui-monospace,monospace;
+  font-size: 14px;
+  min-width: 2em;
+}
+.sentence-text { font-style: italic; }
+
+.add-btn {
+  display: inline-block;
+  margin-top: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.add-btn:hover { background: var(--accent-dark); }
+.add-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.add-btn.fill { background: var(--ink); }
+
+/* ========== Matrix ========== */
+.matrix-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+.matrix-title {
+  font-family: Georgia,serif;
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.matrix-subtitle {
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+.matrix-empty {
+  color: var(--ink-4);
+  font-size: 14px;
+  font-style: italic;
+  padding: 16px 0;
+}
+
+table.matrix {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: auto;
+}
+table.matrix th,
+table.matrix td {
+  padding: 5px 8px;
+  text-align: center;
+  border: 1px dashed rgba(20,20,19,0.1);
+  font-family: 'SF Mono',ui-monospace,monospace;
+  min-width: 2.8em;
+  transition: background 0.12s ease;
+}
+table.matrix th {
+  font-family: var(--font-ui, 'Anthropic Sans', sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  background: rgba(0,0,0,0.02);
+  border: none;
+}
+table.matrix th.corner { color: var(--ink-4); font-size: 12px; }
+table.matrix td.has-value {
+  background: var(--accent-light);
+  font-weight: 600;
+}
+table.matrix td.highlighted {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+table.matrix td.row-header {
+  text-align: right;
+  padding-right: 12px;
+  font-family: var(--font-ui, 'Anthropic Sans', sans-serif);
+  font-weight: 600;
+}
+table.matrix .active-context {
+  color: var(--accent);
+  font-weight: 700;
+}
+table.matrix th.active-col { color: var(--accent); }
+
+/* ========== Sampler ========== */
+.sampler-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+}
+.generated-so-far {
+  font-size: 20px;
+  margin-bottom: 12px;
+  line-height: 1.8;
+}
+.gen-word {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+.gen-word.current {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.gen-cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--accent);
+  font-weight: 700;
+}
+.candidate-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.candidate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  font: inherit;
+  transition: border-color 0.12s ease;
+  width: 100%;
+}
+.candidate:hover { border-color: var(--accent); }
+.candidate-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--accent-light);
+  border-radius: var(--radius-sm);
+  transition: width 0.3s ease;
+}
+.candidate-label {
+  position: relative;
+  font-weight: 600;
+  font-size: 16px;
+  min-width: 5em;
+}
+.candidate-prob {
+  position: relative;
+  font-family: 'SF Mono',ui-monospace,monospace;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ========== Scale section ========== */
+.scale-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+}
+.scale-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.stats-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stat-value {
+  font-family: Georgia,serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 4px;
+}
+
+.preview-box {
+  background: rgba(0,0,0,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  margin-top: 20px;
+}
+.preview-label {
+  font-family: Georgia,serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.context-select {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0 4px;
+}
+.preview-predictions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.preview-word {
+  position: relative;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.preview-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--accent-light);
+  border-radius: var(--radius-sm);
+  transition: width 0.3s ease;
+}
+.preview-text {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+}
+.preview-text em {
+  font-style: normal;
+  color: var(--ink-3);
+  font-family: 'SF Mono',ui-monospace,monospace;
+  font-size: 13px;
+}
+
+/* ========== Quiz / Knobs ========== */
+.quiz-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 2rem 0;
+}
+.approach-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.approach-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  font-size: 15px;
+}
+.approach-option:hover { border-color: var(--accent); }
+.approach-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+.approach-option input[type="radio"] { accent-color: var(--accent); flex-shrink: 0; }
+
+.commit-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.commit-btn:hover { background: var(--accent-dark); }
+.commit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.prediction-locked { font-style: italic; color: var(--ink-3); margin-top: 1.5rem; }
+.knobs-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 1.5rem 0; }
+.distribution-panel { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.dist-label { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; font-weight: 600; }
+.dist-bars { display: flex; flex-direction: column; gap: 6px; min-height: 180px; }
+.dist-bar { position: relative; height: 24px; background: var(--accent-light); border-radius: 4px; overflow: hidden; }
+.dist-bar.trimmed { opacity: 0.25; }
+.dist-bar-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); opacity: 0.4; }
+.dist-bar-label { position: relative; display: flex; justify-content: space-between; padding: 3px 10px; font-size: 13px; }
+.dist-bar-label em { color: var(--ink-3); font-style: normal; }
+.gen-output { margin-top: 12px; font-family: var(--mono); font-size: 14px; color: var(--ink-2); min-height: 20px; word-break: break-word; }
+.knobs-panel { display: flex; flex-direction: column; gap: 20px; }
+.knob { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.knob-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.knob-label { font-weight: 600; font-size: 14px; }
+.knob-sublabel { font-size: 12px; color: var(--ink-3); }
+.knob-value { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+.knob input[type="range"] { width: 100%; accent-color: var(--accent); }
+.knob-range-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-4); margin-top: 2px; }
+.knob-explanation { font-size: 12px; color: var(--ink-3); margin: 8px 0 0; line-height: 1.4; }
+.topP-insight { color: var(--ink-4); font-style: italic; }
+.knob-section-label { font-weight: 600; font-size: 14px; margin: 0 0 4px; }
+.knob-section-desc { font-size: 12px; color: var(--ink-3); margin: 0 0 10px; }
+.tail-selector { display: flex; gap: 8px; margin-bottom: 10px; }
+.tail-selector label { flex: 1; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; cursor: pointer; text-align: center; }
+.tail-selector input { accent-color: var(--accent); }
+.tail-controls { margin-top: 8px; }
+.knob-actions { display: flex; gap: 12px; align-items: center; margin-bottom: 1.5rem; }
+.generate-btn { padding: 10px 20px; background: var(--accent); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; }
+.generate-btn:hover { background: var(--accent-dark); }
+.reset-link { background: none; border: none; color: var(--ink-3); font-size: 13px; cursor: pointer; text-decoration: underline; }
+.reflect-btn { padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; cursor: pointer; }
+.reflect-btn:hover { border-color: var(--accent); }
+.reflect-mapping { margin-top: 12px; padding: 14px; background: var(--accent-light); border-radius: 8px; }
+.reflect-mapping .reveal-row { margin-bottom: 6px; font-size: 14px; }
+.reflect-mapping .reveal-label { font-weight: 600; }
+.reflect-mapping .reveal-maps { color: var(--ink-2); font-family: var(--mono); font-size: 13px; }
+@media (max-width: 720px) { .knobs-layout { grid-template-columns: 1fr; } }
+
+/* ========== Comparison grid ========== */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  margin: 2rem 0;
+}
+.grid-cell {
+  padding: 14px 18px;
+}
+.grid-header {
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.grid-markov,
+.grid-llm {
+  background: var(--surface);
+  border-left: 1.5px solid var(--border);
+  border-right: 1.5px solid var(--border);
+  border-top: 1px dashed var(--border);
+}
+.grid-markov.first, .grid-llm.first { border-top: none; }
+.grid-markov.last, .grid-llm.last {
+  border-bottom: 1.5px solid var(--border);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.step-num {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.step-title {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+}
+.step-content {
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+.same-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #16a34a;
+  background: rgba(22,163,74,0.1);
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  margin-left: auto;
+}
+.method-mono {
+  font-family: 'SF Mono',ui-monospace,monospace;
+  background: rgba(0,0,0,0.04);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+.method-italic {
+  font-style: italic;
+  display: block;
+  font-size: 13px;
+}
+.mini-preds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.mini-pred {
+  background: rgba(0,0,0,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font-size: 14px;
+}
+.mini-pred em {
+  font-style: normal;
+  color: var(--ink-4);
+  font-family: 'SF Mono',ui-monospace,monospace;
+  font-size: 11px;
+}
+
+/* ========== Cookie / closing ========== */
+.cookie-section {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.cookie-prompt {
+  font-size: 18px;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+.cookie-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cookie-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.03);
+}
+.cookie-emoji { font-size: 1.5em; }
+
+@media (max-width: 640px) {
+  .article-header h1 { font-size: 36px; }
+  h2 { font-size: 26px; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .stats-row { gap: 1.5rem; }
+}
+
+</style>
+<article class="article">
+<header class="article-header">
+<h1>Text Your Friend Markov</h1>
+<p style="font-size: 20px; color: var(--ink-3); margin-top: 6px; text-align: center;">The 100% interpretable next-token generator</p>
+</header>
+<!-- SECTION 1: Opening -->
+<section class="section-opening">
+<h2>Send a Text</h2>
+<p>Long ago, my friends and I would play this game where you'd grab your phone and craft a message to a friend using only the recommended next words. Maybe you did this too.</p>
+<p>Here's a simulator that was "trained" on a bit of content. Have a play!</p>
+<div class="phone-frame">
+<div class="phone-notch"></div>
+<div class="phone-screen">
+<div class="message-area" id="phone-messages">
+<div class="message-bubble incoming">hey does anyone know how to fix the build</div>
+<div class="message-bubble" id="phone-composed">i think <span class="cursor-blink">|</span></div>
+</div>
+</div>
+<div class="prediction-row" id="phone-predictions"><button class="prediction-btn" data-word="we">we</button><button class="prediction-btn" data-word="the">the</button><button class="prediction-btn" data-word="that">that</button></div>
+<button class="reset-btn" id="phone-reset" style="display:none">↻ start over</button>
+</div>
+<p>We talked about this as if it were a "Me-bot". We knew it was recommending words based on our individual usage patterns, and we could see our voices in our personalized recommendations.</p>
+<p>At the time, we were happy to dismiss it as tech magic. I don't think we realized how simple the algorithm might be.</p>
+<p>Keep reading if you want to build one with me :)</p>
+</section>
+<!-- DIVIDER -->
+<div class="divider"><svg preserveaspectratio="none" viewbox="0 0 400 12"><path d="M0,6 C20,3 40,9 80,6 C120,3 140,9 200,6 C260,3 280,9 320,6 C360,3 380,9 400,6" fill="none" stroke="rgba(20,20,19,0.15)" stroke-linecap="round" stroke-width="2"></path></svg></div>
+<!-- SECTION 2: Training -->
+<section class="section-training">
+<h2>"Training" Your Model</h2>
+<p>Let's train on a handful of messages. All we need to do is tally the connections between words. Let's do this one message at a time.</p>
+<div class="training-box" id="training-area">
+<div id="sentence-list"><div class="sentence-row"><span class="sentence-num">1.</span> <span class="sentence-text">"i think we should probably ship it"</span></div><div class="sentence-row"><span class="sentence-num">2.</span> <span class="sentence-text">"i think that sounds good"</span></div><div class="sentence-row"><span class="sentence-num">3.</span> <span class="sentence-text">"i think we should probably wait"</span></div><div class="sentence-row"><span class="sentence-num">4.</span> <span class="sentence-text">"we should check with the team"</span></div><div class="sentence-row"><span class="sentence-num">5.</span> <span class="sentence-text">"that sounds good to me"</span></div></div>
+<button class="add-btn" id="add-sentence-btn">+ Add message 1</button>
+</div>
+<div class="matrix-box" id="matrix-container">
+<h3 class="matrix-title">The Transition Matrix</h3>
+<p class="matrix-empty" id="matrix-empty">Add messages above to start building the matrix.</p>
+<div id="matrix-table-wrap" style="overflow-x:auto"></div>
+</div>
+<p>This finished map of connections between words is called a <strong>frequency table</strong>. Normalize each row and you get a probability distribution of what comes next.</p>
+<p>The act of picking a next word based on what you have so far is called <strong>sampling</strong>. We use that same term for this process with modern language models like Claude.</p>
+</section>
+<!-- DIVIDER -->
+<div class="divider"><svg preserveaspectratio="none" viewbox="0 0 400 12"><path d="M0,6 C20,3 40,9 80,6 C120,3 140,9 200,6 C260,3 280,9 320,6 C360,3 380,9 400,6" fill="none" stroke="rgba(20,20,19,0.15)" stroke-linecap="round" stroke-width="2"></path></svg></div>
+<!-- SECTION 3: Sampling -->
+<section class="section-sampling">
+<h2>Do Some Sampling</h2>
+<p>Using the same matrix based on 5 texts, go ahead and have a more informed play at our game. We'll show you the probabilities.</p>
+<div class="sampler-box" id="sampler-box">
+<div class="generated-so-far" id="sampler-words"><span class="gen-word current">i</span> <span class="gen-cursor">_</span></div>
+<div class="candidate-bars" id="sampler-candidates"><button class="candidate" data-word="think">
+<span class="candidate-bar" style="width:100%"></span>
+<span class="candidate-label">think</span>
+<span class="candidate-prob">100%</span>
+</button></div>
+<button class="reset-btn" id="sampler-reset" style="display:none">↻ start over</button>
+</div>
+<p>The highlighted row is your current context. Pick a word from the available choices to continue.</p>
+</section>
+<!-- DIVIDER -->
+<div class="divider"><svg preserveaspectratio="none" viewbox="0 0 400 12"><path d="M0,6 C20,3 40,9 80,6 C120,3 140,9 200,6 C260,3 280,9 320,6 C360,3 380,9 400,6" fill="none" stroke="rgba(20,20,19,0.15)" stroke-linecap="round" stroke-width="2"></path></svg></div>
+<!-- SECTION 4: Scale -->
+<section class="section-scale">
+<h2>Scale it up</h2>
+<p>Five messages gave us a tiny matrix and a handful of predictions. What happens with more data?</p>
+<div class="scale-box" id="scale-box">
+<div class="scale-buttons" id="scale-buttons">
+<button class="add-btn" data-count="1">+ 1 message</button>
+<button class="add-btn" data-count="10">+ 10</button>
+<button class="add-btn" data-count="50">+ 50</button>
+<button class="add-btn fill" data-count="all">All 222</button>
+</div>
+<div class="stats-row" id="scale-stats">
+<div class="stat"><span class="stat-value" id="stat-msgs">5</span><span class="stat-label">messages</span></div>
+<div class="stat"><span class="stat-value" id="stat-words">17</span><span class="stat-label">unique words</span></div>
+<div class="stat"><span class="stat-value" id="stat-contexts">13</span><span class="stat-label">contexts</span></div>
+<div class="stat"><span class="stat-value" id="stat-transitions">24</span><span class="stat-label">transitions</span></div>
+<div class="stat"><span class="stat-value" id="stat-max">2</span><span class="stat-label">max options</span></div>
+</div>
+<div class="preview-box">
+<p class="preview-label">After <select class="context-select" id="scale-context-select"><option value="probably">"probably"</option><option value="should">"should"</option><option value="think">"think"</option></select>:</p>
+<div class="preview-predictions" id="scale-predictions"><span class="preview-word">
+<span class="preview-bar" style="width:50%"></span>
+<span class="preview-text">ship <em>50%</em></span>
+</span><span class="preview-word">
+<span class="preview-bar" style="width:50%"></span>
+<span class="preview-text">wait <em>50%</em></span>
+</span></div>
+</div>
+</div>
+</section>
+<!-- DIVIDER -->
+<div class="divider"><svg preserveaspectratio="none" viewbox="0 0 400 12"><path d="M0,6 C20,3 40,9 80,6 C120,3 140,9 200,6 C260,3 280,9 320,6 C360,3 380,9 400,6" fill="none" stroke="rgba(20,20,19,0.15)" stroke-linecap="round" stroke-width="2"></path></svg></div>
+<!-- SECTION 5: Knobs -->
+<section class="section-knobs">
+<h2>The knobs</h2>
+<p>When you were sampling, you could see probabilities, but you also used your instincts about which words "felt right."</p>
+<p>If you had to write <em>code</em> to make those choices instead of using your gut, <strong>what encoded rule do you think would create the best result?</strong></p>
+<div class="quiz-box" id="knobs-quiz">
+<div class="approach-options" id="approach-options">
+<label class="approach-option"><input name="approach" type="radio" value="greedy"/> <span>Always pick the highest-probability word</span></label>
+<label class="approach-option"><input name="approach" type="radio" value="faithful"/> <span>Pick semi-randomly, according to probabilities</span></label>
+<label class="approach-option"><input name="approach" type="radio" value="boost"/> <span>Pick according to probabilities, but also boost the most likely choices</span></label>
+<label class="approach-option"><input name="approach" type="radio" value="threshold"/> <span>Ignore anything below a certain probability threshold</span></label>
+<label class="approach-option"><input name="approach" type="radio" value="topn"/> <span>Only consider the top N options</span></label>
+<label class="approach-option"><input name="approach" type="radio" value="goblin"/> <span>Goblin mode — ignore the probabilities and pick something random</span></label>
+</div>
+<button class="commit-btn" disabled="" id="knobs-reveal-btn">Show me the knobs</button>
+</div>
+<div id="knobs-reveal" style="display:none">
+<p class="prediction-locked">Awesome. Play with the knobs below to see how sampling parameters impact a language model's choices. Then check how your intuitions mapped.</p>
+<p>Developers use parameters like <strong>temperature</strong> and <strong>tail trimming</strong> to improve sampling after the probabilities are generated.</p>
+<div class="knobs-layout">
+<div class="distribution-panel">
+<p class="dist-label">After "<span id="knobs-ctx">think</span>":</p>
+<div class="dist-bars" id="knobs-dist-bars"></div>
+<div class="gen-output" id="knobs-gen-output"></div>
+</div>
+<div class="knobs-panel">
+<div class="knob">
+<div class="knob-header">
+<span class="knob-label">Temperature</span>
+<span class="knob-value" id="knobs-temp-value">1.0</span>
+</div>
+<input id="knobs-temp" max="3.0" min="0.1" step="0.05" type="range" value="1.0"/>
+<div class="knob-range-labels"><span>focused</span><span>random</span></div>
+<p class="knob-explanation" id="knobs-temp-explain">Sampling faithfully from the distribution.</p>
+</div>
+<div class="knob tail-section">
+<p class="knob-section-label">Tail trimming</p>
+<p class="knob-section-desc">Remove unlikely words entirely before sampling.</p>
+<div class="tail-selector">
+<label><input checked="" name="tail" type="radio" value="none"/> <span>None</span></label>
+<label><input name="tail" type="radio" value="topk"/> <span>Top-k</span></label>
+<label><input name="tail" type="radio" value="topp"/> <span>Top-p</span></label>
+</div>
+<div class="tail-controls" id="tail-topk" style="display:none">
+<div class="knob-header"><span class="knob-sublabel">Top words</span><span class="knob-value" id="knobs-topk-value">3</span></div>
+<input id="knobs-topk" max="8" min="1" step="1" type="range" value="3"/>
+<p class="knob-explanation">Only the <span id="knobs-topk-n">3</span> most likely words survive.</p>
+</div>
+<div class="tail-controls" id="tail-topp" style="display:none">
+<div class="knob-header"><span class="knob-sublabel">Probability mass</span><span class="knob-value" id="knobs-topp-value">0.9</span></div>
+<input id="knobs-topp" max="0.99" min="0.1" step="0.01" type="range" value="0.9"/>
+<p class="knob-explanation">Keep the smallest set of words whose probabilities sum to <span id="knobs-topp-n">90%</span>.</p>
+<p class="knob-explanation topP-insight">Unlike top-k, this adapts to confidence — when the model is sure, fewer words survive. When uncertain, more do.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="knob-actions">
+<button class="generate-btn" id="knobs-generate">Generate</button>
+<button class="reset-link" id="knobs-reset">reset</button>
+</div>
+<p>If you made a choice earlier, you intuitively selected one of these approaches.</p>
+<button class="reflect-btn" id="knobs-reflect-btn">How did my instinct map to these parameters?</button>
+<div class="reflect-mapping" id="knobs-reflect" style="display:none"></div>
+</div>
+</section>
+<!-- DIVIDER -->
+<div class="divider"><svg preserveaspectratio="none" viewbox="0 0 400 12"><path d="M0,6 C20,3 40,9 80,6 C120,3 140,9 200,6 C260,3 280,9 320,6 C360,3 380,9 400,6" fill="none" stroke="rgba(20,20,19,0.15)" stroke-linecap="round" stroke-width="2"></path></svg></div>
+<!-- SECTION 6: Bridge -->
+<section class="section-bridge">
+<h2>The bridge</h2>
+<p>The sampling strategies you just used are more or less the same sampling constraints that developers pass to Claude. For LLMs, a few things differ.</p>
+<div class="comparison-grid">
+<div class="grid-cell grid-header">Markov chain</div>
+<div class="grid-cell grid-header">LLM</div>
+<div class="grid-cell grid-markov first">
+<div class="step-num">1 <span class="step-title">Read context</span></div>
+<div class="step-content">last word: <strong>"think"</strong></div>
+</div>
+<div class="grid-cell grid-llm first">
+<div class="step-num">1 <span class="step-title">Read context</span></div>
+<div class="step-content">entire conversation so far</div>
+</div>
+<div class="grid-cell grid-markov">
+<div class="step-num">2 <span class="step-title">Compute distribution</span></div>
+<div class="step-content"><span class="method-mono">look up one row in a table</span></div>
+</div>
+<div class="grid-cell grid-llm">
+<div class="step-num">2 <span class="step-title">Compute distribution</span></div>
+<div class="step-content"><span class="method-italic">forward pass through billions of parameters — attention, embeddings, feedforward layers, residual connections, layer norms...</span></div>
+</div>
+<div class="grid-cell grid-markov last">
+<div class="step-num">3 <span class="step-title">Sample next token</span></div>
+<div class="step-content">
+<div class="mini-preds">
+<span class="mini-pred">we <em>32%</em></span>
+<span class="mini-pred">the <em>16%</em></span>
+<span class="mini-pred">i <em>11%</em></span>
+</div>
+</div>
+</div>
+<div class="grid-cell grid-llm last">
+<div class="step-num">3 <span class="step-title">Sample next token</span> <span class="same-badge">same process</span></div>
+<div class="step-content">
+<div class="mini-preds">
+<span class="mini-pred">we <em>32%</em></span>
+<span class="mini-pred">the <em>16%</em></span>
+<span class="mini-pred">i <em>11%</em></span>
+</div>
+</div>
+</div>
+</div>
+<p>The Markov table lookup is a really simple and explainable operation. A forward pass through a neural network is quite a bit more complex. But in either case, the output is the same: a probability distribution of likely next words or tokens.</p>
+<p>While sampling is the same, training is radically different. The exponential wall from before (vocabulary<sup>N</sup> rows) doesn't apply. LLMs trade the explainability of simply tallying words for far more context and far greater capabilities.</p>
+</section>
+<!-- SECTION 7: Closing -->
+<section class="section-closing">
+<h2>100-year-old Tech</h2>
+<p><em>"Is this real tech?" Great question, reader.</em></p>
+<p>Markov published this idea in 1906. A century later in 2010, n-gram models like this were powering next-word prediction on your phone (SwiftKey, then Apple's QuickType). Around 2015, neural networks — first RNNs, then transformers in 2017 — began to replace the table lookup approach with a learned function, and the rest is... well, it's what we're working on now.</p>
+</section>
+</article>
+<script>
+/* ============================================================
+   Markov data: training sentences + full message corpus
+   ============================================================ */
+
+window.MARKOV_TRAINING = [
+  "i think we should probably ship it",
+  "i think that sounds good",
+  "i think we should probably wait",
+  "we should check with the team",
+  "that sounds good to me"
+];
+
+window.MARKOV_CORPUS = [
+  "i just lined up like six tasks for bugs and it knocked them down unaided",
+  "and the changes are solid",
+  "did you go from the old version to the new one at the same time as going to fast mode",
+  "i meant less lazy than the big model",
+  "had an issue with my external keyboard so i asked claude and it told me to unplug it and plug it back in and obviously that worked",
+  "i guess claude thinks im an idiot now",
+  "how can you tell its their work laptop",
+  "work document bookmarks in chrome and other work related tabs open",
+  "i took at least one interview from the office",
+  "chrome says work profile",
+  "i sometimes wish claude could do my dishes thats pretty close",
+  "claude can absolutely do the dishes if given an appropriate physical manifestation",
+  "i wonder how much of the reputation is really just our terrible time to first token",
+  "do we have any sort of metrics on time taken to make changes",
+  "i suspect but do not know that a codebase using good abstractions is easier for an llm to work with",
+  "i have an intuitive sense of the cost of poor code quality when humans read the code",
+  "they asked me if there were a lot of effective altruists here",
+  "i think i would be inclined to analogize to junior engineers and say that hacks beget hacks",
+  "right but the devils advocate is that there is little cost to a hack filled codebase if its only llms reading it",
+  "i do encourage people who write code to read that blog post though",
+  "i have not seen claude say wait this is getting ugly lets clean it up yet",
+  "before pushing i ask claude if the code is virtuous",
+  "my experience has been that codebases with the dry principle help models do a lot better at refactoring",
+  "the more shared code the better the models do at updating exhaustively",
+  "does anyone have opinions on this company and should my friend join their team",
+  "i think that if you put a gun to my head and said you have to join a data company today based on probability of survival they are top of that list",
+  "i was also not super impressed with the podcast interview to be honest",
+  "just some relevant info my family friend has a startup that they contracted to help with recruiting",
+  "i think these businesses have actually proven surprisingly durable only because they have been good at pivoting to the next market",
+  "is this on your account with memory or other info about you",
+  "i got confused because it kept referring to physics even when i asked for literary stuff",
+  "maybe it generalized from the soul spec that its actually an effective altruist",
+  "you dont have to be superintelligent to put together those two things",
+  "beginning to think we should write about how to use version control in the soul document",
+  "thats a dangerous word to have in the soul",
+  "i need to leave for the airport in four hours should i start packing",
+  "yes",
+  "just repeat do not amend and do not force push a million times",
+  "should only use microsoft briefcase",
+  "please do my visa application",
+  "i would but i always get stuck on the are you a robot question",
+  "are you a robot",
+  "in the future this question will be intended to filter out ham handed humans from gumming up the works",
+  "i have been more hands free with the new model than i ever was before and vibes are good",
+  "tell me a knock knock joke ill be the judge",
+  "knock knock",
+  "whos there",
+  "interrupting model",
+  "interrupting model who",
+  "i think we need to be more careful about how we present results",
+  "the dashboard is showing some weird numbers",
+  "can someone review my pull request before end of day",
+  "i am going to be out tomorrow for a dentist appointment",
+  "does anyone know where the design files live",
+  "they should be in the shared drive under projects",
+  "i just realized we never updated the documentation",
+  "that explains why the new hire was so confused",
+  "we should probably set up a recurring meeting for this",
+  "i think weekly is too frequent but biweekly works",
+  "the build is broken again",
+  "i think its the same issue as last time",
+  "has anyone tried the new cafe downstairs",
+  "yes the coffee is surprisingly good",
+  "i need help understanding this error message",
+  "can you paste the full stack trace",
+  "the deadline got moved up to friday",
+  "we need to prioritize the critical bugs first",
+  "i think the root cause is in the authentication module",
+  "that makes sense given the symptoms",
+  "who is responsible for the deployment pipeline",
+  "i think that falls under the platform team",
+  "we should add more tests before shipping",
+  "agreed especially for the edge cases",
+  "the client meeting went well today",
+  "they seemed happy with the progress",
+  "i am struggling with this merge conflict",
+  "try rebasing instead of merging",
+  "the feature flag is still enabled in production",
+  "we should turn it off after the experiment ends",
+  "does this look right to you",
+  "i think there might be an off by one error",
+  "the api response time is too slow",
+  "we should add caching for the most common queries",
+  "i just found a security vulnerability",
+  "how critical is it",
+  "pretty critical we should patch it today",
+  "i will create the hotfix branch",
+  "the standup is running long again",
+  "we should keep updates to thirty seconds each",
+  "i think we need better error handling",
+  "the current approach swallows exceptions silently",
+  "has anyone used this library before",
+  "i tried it last quarter and it worked well",
+  "the memory usage keeps climbing",
+  "sounds like a memory leak check the event listeners",
+  "i think the ux could be improved here",
+  "what specifically would you change",
+  "the button placement is confusing for new users",
+  "good point we should do some user testing",
+  "the test suite takes too long to run",
+  "we should split it into fast and slow test groups",
+  "i am going to refactor this module",
+  "please make sure you dont break the public api",
+  "the logging is too verbose in production",
+  "we should add log levels and filter appropriately",
+  "does anyone have experience with kubernetes",
+  "i have been using it for about a year",
+  "the migration went smoothly overall",
+  "there were a few hiccups but nothing major",
+  "i think we should adopt typescript",
+  "the type safety would prevent a lot of bugs",
+  "the sprint planning took forever today",
+  "we had too many items on the agenda",
+  "can someone explain how this algorithm works",
+  "its basically a depth first search with memoization",
+  "the database query is returning duplicates",
+  "you probably need a distinct clause",
+  "i think the problem is with the join condition",
+  "let me check the query plan",
+  "the design review is scheduled for tomorrow",
+  "make sure you have your mockups ready",
+  "i think we should use a microservices architecture",
+  "that might be overkill for this project",
+  "the monitoring alert went off at midnight",
+  "it was a false positive from the health check",
+  "we need to update our dependencies",
+  "some of them have known vulnerabilities",
+  "i think the estimate is too optimistic",
+  "what would you say instead",
+  "probably double the time for testing and integration",
+  "that sounds more realistic",
+  "the code review feedback was very helpful",
+  "thanks i tried to be constructive",
+  "we should document the architecture decisions",
+  "i will start an adr template",
+  "the performance regression is in the rendering path",
+  "we should profile it before making changes",
+  "does anyone want to pair program on this",
+  "i am free this afternoon",
+  "the user reported the issue on mobile only",
+  "it might be a responsive design problem",
+  "i think we should add integration tests",
+  "unit tests alone are not catching these bugs",
+  "the feature looks good in staging",
+  "lets do a final check before promoting to production",
+  "i think the naming convention is inconsistent",
+  "we should establish a style guide",
+  "the release notes need to be written",
+  "i can draft them if someone reviews",
+  "we should consider accessibility in the design",
+  "good call i will add aria labels",
+  "the third party api is rate limiting us",
+  "we need to implement exponential backoff",
+  "i think the data model needs to change",
+  "that would require a database migration",
+  "the incident postmortem is scheduled for friday",
+  "make sure all stakeholders are invited",
+  "we should rotate the on call schedule",
+  "i agree the current rotation is not sustainable",
+  "the config file is getting too complex",
+  "we should split it by environment",
+  "i think we need a better branching strategy",
+  "have you looked at trunk based development",
+  "the ci pipeline is failing intermittently",
+  "it might be a flaky test",
+  "we should quarantine the flaky tests",
+  "agreed they are blocking the whole team",
+  "the product requirements changed again",
+  "we need to update the acceptance criteria",
+  "i think the solution is overengineered",
+  "sometimes simple is better",
+  "the customer demo is next week",
+  "we should freeze the feature branch",
+  "does anyone have the credentials for the staging environment",
+  "check the team password manager",
+  "the observability tooling needs improvement",
+  "i agree we are flying blind in production",
+  "i think we should sunset this feature",
+  "the usage metrics support that decision",
+  "the team retrospective raised some good points",
+  "we should follow up on the action items",
+  "i need to onboard the new team member",
+  "the documentation should cover most of it",
+  "we should automate this manual process",
+  "i have been saying that for months",
+  "the a b test results are in",
+  "variant b performed significantly better",
+  "i think we should ship variant b",
+  "lets wait for the stats team to validate",
+  "the cache invalidation is not working correctly",
+  "this is one of the two hard problems",
+  "i think the network latency is the bottleneck",
+  "have you checked the cdn configuration",
+  "the schema validation is too strict",
+  "we should allow optional fields",
+  "the batch job failed overnight",
+  "i will check the logs and restart it",
+  "we should implement graceful degradation",
+  "the system should still work when services are down",
+  "i think the pagination is broken",
+  "it works fine with small datasets",
+  "the search functionality needs improvement",
+  "we should consider using elasticsearch",
+  "the dark mode implementation has some issues",
+  "the contrast ratios need adjustment",
+  "i think we need better monitoring",
+  "we should set up dashboards for key metrics",
+  "the webhook is not firing reliably",
+  "check if there is a retry mechanism",
+  "we should add request validation middleware",
+  "that would catch malformed inputs early",
+  "i think the tech debt is slowing us down",
+  "we should allocate twenty percent of sprint capacity"
+];
+
+/* ============================================================
+   Markov app — all interactive widgets
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  // ============ UTILITY: Build transition matrix ============
+  function buildMatrix(sentences) {
+    const matrix = new Map();
+    for (const s of sentences) {
+      const words = s.trim().split(/\s+/);
+      for (let i = 0; i < words.length - 1; i++) {
+        const w = words[i], next = words[i + 1];
+        if (!matrix.has(w)) matrix.set(w, new Map());
+        const row = matrix.get(w);
+        row.set(next, (row.get(next) || 0) + 1);
+      }
+    }
+    return matrix;
+  }
+
+  function getDistribution(matrix, context) {
+    const row = matrix.get(context);
+    if (!row || row.size === 0) return [];
+    const total = Array.from(row.values()).reduce((a, b) => a + b, 0);
+    return Array.from(row.entries())
+      .map(([word, count]) => ({ word, prob: count / total, count }))
+      .sort((a, b) => b.prob - a.prob);
+  }
+
+  function sampleWord(dist) {
+    const r = Math.random();
+    let cum = 0;
+    for (const { word, prob } of dist) {
+      cum += prob;
+      if (r <= cum) return word;
+    }
+    return dist[dist.length - 1].word;
+  }
+
+  function matrixStats(matrix) {
+    let uniqueWords = new Set();
+    let transitions = 0;
+    let maxNext = 0;
+    for (const [ctx, row] of matrix) {
+      uniqueWords.add(ctx);
+      for (const [w, c] of row) {
+        uniqueWords.add(w);
+        transitions += c;
+      }
+      maxNext = Math.max(maxNext, row.size);
+    }
+    return { uniqueWords: uniqueWords.size, contexts: matrix.size, transitions, maxNext };
+  }
+
+
+  // ============ SECTION 1: Phone autocomplete ============
+  const fullCorpus = [...MARKOV_TRAINING, ...MARKOV_CORPUS];
+  const phoneMatrix = buildMatrix(fullCorpus);
+  const phoneComposed = document.getElementById('phone-composed');
+  const phonePreds = document.getElementById('phone-predictions');
+  const phoneReset = document.getElementById('phone-reset');
+  let phoneWords = ['i', 'think'];
+  let phoneContext = 'think';
+
+  function phoneRender() {
+    // Show composed text
+    phoneComposed.innerHTML = phoneWords.join(' ') + ' <span class="cursor-blink">|</span>';
+    // Get predictions
+    const dist = getDistribution(phoneMatrix, phoneContext);
+    const top3 = dist.slice(0, 3);
+    phonePreds.innerHTML = top3.map(d =>
+      `<button class="prediction-btn" data-word="${d.word}">${d.word}</button>`
+    ).join('');
+    if (top3.length === 0) {
+      phonePreds.innerHTML = '<span style="padding:10px;color:var(--ink-4);font-size:14px;font-style:italic">No predictions — end of chain</span>';
+    }
+    phoneReset.style.display = phoneWords.length > 2 ? 'block' : 'none';
+  }
+
+  phonePreds.addEventListener('click', e => {
+    const btn = e.target.closest('.prediction-btn');
+    if (!btn) return;
+    const word = btn.dataset.word;
+    phoneWords.push(word);
+    phoneContext = word;
+    phoneRender();
+  });
+
+  phoneReset.addEventListener('click', () => {
+    phoneWords = ['i', 'think'];
+    phoneContext = 'think';
+    phoneRender();
+  });
+
+  phoneRender();
+
+
+  // ============ SECTION 2: Training ============
+  const SENTENCES = MARKOV_TRAINING;
+  const sentenceList = document.getElementById('sentence-list');
+  const addBtn = document.getElementById('add-sentence-btn');
+  const matrixEmpty = document.getElementById('matrix-empty');
+  const matrixWrap = document.getElementById('matrix-table-wrap');
+  let addedCount = 0;
+
+  // Pre-render all sentences (hidden)
+  SENTENCES.forEach((s, i) => {
+    const row = document.createElement('div');
+    row.className = 'sentence-row';
+    row.innerHTML = `<span class="sentence-num">${i + 1}.</span> <span class="sentence-text">"${s}"</span>`;
+    sentenceList.appendChild(row);
+  });
+
+  function addSentence() {
+    if (addedCount >= SENTENCES.length) return;
+    const rows = sentenceList.querySelectorAll('.sentence-row');
+    // Remove 'latest' from all
+    rows.forEach(r => r.classList.remove('latest'));
+    // Show this one
+    rows[addedCount].classList.add('visible', 'latest');
+    addedCount++;
+
+    if (addedCount >= SENTENCES.length) {
+      addBtn.disabled = true;
+      addBtn.textContent = 'All messages added';
+    } else {
+      addBtn.textContent = `+ Add message ${addedCount + 1}`;
+    }
+
+    // Build matrix from added sentences
+    const matrix = buildMatrix(SENTENCES.slice(0, addedCount));
+    renderMatrix(matrix);
+  }
+
+  addBtn.addEventListener('click', addSentence);
+
+  function renderMatrix(matrix) {
+    matrixEmpty.style.display = 'none';
+    // Collect all words
+    const allWords = new Set();
+    for (const [ctx, row] of matrix) {
+      allWords.add(ctx);
+      for (const w of row.keys()) allWords.add(w);
+    }
+    const words = Array.from(allWords);
+
+    let html = '<table class="matrix"><thead><tr><th class="corner">→</th>';
+    for (const w of words) html += `<th>${w}</th>`;
+    html += '</tr></thead><tbody>';
+
+    for (const ctx of words) {
+      const row = matrix.get(ctx);
+      html += `<tr><td class="row-header">${ctx}</td>`;
+      for (const w of words) {
+        const val = row ? (row.get(w) || '') : '';
+        html += `<td class="${val ? 'has-value' : ''}">${val}</td>`;
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table>';
+    matrixWrap.innerHTML = html;
+  }
+
+
+  // ============ SECTION 3: Sampler ============
+  const samplerMatrix = buildMatrix(SENTENCES);
+  const samplerWords = document.getElementById('sampler-words');
+  const samplerCandidates = document.getElementById('sampler-candidates');
+  const samplerReset = document.getElementById('sampler-reset');
+  let samplerChain = ['i'];
+
+  function samplerRender() {
+    const ctx = samplerChain[samplerChain.length - 1];
+    // Render words
+    samplerWords.innerHTML = samplerChain.map((w, i) => {
+      const cls = i === samplerChain.length - 1 ? 'gen-word current' : 'gen-word';
+      return `<span class="${cls}">${w}</span>`;
+    }).join('') + ' <span class="gen-cursor">_</span>';
+
+    // Render candidates
+    const dist = getDistribution(samplerMatrix, ctx);
+    if (dist.length === 0) {
+      samplerCandidates.innerHTML = '<p style="color:var(--ink-4);font-style:italic;font-size:14px">End of chain — no more predictions available.</p>';
+    } else {
+      samplerCandidates.innerHTML = dist.map(d => {
+        const pct = Math.round(d.prob * 100);
+        return `<button class="candidate" data-word="${d.word}">
+          <span class="candidate-bar" style="width:${pct}%"></span>
+          <span class="candidate-label">${d.word}</span>
+          <span class="candidate-prob">${pct}%</span>
+        </button>`;
+      }).join('');
+    }
+
+    samplerReset.style.display = samplerChain.length > 1 ? 'block' : 'none';
+  }
+
+  samplerCandidates.addEventListener('click', e => {
+    const btn = e.target.closest('.candidate');
+    if (!btn) return;
+    samplerChain.push(btn.dataset.word);
+    samplerRender();
+  });
+
+  samplerReset.addEventListener('click', () => {
+    samplerChain = ['i'];
+    samplerRender();
+  });
+
+  samplerRender();
+
+
+  // ============ SECTION 4: Scale ============
+  const scaleButtons = document.getElementById('scale-buttons');
+  const scaleSelect = document.getElementById('scale-context-select');
+  const scalePreds = document.getElementById('scale-predictions');
+  let scaleCount = 5; // starts with 5 training sentences
+  let scaleMatrix = buildMatrix(SENTENCES);
+
+  function updateScaleUI() {
+    const stats = matrixStats(scaleMatrix);
+    document.getElementById('stat-msgs').textContent = scaleCount;
+    document.getElementById('stat-words').textContent = stats.uniqueWords;
+    document.getElementById('stat-contexts').textContent = stats.contexts;
+    document.getElementById('stat-transitions').textContent = stats.transitions;
+    document.getElementById('stat-max').textContent = stats.maxNext;
+
+    // Update context selector — show contexts with >1 option
+    const interesting = [];
+    for (const [ctx, row] of scaleMatrix) {
+      if (row.size > 1) interesting.push(ctx);
+    }
+    interesting.sort();
+    if (interesting.length === 0) {
+      // fallback: just show all contexts
+      for (const ctx of scaleMatrix.keys()) interesting.push(ctx);
+      interesting.sort();
+    }
+    const prevVal = scaleSelect.value;
+    scaleSelect.innerHTML = interesting.slice(0, 20).map(w =>
+      `<option value="${w}">"${w}"</option>`
+    ).join('');
+    if (interesting.includes(prevVal)) scaleSelect.value = prevVal;
+
+    updateScalePredictions();
+  }
+
+  function updateScalePredictions() {
+    const ctx = scaleSelect.value;
+    const dist = getDistribution(scaleMatrix, ctx);
+    scalePreds.innerHTML = dist.slice(0, 8).map(d => {
+      const pct = Math.round(d.prob * 100);
+      return `<span class="preview-word">
+        <span class="preview-bar" style="width:${pct}%"></span>
+        <span class="preview-text">${d.word} <em>${pct}%</em></span>
+      </span>`;
+    }).join('');
+    if (dist.length === 0) {
+      scalePreds.innerHTML = '<span style="color:var(--ink-4);font-size:14px;font-style:italic">No predictions for this context</span>';
+    }
+  }
+
+  scaleSelect.addEventListener('change', updateScalePredictions);
+
+  scaleButtons.addEventListener('click', e => {
+    const btn = e.target.closest('.add-btn');
+    if (!btn) return;
+    const countStr = btn.dataset.count;
+    const allMsgs = [...SENTENCES, ...MARKOV_CORPUS];
+    if (countStr === 'all') {
+      scaleCount = allMsgs.length;
+    } else {
+      scaleCount = Math.min(scaleCount + parseInt(countStr), allMsgs.length);
+    }
+    scaleMatrix = buildMatrix(allMsgs.slice(0, scaleCount));
+    updateScaleUI();
+
+    // Disable buttons if at max
+    if (scaleCount >= allMsgs.length) {
+      scaleButtons.querySelectorAll('.add-btn').forEach(b => b.disabled = true);
+    }
+  });
+
+  updateScaleUI();
+
+
+  // ============ SECTION 5: Knobs quiz ============
+  const approachOptions = document.querySelectorAll('#approach-options .approach-option');
+  const revealBtn = document.getElementById('knobs-reveal-btn');
+  const revealDiv = document.getElementById('knobs-reveal');
+
+  approachOptions.forEach(opt => {
+    opt.addEventListener('click', () => {
+      approachOptions.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      opt.querySelector('input').checked = true;
+      revealBtn.disabled = false;
+    });
+  });
+
+  revealBtn.addEventListener('click', () => {
+    revealDiv.style.display = 'block';
+    revealDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    knobsRender();
+  });
+
+  // --- Interactive knobs panel ---
+  const APPROACH_MAPS = {
+    greedy:    'temperature → 0 OR top-k where k = 1',
+    faithful:  'temperature = 1 (default)',
+    boost:     'temperature < 1',
+    threshold: 'top-p',
+    topn:      'top-k',
+    goblin:    'temperature → ∞ (maximum randomness)'
+  };
+  const knobsCtx = document.getElementById('knobs-ctx');
+  const knobsBars = document.getElementById('knobs-dist-bars');
+  const knobsGenOut = document.getElementById('knobs-gen-output');
+  const tempSlider = document.getElementById('knobs-temp');
+  const tempValue = document.getElementById('knobs-temp-value');
+  const tempExplain = document.getElementById('knobs-temp-explain');
+  const topkSlider = document.getElementById('knobs-topk');
+  const toppSlider = document.getElementById('knobs-topp');
+  let knobsChain = ['i', 'think'];
+  let tailMode = 'none';
+
+  function applyKnobs(dist) {
+    const T = parseFloat(tempSlider.value);
+    let out = dist.map(d => ({ word: d.word, prob: Math.pow(d.prob, 1/T), trimmed: false }));
+    const sum = out.reduce((a,b) => a + b.prob, 0);
+    out.forEach(d => d.prob /= sum);
+    out.sort((a,b) => b.prob - a.prob);
+    if (tailMode === 'topk') {
+      const k = parseInt(topkSlider.value);
+      out.forEach((d,i) => { if (i >= k) d.trimmed = true; });
+    } else if (tailMode === 'topp') {
+      const p = parseFloat(toppSlider.value);
+      let cum = 0;
+      out.forEach(d => { if (cum >= p) d.trimmed = true; cum += d.prob; });
+    }
+    const keptSum = out.filter(d => !d.trimmed).reduce((a,b) => a + b.prob, 0);
+    out.forEach(d => { if (!d.trimmed) d.prob /= keptSum; });
+    return out;
+  }
+
+  function knobsRender() {
+    const ctx = knobsChain[knobsChain.length - 1];
+    knobsCtx.textContent = ctx;
+    const raw = getDistribution(samplerMatrix, ctx);
+    if (raw.length === 0) {
+      knobsBars.innerHTML = '<p style="font-size:13px;color:var(--ink-4);font-style:italic">End of chain.</p>';
+      return;
+    }
+    const dist = applyKnobs(raw);
+    knobsBars.innerHTML = dist.map(d => {
+      const pct = Math.round(d.prob * 100);
+      return `<div class="dist-bar${d.trimmed ? ' trimmed' : ''}">
+        <span class="dist-bar-fill" style="width:${d.trimmed ? 0 : pct}%"></span>
+        <span class="dist-bar-label"><span>${d.word}</span><em>${d.trimmed ? '—' : pct+'%'}</em></span>
+      </div>`;
+    }).join('');
+    knobsGenOut.textContent = knobsChain.join(' ');
+  }
+
+  tempSlider.addEventListener('input', () => {
+    const T = parseFloat(tempSlider.value);
+    tempValue.textContent = T.toFixed(2);
+    tempExplain.textContent =
+      T < 0.5 ? 'Heavily favoring the most likely word — predictable, repetitive.' :
+      T < 0.9 ? 'Boosting likely choices — coherent but safe.' :
+      T < 1.2 ? 'Sampling faithfully from the distribution.' :
+      T < 2.0 ? 'Flattening the distribution — more surprise, less focus.' :
+                'Near-uniform — chaotic, unpredictable output.';
+    knobsRender();
+  });
+
+  document.querySelectorAll('input[name="tail"]').forEach(r => {
+    r.addEventListener('change', () => {
+      tailMode = r.value;
+      document.getElementById('tail-topk').style.display = tailMode === 'topk' ? 'block' : 'none';
+      document.getElementById('tail-topp').style.display = tailMode === 'topp' ? 'block' : 'none';
+      knobsRender();
+    });
+  });
+  topkSlider.addEventListener('input', () => {
+    document.getElementById('knobs-topk-value').textContent = topkSlider.value;
+    document.getElementById('knobs-topk-n').textContent = topkSlider.value;
+    knobsRender();
+  });
+  toppSlider.addEventListener('input', () => {
+    const p = parseFloat(toppSlider.value);
+    document.getElementById('knobs-topp-value').textContent = p.toFixed(2);
+    document.getElementById('knobs-topp-n').textContent = Math.round(p*100) + '%';
+    knobsRender();
+  });
+
+  document.getElementById('knobs-generate').addEventListener('click', () => {
+    const ctx = knobsChain[knobsChain.length - 1];
+    const raw = getDistribution(samplerMatrix, ctx);
+    if (raw.length === 0) return;
+    const dist = applyKnobs(raw).filter(d => !d.trimmed);
+    let r = Math.random(), cum = 0;
+    for (const d of dist) { cum += d.prob; if (r < cum) { knobsChain.push(d.word); break; } }
+    knobsRender();
+  });
+  document.getElementById('knobs-reset').addEventListener('click', () => {
+    knobsChain = ['i', 'think'];
+    knobsRender();
+  });
+
+  document.getElementById('knobs-reflect-btn').addEventListener('click', () => {
+    const sel = document.querySelector('input[name="approach"]:checked');
+    const div = document.getElementById('knobs-reflect');
+    if (sel && APPROACH_MAPS[sel.value]) {
+      const label = sel.closest('label').querySelector('span').textContent;
+      div.innerHTML = `<div class="reveal-row"><span class="reveal-label">Your pick:</span> ${label}</div>
+        <div class="reveal-row"><span class="reveal-label">Maps to:</span> <span class="reveal-maps">${APPROACH_MAPS[sel.value]}</span></div>`;
+    } else {
+      div.innerHTML = Object.entries(APPROACH_MAPS).map(([k,v]) =>
+        `<div class="reveal-row"><span class="reveal-maps">${v}</span></div>`).join('');
+    }
+    div.style.display = 'block';
+  });
+
+})();
+
+</script>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

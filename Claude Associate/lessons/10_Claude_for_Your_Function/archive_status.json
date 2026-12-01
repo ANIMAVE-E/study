@@ -1,0 +1,134 @@
+{
+  "source": "https://academy.claude.com/use-cases",
+  "format": "external use-case tutorials",
+  "use_cases": 18,
+  "saved": 18,
+  "items": [
+    {
+      "index": 1,
+      "title": "Explore what Claude can do for you",
+      "url": "https://academy.claude.com/use-cases/explore-what-claude-can-do-for-you",
+      "status": "saved",
+      "textLength": 9684
+    },
+    {
+      "index": 2,
+      "title": "Quickly prep for your week",
+      "url": "https://academy.claude.com/use-cases/quickly-prep-for-your-week",
+      "status": "saved",
+      "textLength": 11304
+    },
+    {
+      "index": 3,
+      "title": "Compare and analyze competing options",
+      "url": "https://academy.claude.com/use-cases/compare-and-analyze-competing-options",
+      "status": "saved",
+      "textLength": 8268
+    },
+    {
+      "index": 4,
+      "title": "Turn research into presentations",
+      "url": "https://academy.claude.com/use-cases/turn-research-into-presentations",
+      "status": "saved",
+      "textLength": 9972
+    },
+    {
+      "index": 5,
+      "title": "Create a custom webpage",
+      "url": "https://academy.claude.com/use-cases/create-a-custom-webpage",
+      "status": "saved",
+      "textLength": 8407
+    },
+    {
+      "index": 6,
+      "title": "Analyze patterns in user feedback",
+      "url": "https://academy.claude.com/use-cases/analyze-patterns-in-user-feedback",
+      "status": "saved",
+      "textLength": 9337
+    },
+    {
+      "index": 7,
+      "title": "Account research",
+      "url": "https://academy.claude.com/use-cases/account-research-brief",
+      "status": "saved",
+      "textLength": 23572
+    },
+    {
+      "index": 8,
+      "title": "Build a daily briefing across your tools",
+      "url": "https://academy.claude.com/use-cases/build-a-daily-briefing-across-your-tools",
+      "status": "saved",
+      "textLength": 7348
+    },
+    {
+      "index": 9,
+      "title": "Organize files across your desktop",
+      "url": "https://academy.claude.com/use-cases/organize-files-by-whats-in-them",
+      "status": "saved",
+      "textLength": 6253
+    },
+    {
+      "index": 10,
+      "title": "Create on-brand content",
+      "url": "https://academy.claude.com/use-cases/on-brand-content",
+      "status": "saved",
+      "textLength": 19590
+    },
+    {
+      "index": 11,
+      "title": "Forecast & scenario modeling",
+      "url": "https://academy.claude.com/use-cases/forecast-scenarios",
+      "status": "saved",
+      "textLength": 17878
+    },
+    {
+      "index": 12,
+      "title": "Draft the incident postmortem",
+      "url": "https://academy.claude.com/use-cases/incident-postmortem",
+      "status": "saved",
+      "textLength": 24140
+    },
+    {
+      "index": 13,
+      "title": "Answer deal and account questions from the CRM",
+      "url": "https://academy.claude.com/use-cases/pull-deal-and-account-state",
+      "status": "saved",
+      "textLength": 8806
+    },
+    {
+      "index": 14,
+      "title": "Answer requests in the IT help channel",
+      "url": "https://academy.claude.com/use-cases/answer-requests-in-the-it-help-channel",
+      "status": "saved",
+      "textLength": 11353
+    },
+    {
+      "index": 15,
+      "title": "Chart a metric from your data warehouse",
+      "url": "https://academy.claude.com/use-cases/chart-a-metric-from-your-data-warehouse",
+      "status": "saved",
+      "textLength": 8750
+    },
+    {
+      "index": 16,
+      "title": "Clean up promotional emails",
+      "url": "https://academy.claude.com/use-cases/clean-up-promotional-emails",
+      "status": "saved",
+      "textLength": 6820
+    },
+    {
+      "index": 17,
+      "title": "Compare products across sites",
+      "url": "https://academy.claude.com/use-cases/compare-products-across-sites",
+      "status": "saved",
+      "textLength": 8046
+    },
+    {
+      "index": 18,
+      "title": "Create meeting notes and tasks from a call transcript",
+      "url": "https://academy.claude.com/use-cases/meeting-notes-and-filed-tasks-from-a-call-transcript",
+      "status": "saved",
+      "textLength": 10764
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "lesson": "Deployment decision framework",
+    "status": "saved",
+    "text_chars": 56839,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Feature parity gaps and flags",
+    "status": "saved",
+    "text_chars": 47196,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Corporate proxy configuration",
+    "status": "saved",
+    "text_chars": 52309,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "LLM gateway pattern",
+    "status": "saved",
+    "text_chars": 23259,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  },
+  {
+    "lesson": "Data residency, compliance posture, ZDR eligibility",
+    "status": "saved",
+    "text_chars": 58060,
+    "videos": 0,
+    "images": 0,
+    "missing_images": 0
+  }
+]

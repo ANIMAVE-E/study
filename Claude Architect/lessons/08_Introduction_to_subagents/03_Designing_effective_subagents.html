@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing effective subagents</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Designing effective subagents</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-subagents/450700">https://anthropic-partners.skilljar.com/path/claude-architect/introduction-to-subagents/450700</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content">
+<style>
+.af-callout { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-figure { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.af-figure img { display: block; width: 100%; height: auto; }
+.af-figure-caption { font-size: 14px; line-height: 1.6; color: #73726C; }
+.af-figure-caption p { margin: 0; }
+.af-callout-title { font-weight: 600; margin: 0; }
+.af-callout-body p { margin: 6px 0 0; }
+.af-widget { border: 1px dashed rgba(20,20,19,0.25); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-widget-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin: 0 0 8px; }
+.af-widget p { margin: 0; }
+.af-qc { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 20px 0; }
+.af-qc-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #73726C; margin-bottom: 8px; }
+.af-qc-q { font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+.af-qc-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-qc-opt { font-family: inherit; font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #788C5D; background: #fff; color: #141413; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.af-qc-opt:hover { background: #F0EEE6; }
+.af-qc-opt.correct { background: #788C5D; color: #FAF9F5; border-color: #788C5D; }
+.af-qc-opt.incorrect { background: #fff; color: #9B3D2E; border-color: #9B3D2E; }
+.af-qc-fb { margin-top: 13px; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.af-qc-fb.ok { color: #3D4A33; }
+.af-qc-fb.no { color: #9B3D2E; }
+.af-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.af-tip-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #788C5D; padding-top: 3px; }
+.af-tip-body { flex: 1; min-width: 0; }
+.af-tip-body p { margin: 0; }
+.af-prompt { border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; margin: 20px 0; overflow: hidden; }
+.af-prompt-body { padding: 16px 18px; font-size: 15px; line-height: 1.5; }
+.af-prompt-body p { margin: 0 0 8px; }
+.af-prompt-body p:last-child { margin: 0; }
+.af-prompt-foot { display: flex; justify-content: flex-end; border-top: 1px solid rgba(20,20,19,0.10); padding: 10px 18px; }
+.af-prompt-link { font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-prompt-link:hover { text-decoration: underline; }
+.af-prompt-list { list-style: none; margin: 20px 0; padding: 0; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; }
+.af-prompt-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(20,20,19,0.10); }
+.af-prompt-item:first-child { border-top: none; }
+.af-prompt-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.5; }
+.af-prompt-label { font-weight: 600; color: #141413; }
+.af-prompt-quote { font-style: italic; color: #57564F; }
+.af-prompt-note { display: block; color: #73726C; font-size: 13px; }
+.af-prompt-foot-sp { flex: 1; }
+.af-prompt-chips { display: inline-flex; gap: 6px; }
+.af-prompt-chip { display: inline-flex; align-items: center; border: 1px solid rgba(20,20,19,0.10); border-radius: 8px; background: #FAF9F5; padding: 3px 8px; font-size: 12px; color: #57564F; }
+.af-prompt-chip.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.af-command { display: flex; overflow-x: auto; border-radius: 8px; background: #F0EEE6; padding: 8px 12px; margin: 16px 0; }
+.af-command code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #141413; white-space: pre; background: none; border: 0; padding: 0; }
+.af-downloads { margin: 24px 0; }
+.af-downloads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.af-download { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(20,20,19,0.10); border-radius: 12px; background: #FAF9F5; padding: 16px 18px; margin: 0; }
+.af-download-title { margin: 0; font-weight: 600; color: #141413; }
+.af-download-desc { margin: 0; font-size: 14px; line-height: 1.5; color: #57564F; }
+.af-download-link { align-self: flex-start; margin-top: 6px; font-size: 14px; font-weight: 600; color: #788C5D; text-decoration: none; }
+.af-download-link:hover { text-decoration: underline; }
+.af-roadmap { background: #FAF9F5; border-radius: 12px; padding: 36px 32px 28px; margin: 24px 0; color: #141413; }
+.af-roadmap-title { font-family: Georgia, serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 28px; max-width: 8em; }
+.af-roadmap-steps { display: flex; align-items: flex-start; }
+.af-roadmap-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.af-roadmap-card { border-radius: 8px; padding: 14px 12px; min-height: 58px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.af-roadmap-card-title { font-family: Georgia, serif; font-weight: 600; font-size: 15px; line-height: 1.2; color: #FAF9F5; }
+.af-roadmap-c1 { background: #6A9BCC; } .af-roadmap-c2 { background: #8FAFC4; } .af-roadmap-c3 { background: #9A9EB0; } .af-roadmap-c4 { background: #C4977A; } .af-roadmap-c5 { background: #D97757; }
+.af-roadmap-desc { display: block; font-size: 12px; line-height: 1.35; color: #73726C; padding: 0 2px; }
+.af-roadmap-arrow { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; padding-top: 20px; color: #7A7870; }
+@media (max-width: 720px) { .af-roadmap-steps { flex-direction: column; align-items: stretch; gap: 16px; } .af-roadmap-arrow { padding-top: 0; width: auto; } .af-roadmap-arrow svg { transform: rotate(90deg); } }
+.af-loop { border: 1px solid rgba(20,20,19,0.10); border-radius: 16px; background: #FAF9F5; padding: 20px; margin: 20px 0; }
+.af-loop-head { margin-bottom: 16px; }
+.af-loop-title { margin: 0 0 6px; font-family: Georgia, serif; font-weight: 600; font-size: 19px; }
+.af-loop-intro { margin: 0; font-size: 13px; color: #73726C; }
+.af-loop-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.af-loop-card { display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,19,0.08); padding: 12px; }
+.af-loop-card.emph { box-shadow: 0 0 0 1px rgba(20,20,19,0.12); }
+.af-loop-card-title { font-size: 14px; font-weight: 600; color: #141413; }
+.af-loop-card-desc { font-size: 13px; color: #73726C; }
+.af-loop-flow { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: stretch; }
+.af-loop-panel { display: flex; flex-direction: column; gap: 6px; border-radius: 10px; padding: 16px; }
+.af-loop-panel.act { background: #E5EDD9; }
+.af-loop-panel.judge { background: #DFE9F5; }
+.af-loop-panel-title { font-family: Georgia, serif; font-weight: 600; font-size: 14px; color: #141413; }
+.af-loop-panel-desc { font-size: 13px; color: #57564F; }
+.af-loop-hub { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.af-loop-edge { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #73726C; }
+.af-loop-hub-label { display: inline-flex; align-items: center; justify-content: center; height: 56px; width: 56px; border-radius: 9999px; background: #fff; border: 1px solid rgba(20,20,19,0.10); font-family: Georgia, serif; font-size: 12px; font-weight: 600; text-align: center; color: #141413; }
+.af-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin: 20px 0; }
+.af-logo { height: 32px; width: auto; }
+@media (min-width: 520px) {
+  .af-loop-cards { grid-template-columns: 1fr 1fr; }
+  .af-loop-flow { grid-template-columns: 1fr auto 1fr; }
+}
+</style>
+<p><p><a href="https://www.youtube-nocookie.com/embed/WPxWKT_OaU4">Online video: Designing effective subagents</a></p></p><p>Now that you know how to create subagents, let's look at the patterns that
+make them actually effective. A subagent that's poorly configured will
+wander, run too long, or produce output the main agent can't use. The fixes
+come down to four things: writing good descriptions, defining an output
+format, reporting obstacles, and limiting tool access.</p>
+<h2 id="how-subagent-config-data-gets-used">How Subagent Config Data Gets Used</h2>
+<p>When you send a message to the main context window agent, the name and description of every available subagent are included in the system prompt. This is how the main agent decides which subagent to launch and when. If you want better control over when a subagent gets triggered automatically, the name and description are what you should tweak.</p>
+<p>The description also plays a second role. When the main agent launches a subagent, it writes an input prompt to kick off the task. It uses the description as guidance for writing that prompt. So the description doesn't just control <em>when</em> a subagent runs -- it shapes <em>what the subagent is told to do</em>.</p>
+<p><img alt="A subagent config file's name and description fields, with an arrow showing them flowing into the main agent's prompt input" loading="lazy" src="assets/2fcc14069266c3a5217bd46e7407da1656fac5dc032f8c9074036a43f568031a.png"/></p>
+<h2 id="writing-descriptions-that-shape-input-prompts">Writing Descriptions That Shape Input Prompts</h2>
+<p>Consider a code review subagent. With a generic description, the main agent might write an input prompt like "use git diff to find the current changes." That's vague. The subagent has to figure out which files matter on its own.</p>
+<p>If you update the description to include something like "You must tell the agent precisely which files you want it to review," the main agent will now write a much more specific input prompt that lists the actual files to review.</p>
+<p>This same technique works across different types of subagents. For example, adding "return sources that can be cited" to a web search subagent's description causes the main agent to include that instruction when delegating the task.</p>
+<p><img alt="The main agent delegating to the code-quality-reviewer subagent with a specific input prompt that lists the modified file and review focus areas" loading="lazy" src="assets/f4fe08b1f4b26e41dfdbea4d9d501308854b86bb58f1132bb45d9ddfa567b3da.png"/></p>
+<h2 id="defining-an-output-format">Defining an Output Format</h2>
+<p>The single most important improvement you can make to a subagent is defining an output format in its system prompt. This does two things:</p>
+<ul>
+<li>It creates natural stopping points -- the subagent knows it's done when it has filled in each section of the format.</li>
+<li>It prevents the subagent from running too long. Without a defined output, subagents struggle to decide when enough research has been done and tend to run much longer than necessary.</li>
+</ul>
+<p>Here's an example of a structured output format for a code review subagent:</p>
+<div class="af-prompt"><div class="af-prompt-body"><p>Provide your review in a structured format:</p><ol>
+<li>Summary: Brief overview of what you reviewed and overall assessment</li>
+<li>Critical Issues: Any security vulnerabilities, data integrity risks, or logic errors that must be fixed immediately</li>
+<li>Major Issues: Quality problems, architecture misalignment, or significant performance concerns</li>
+<li>Minor Issues: Style inconsistencies, documentation gaps, or minor optimizations</li>
+<li>Recommendations: Suggestions for improvement, refactoring opportunities, or best practices to apply</li>
+<li>Approval Status: Clear statement of whether the code is ready to merge/deploy or requires changes</li>
+</ol></div><div class="af-prompt-foot"><span class="af-prompt-foot-sp"></span><a class="af-prompt-link" href="claude://code/new?q=Provide%20your%20review%20in%20a%20structured%20format%3A%0A%0ASummary%3A%20Brief%20overview%20of%20what%20you%20reviewed%20and%20overall%20assessment%0A%0ACritical%20Issues%3A%20Any%20security%20vulnerabilities%2C%20data%20integrity%20risks%2C%20or%20logic%20errors%20that%20must%20be%20fixed%20immediately%0A%0AMajor%20Issues%3A%20Quality%20problems%2C%20architecture%20misalignment%2C%20or%20significant%20performance%20concerns%0A%0AMinor%20Issues%3A%20Style%20inconsistencies%2C%20documentation%20gaps%2C%20or%20minor%20optimizations%0A%0ARecommendations%3A%20Suggestions%20for%20improvement%2C%20refactoring%20opportunities%2C%20or%20best%20practices%20to%20apply%0A%0AApproval%20Status%3A%20Clear%20statement%20of%20whether%20the%20code%20is%20ready%20to%20merge%2Fdeploy%20or%20requires%20changes">Open in Claude Code</a></div></div>
+<p>This format gives the subagent a clear checklist to work through. Once every section is filled in, the subagent knows it can stop.</p>
+<h2 id="reporting-obstacles">Reporting Obstacles</h2>
+<p>When a subagent discovers a workaround during its work -- like solving a dependency issue or finding that a certain command needs particular flags -- those details need to appear in the summary it returns. If they don't, the main thread has to rediscover the same solutions on its own, which wastes time and tokens.</p>
+<p>The kinds of things you want surfaced include:</p>
+<ul>
+<li>Setup issues or environment quirks</li>
+<li>Workarounds discovered during the task</li>
+<li>Commands that needed special flags or configuration</li>
+<li>Dependencies or imports that caused problems</li>
+</ul>
+<p>The way to get this information is to explicitly ask for it in the output format. Adding an "Obstacles Encountered" section to your output template surfaces this information reliably.</p>
+<div class="af-prompt"><div class="af-prompt-body"><ol start="7">
+<li>Obstacles Encountered: Report any obstacles encountered during the review process. This can be: setup issues, workarounds discovered or environment quirks. Report commands that needed a special flag or configuration. Report dependencies or imports that caused problems.</li>
+</ol></div><div class="af-prompt-foot"><span class="af-prompt-foot-sp"></span><a class="af-prompt-link" href="claude://code/new?q=Obstacles%20Encountered%3A%20Report%20any%20obstacles%20encountered%20during%20the%20review%20process.%20This%20can%20be%3A%20setup%20issues%2C%20workarounds%20discovered%20or%20environment%20quirks.%20Report%20commands%20that%20needed%20a%20special%20flag%20or%20configuration.%20Report%20dependencies%20or%20imports%20that%20caused%20problems.">Open in Claude Code</a></div></div>
+<p><img alt="The code-quality-reviewer system prompt open in an editor, highlighting the Obstacles Encountered section of the output format" loading="lazy" src="assets/47a3f8e30cbe3a2e61f145839f14c0846d93952730d5253938ba9ee266ac5c0f.png"/></p>
+<h2 id="limiting-tool-access">Limiting Tool Access</h2>
+<p>Not every subagent needs access to every tool. Think about what a subagent actually needs to do, and only give it the tools required for that job. This does two things: it prevents unintended side effects, and it makes each subagent's role clearer when you have several of them.</p>
+<p>Here's how to think about tool access for common subagent types:</p>
+<ul>
+<li><strong>Research / read-only subagent</strong> -- Only needs <code>Glob</code>, <code>Grep</code>, and <code>Read</code>. Cannot accidentally modify files.</li>
+<li><strong>Code reviewer</strong> -- Needs <code>Bash</code> access to run <code>git diff</code> and see what changed, but still doesn't need <code>Edit</code> or <code>Write</code>.</li>
+<li><strong>Styling / code modification agent</strong> -- This is where you give <code>Edit</code> and <code>Write</code> access, because the subagent's job is to actually change your code.</li>
+</ul>
+<h2 id="putting-it-all-together">Putting It All Together</h2>
+<p>Effective subagents share four characteristics:</p>
+<ol>
+<li><strong>Specific descriptions</strong> -- The description controls when the subagent is launched and what instructions it receives. Write it to steer both.</li>
+<li><strong>Structured output</strong> -- Define an output format in the system prompt so the subagent knows when it's done and returns information the main thread can use.</li>
+<li><strong>Obstacle reporting</strong> -- Include a section in the output format for workarounds, quirks, and problems so the main thread doesn't have to rediscover them.</li>
+<li><strong>Limited tool access</strong> -- Only give a subagent the tools it actually needs. Read-only for research, bash for reviewers, edit/write only for agents that should change code.</li>
+</ol>
+<p>Each of these patterns is simple on its own, but together they turn a subagent from something that vaguely tries to help into a focused, predictable worker that finishes on time and reports back clearly.</p>
+</sjwc-lesson-content-item>
+</div>
+</body></html>

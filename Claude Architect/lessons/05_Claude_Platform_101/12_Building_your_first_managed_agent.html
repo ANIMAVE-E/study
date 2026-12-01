@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building your first managed agent</title><style>
+body {font: 17px/1.55 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; color: #242424; background: #fff;}
+h1,h2,h3,h4 {line-height: 1.2} img {max-width: 100%; height: auto} a {color: #175d9c} pre {overflow-x: auto; background: #f4f4f4; padding: 1rem} table {border-collapse: collapse} td,th {border: 1px solid #ccc; padding: .4rem}
+.archive-note {padding: .75rem 1rem; background: #f4f4f4; border-left: 4px solid #999; font-size: .9rem}
+</style></head><body><h1>Building your first managed agent</h1><p class="archive-note">Saved from <a href="https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486264">https://anthropic-partners.skilljar.com/path/claude-architect/claude-platform-101/486264</a>. Videos and external links need internet access.</p>
+
+<div>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Video"><h3 class="sjwc-section-title">Video</h3>
+<p><p><a href="https://www.youtube-nocookie.com/embed/1Rl3gZrlQJo">Online video: Building your first managed agent</a></p></p>
+</sjwc-lesson-content-item>
+<sjwc-lesson-content-item class="course-text-content course-scrollable-content" title="Building your first managed agent"><h3 class="sjwc-section-title">Building your first managed agent</h3>
+<p>If you've built an agent loop by hand, you know the drill: while loops, stop
+reason switches, tool executions. That works, and for a lot of features it's
+actually the right shape. But sometimes that loop is going to run for a very
+long time — minutes, maybe even hours — across many tools, with state to
+keep, files to write, and work to resume after a network hiccup. At that
+point, you don't want to run the loop on your server. You want to delegate
+it. That's what <strong>managed agents</strong> are.</p>
+<h2 id="what-is-a-managed-agent">What is a managed agent?</h2>
+<p>A managed agent is an agent loop that runs on Anthropic's infrastructure instead of yours. You describe the agent once, you give it an environment to work in, and you start a session. Anthropic runs the loop, and you just stream the events back out as it works.</p>
+<p>Managed agents are enabled by default for every API account — no special access needed.</p>
+<h2 id="the-four-primitives">The four primitives</h2>
+<p>There are four primitives, and they come in order:</p>
+<ol>
+<li><strong>Agent</strong> — the persona: model, system prompt, and toolset. This is reusable across many runs.</li>
+<li><strong>Environment</strong> — where the agent runs: cloud or self-hosted, networking config, and so on.</li>
+<li><strong>Session</strong> — a single run of an agent inside a certain environment. The session is the unit of work.</li>
+<li><strong>Events</strong> — the messages flowing in and out: the agent's actions, the tool calls, the results, the replies.</li>
+</ol>
+<p>Here's how the pieces fit together: your app talks to a session, the session drives work inside the environment, and everything that happens flows back out through the event stream:</p>
+<p><img alt="Architecture diagram showing an agent connected to a Session, which drives an Environment, with results flowing back through an Event Stream to your app" loading="lazy" src="assets/0f28503f2b590760b94b151181e62bda17d55eab4f80a23b512817b07ecf46e3.png"/></p>
+<p>Notice the shift here: you're not running a while loop. You're sending events and reading events.</p>
+<h2 id="the-smallest-possible-managed-agent">The smallest possible managed agent</h2>
+<p>Let's build the smallest managed agent that does something useful: create a file in the temp drive, count its lines, and report back.</p>
+<p>For tools, we'll use the <strong>agent toolset</strong> — Anthropic's bundled file, bash, and web tools. They work fine for this task, so we don't have to define any tools ourselves.</p>
+<h2 id="step-1-create-the-agent">Step 1: Create the agent</h2>
+<p>First, we create the agent. Note the agent toolset defined right in the <code>tools</code> array — that's the bundled toolset:</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> anthropic
+
+client <span class="token operator">=</span> anthropic<span class="token punctuation">.</span>Anthropic<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+agent <span class="token operator">=</span> client<span class="token punctuation">.</span>beta<span class="token punctuation">.</span>agents<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    name<span class="token operator">=</span><span class="token string">"Line Counter"</span><span class="token punctuation">,</span>
+    model<span class="token operator">=</span><span class="token string">"claude-opus-5"</span><span class="token punctuation">,</span>
+    system<span class="token operator">=</span><span class="token string">"You are a helpful agent that completes small file tasks."</span><span class="token punctuation">,</span>
+    tools<span class="token operator">=</span><span class="token punctuation">[</span>
+        <span class="token punctuation">{</span><span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"agent_toolset_20260401"</span><span class="token punctuation">,</span> <span class="token string">"default_config"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span><span class="token string">"enabled"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">}</span><span class="token punctuation">}</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+<p>Remember: the agent is reusable. Create it once and run it across many sessions.</p>
+<h2 id="step-2-create-the-environment">Step 2: Create the environment</h2>
+<p>Next, the environment. It defines the sandbox your agent runs in: cloud, with <code>limited</code> networking. With <code>limited</code>, the sandbox and the web tools reach only the hosts you list in <code>allowed_hosts</code>. This task needs no network, so we list none. Use <code>unrestricted</code> only when the agent must reach sites you can't list in advance. Each session gets its own sandbox, and that's where the file gets written:</p>
+<pre class="language-python" tabindex="0"><code class="language-python">environment <span class="token operator">=</span> client<span class="token punctuation">.</span>beta<span class="token punctuation">.</span>environments<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    name<span class="token operator">=</span><span class="token string">"line-counter-env"</span><span class="token punctuation">,</span>
+    config<span class="token operator">=</span><span class="token punctuation">{</span>
+        <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"cloud"</span><span class="token punctuation">,</span>
+        <span class="token string">"networking"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span><span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"limited"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+<h2 id="step-3-create-the-session">Step 3: Create the session</h2>
+<p>Then we create a session with our agent and environment, plus an optional title. The session is the unit of work:</p>
+<pre class="language-python" tabindex="0"><code class="language-python">session <span class="token operator">=</span> client<span class="token punctuation">.</span>beta<span class="token punctuation">.</span>sessions<span class="token punctuation">.</span>create<span class="token punctuation">(</span>
+    agent<span class="token operator">=</span>agent<span class="token punctuation">.</span><span class="token builtin">id</span><span class="token punctuation">,</span>
+    environment_id<span class="token operator">=</span>environment<span class="token punctuation">.</span><span class="token builtin">id</span><span class="token punctuation">,</span>
+    title<span class="token operator">=</span><span class="token string">"Count lines demo"</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+<h2 id="step-4-open-the-stream-then-send-the-kickoff">Step 4: Open the stream, then send the kickoff</h2>
+<p>Now we open the event stream — and notice that we do this <strong>first</strong>. The stream only delivers events that occur after it opens, so always open it before sending the kickoff message. Then we send the user message into the live stream:</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">with</span> client<span class="token punctuation">.</span>beta<span class="token punctuation">.</span>sessions<span class="token punctuation">.</span>events<span class="token punctuation">.</span>stream<span class="token punctuation">(</span>session_id<span class="token operator">=</span>session<span class="token punctuation">.</span><span class="token builtin">id</span><span class="token punctuation">)</span> <span class="token keyword">as</span> stream<span class="token punctuation">:</span>
+    <span class="token comment"># Stream is open — now send the kickoff</span>
+    client<span class="token punctuation">.</span>beta<span class="token punctuation">.</span>sessions<span class="token punctuation">.</span>events<span class="token punctuation">.</span>send<span class="token punctuation">(</span>
+        session_id<span class="token operator">=</span>session<span class="token punctuation">.</span><span class="token builtin">id</span><span class="token punctuation">,</span>
+        events<span class="token operator">=</span><span class="token punctuation">[</span>
+            <span class="token punctuation">{</span>
+                <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"user.message"</span><span class="token punctuation">,</span>
+                <span class="token string">"content"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"text"</span><span class="token punctuation">,</span>
+                        <span class="token string">"text"</span><span class="token punctuation">:</span> <span class="token string">"Create a file in the temp directory, "</span>
+                                <span class="token string">"count its lines, and report back."</span><span class="token punctuation">,</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">)</span>
+</code></pre>
+<p>Notice it's <code>events</code> — plural. Events are how everything flows in this API.</p>
+<h2 id="step-5-consume-the-stream">Step 5: Consume the stream</h2>
+<p>Finally, we consume the stream. There are three event types that matter for this demo:</p>
+<ul>
+<li><code>agent.message</code> — Claude's text</li>
+<li><code>agent.tool_use</code> — what tool Claude picked</li>
+<li><code>session.status_idle</code> — the agent has stopped and is waiting for input</li>
+</ul>
+<p>This demo stops at the first idle event. In your own app, check <code>event.stop_reason.type</code> before you treat the work as done: <code>end_turn</code> means the agent finished its turn or you interrupted it, and <code>requires_action</code> means a tool call needs an answer from you.</p>
+<pre class="language-python" tabindex="0"><code class="language-python">    <span class="token keyword">for</span> event <span class="token keyword">in</span> stream<span class="token punctuation">:</span>
+        <span class="token keyword">if</span> event<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"agent.message"</span><span class="token punctuation">:</span>
+            <span class="token keyword">for</span> block <span class="token keyword">in</span> event<span class="token punctuation">.</span>content<span class="token punctuation">:</span>
+                <span class="token keyword">if</span> block<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"text"</span><span class="token punctuation">:</span>
+                    <span class="token keyword">print</span><span class="token punctuation">(</span>block<span class="token punctuation">.</span>text<span class="token punctuation">,</span> end<span class="token operator">=</span><span class="token string">""</span><span class="token punctuation">,</span> flush<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+        <span class="token keyword">elif</span> event<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"agent.tool_use"</span><span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"\n[tool] </span><span class="token interpolation"><span class="token punctuation">{</span>event<span class="token punctuation">.</span>name<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+        <span class="token keyword">elif</span> event<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">"session.status_idle"</span><span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"\n--- Agent done ---"</span><span class="token punctuation">)</span>
+            <span class="token keyword">break</span>
+</code></pre>
+<p>Run it, and the output is the agent reasoning out loud — actual text, the tools it picks, and a final answer. All of it running inside Anthropic's container, not yours:</p>
+<p><img alt="Terminal output of the managed agent run: agent, environment, and session IDs are created, then the event stream shows the agent writing the file, running its tools, and reporting that the file contains 3 lines" loading="lazy" src="assets/03c04c48b719f7af90281aa7bbc14d5a79606514b28c3d4febbe5d1366f3e16b.png"/></p>
+<h2 id="the-trade">The trade</h2>
+<p>Usually with agents, we have our own loop where we have to control everything. With managed agents, you delegate that loop, the sandbox, and the resumability — and just consume the event stream as it comes in. The session's event history is stored on the server. So if your connection drops, open a new stream, list the past events to see what you missed, and skip any live event the list already returned. See <a href="https://platform.claude.com/docs/en/managed-agents/events-and-streaming#reconnect-without-missing-events">Reconnect without missing events</a> for the code.</p>
+<p>In a production app, this is the shape for long-running, file-touching, "go organize this for me" tasks. Picture a file share cleanup: a managed agent reads a target directory structure spec, walks the messy incoming folder, moves files into the right project folders, archives duplicates and zero-byte garbage, and flags anything it can't confidently place — all in a session that can run for minutes against thousands of files. Here's what that looks like in a real app — a fileshare cleanup dashboard streaming the agent's activity live as it sorts, archives, and flags files:</p>
+<p><img alt="A fileshare cleanup web app powered by a managed agent, showing the folder tree being organized alongside a live activity feed of the agent's events as it moves and archives files" loading="lazy" src="assets/95406d68d7a048f36b750fa6fee3665efe4c6bed6b909eb1d6549b584794e5dd.png"/></p>
+<h2 id="recap">Recap</h2>
+<ul>
+<li><strong>Managed agents are the agent loop, run for you</strong> — on Anthropic's infrastructure instead of your server.</li>
+<li>The flow is: <strong>create an agent, create an environment, create a session, send events in, and stream events out</strong>.</li>
+<li>The <strong>agent</strong> (model, system prompt, toolset) is reusable across runs; the <strong>session</strong> is a single run; <strong>events</strong> are how everything flows.</li>
+<li>Open the event stream <strong>before</strong> sending your kickoff message — it only delivers events that occur after it opens.</li>
+<li>Watch for three events: <code>agent.message</code> (text), <code>agent.tool_use</code> (tool picks), and <code>session.status_idle</code> (stopped and waiting for input, with <code>stop_reason.type</code> saying why).</li>
+<li>Reach for managed agents when the loop would run too long, do too much, or need to survive a hiccup. Reach for a manual loop when you want full control.</li>
+</ul>
+</sjwc-lesson-content-item>
+</div>
+</body></html>
