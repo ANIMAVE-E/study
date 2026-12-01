@@ -13,3 +13,6 @@ Thumbs.db
 
 # Local notes
 *.local
+
+# stray build artefact
+.commitmsg.tmp
